@@ -1,0 +1,34 @@
+version: '3.0'
+brand:
+  name: AI 생활혜택
+  english: AI LIFE BENEFIT
+  slogan: 더 받는 혜택, 덜 쓰는 생활비
+  logo: public/logo.svg
+  affiliation: 독립 서비스 (토스 및 정부기관과 무관)
+colors:
+  primary: '#3182F6'
+  primary_dark: '#1768CF'
+  accent: '#00B493'
+  text: '#191F28'
+  muted: '#64748B'
+  background: '#F2F4F6'
+  surface: '#FFFFFF'
+layout:
+  max_width_px: 920
+  mobile_columns: 2
+  desktop_columns: 3
+  desktop_breakpoint_px: 650
+  card_radius_px: 22
+  menu_radius_px: 18
+  gap_px: 10
+  font: system-ui, sans-serif
+  direction: 모바일 우선, 큰 숫자와 간결한 카드 중심
+accessibility:
+  keyboard_focus: visible
+  result_announcement: polite
+  icon_labels: true
+  color_only_status: false
+content:
+  data_policy: 직접 입력 계산과 공식 링크를 실시간 데이터와 구분
+  privacy: 절약 목표만 기기 내부 저장
+  monetization: 광고 및 제휴는 명시적으로 표시 (현재 미연동)

@@ -3,46 +3,70 @@ import json
 import math
 import urllib.request
 import urllib.parse
+import urllib.error
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
-API_KEY = os.environ.get("OPINET_API_KEY", "").strip()
+KEY = os.environ.get("OPINET_API_KEY", "").strip()
 
-if not API_KEY:
-    raise SystemExit("OPINET_API_KEY is missing")
+if not KEY:
+    raise SystemExit("API KEY is missing")
 
 BASE = "https://www.opinet.co.kr/api/"
 
 def fetch(endpoint):
-    params = urllib.parse.urlencode({
-        "certkey": API_KEY,
-        "out": "json"
-    })
+    for param in ("certkey", "code"):
+        query = urllib.parse.urlencode({
+            param: KEY,
+            "out": "xml"
+        })
 
-    try:
-        url = BASE + endpoint + "?" + params
+        try:
+            req = urllib.request.Request(
+                BASE + endpoint + "?" + query,
+                headers={
+                    "User-Agent": "Mozilla/5.0",
+                    "Accept": "application/xml"
+                }
+            )
 
-        with urllib.request.urlopen(
-            url, timeout=30
-        ) as response:
-            data = json.load(response)
+            with urllib.request.urlopen(
+                req, timeout=30
+            ) as response:
+                raw = response.read()
 
-        rows = data["RESULT"]["OIL"]
+            root = ET.fromstring(raw)
 
-        if not isinstance(rows, list) or not rows:
-            raise ValueError("Empty data")
+            rows = [
+                {c.tag: c.text for c in oil}
+                for oil in root.findall(".//OIL")
+            ]
 
-        for row in rows:
-            price = float(row["PRICE"])
-            if not math.isfinite(price):
-                raise ValueError("Invalid price")
+            if not rows:
+                raise ValueError("No OIL records")
 
-        return rows
+            for row in rows:
+                if not math.isfinite(float(row["PRICE"])):
+                    raise ValueError("Invalid price")
 
-    except Exception:
-        raise SystemExit(
-            "OPINET API failed: " + endpoint
-        ) from None
+            print(endpoint, param, "OK", len(rows))
+            return rows
+
+        except urllib.error.HTTPError as e:
+            print(endpoint, param, "HTTP", e.code)
+
+        except urllib.error.URLError as e:
+            print(endpoint, param, "Network error",
+                  type(e.reason).__name__)
+
+        except ET.ParseError:
+            print(endpoint, param, "Invalid XML")
+
+        except Exception as e:
+            print(endpoint, param, type(e).__name__)
+
+    raise SystemExit("OPINET API request failed")
 
 national = fetch("avgAllPrice.do")
 regional = fetch("avgSidoPrice.do")
@@ -65,16 +89,10 @@ path = (
 path.parent.mkdir(parents=True, exist_ok=True)
 
 temp = path.with_suffix(".tmp")
-
 temp.write_text(
-    json.dumps(
-        result,
-        ensure_ascii=False,
-        indent=2
-    ),
+    json.dumps(result, ensure_ascii=False, indent=2),
     encoding="utf-8"
 )
-
 temp.replace(path)
 
 print("OPINET update successful")

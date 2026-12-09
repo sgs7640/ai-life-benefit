@@ -1,0 +1,44 @@
+name: Opinet Fuel Price Update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3,9,21 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opinet-update
+  cancel-in-progress: false
+
+jobs:
+  update-opinet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch Opinet Prices
+        env:
+          OPINET_API_KEY: ${{ secrets.OPINET_API_KEY }}
+        run: python scripts/fetch_opinet.py
+
+      - name: Save Fuel Data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/opinet.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update Opinet fuel prices"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

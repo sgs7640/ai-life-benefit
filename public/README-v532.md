@@ -1,0 +1,1 @@
+V5.3.2: public 폴더에 index.html, sw.js, products.json 업로드. news.json은 기존 파일 유지. products.json은 상품명 키에 cagr3, cagr5, cagr10, expenseRatio, totalCost, asOf를 저장하는 구조이며 현재 빈 데이터입니다. 실제 수치 연동 전에는 미연동 표시. 모바일 및 계좌별 상품 실제 편입 여부는 별도 검증 필요.

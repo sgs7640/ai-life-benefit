@@ -1,4 +1,4 @@
-const CACHE='life365-v6.2.0-brand';
+const CACHE='life365-v6.2.1-simple';
 const ROOT=new URL('./',self.location.href);const INDEX=new URL('index.html',ROOT).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.add(new Request(INDEX,{cache:'reload'}));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('life365-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));

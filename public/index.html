@@ -647,7 +647,7 @@ const panel=document.createElement('section');panel.id='mp594Mentor';panel.class
 panel.innerHTML='<div class="mp594head"><div class="mp606MentorLockup"><span class="mp606Mark mp606G" role="img" aria-label="G 플러스"><span class="mp606Glyph">G<sup>+</sup></span></span><div><h2 class="mp601SectionTitle" aria-label="투자의 신 플러스"><span>투</span><small>자의</small><span>신</span><sup>+</sup></h2><p>거장의 DNA를 나에게 · AI 맞춤 투자</p></div></div><button type="button" id="mp594Back">‹ 불리다</button></div><div class="mp594-tabs" id="mp594Tabs"></div><div class="mp594pane" id="mp594learn"></div><div class="mp594pane" id="mp594dna" hidden></div><div class="mp594pane" id="mp594mentor" hidden></div><div class="mp594pane" id="mp594mix" hidden></div><div class="mp594pane" id="mp594analysis" hidden></div><div class="mp594pane" id="mp594portfolio" hidden></div><p id="mp594SaveStatus"></p><p class="mp594warning">교육·자가점검용이며 공식 투자성향 검사나 개인별 매수·매도 권유가 아닙니다. 모든 투자에는 손실 위험이 있으며, 특정 투자자의 실제 전략을 재현하거나 수익을 보장하지 않습니다.</p>';
 root.append(panel);
 const tabs=[['learn','투자 거장에게 배우다'],['dna','나의 투자 DNA'],['mentor','나의 투자 멘토'],['mix','투자철학 혼합'],['analysis','AI 맞춤 투자'],['portfolio','나의 맞춤 포트폴리오']];
-for(const [k,t] of tabs){const b=document.createElement('button');b.type='button';b.dataset.tab594=k;b.textContent=t;b.onclick=()=>setTab(k);$('mp594Tabs').append(b)}
+for(const [k,t] of tabs){const b=document.createElement('button');b.type='button';b.dataset.tab594=k;b.textContent=t;b.onclick=()=>{setTab(k);const pane=$('mp594'+k);if(pane&&pane.scrollIntoView)requestAnimationFrame(()=>pane.scrollIntoView({behavior:'smooth',block:'start'}))};$('mp594Tabs').append(b)}
 function setTab(k){if(!tabs.some(([id])=>id===k))k='analysis';tabKey=k;for(const [id] of tabs)$('mp594'+id).hidden=id!==k;for(const b of $('mp594Tabs').children)b.setAttribute('aria-pressed',String(b.dataset.tab594===k));({learn:renderLearn,dna:renderDNA,mentor:renderMentor,mix:renderMix,analysis:renderAnalysis,portfolio:renderPortfolio})[k]();save()}
 function open(k='learn'){home();show(panel.id,false);tab('grow');setTab(k);window.scrollTo({top:0,behavior:'instant'})}
 $('mp594Back').onclick=()=>{home();document.querySelector('#nav [data-core="grow"]').click()};
@@ -1620,7 +1620,7 @@ body.mp554-core #mp554Head .mp554hero svg,#asset #mp584AssetTitle>svg{width:32px
  edu.querySelector('.mp593eduhead>strong').textContent='머니톡톡';
  const btn=document.createElement('button');btn.type='button';btn.id='mp608QAOpen';btn.textContent='Q&A';links.append(btn);
  const qa=document.createElement('dialog');qa.id='mp608QA';qa.setAttribute('aria-labelledby','mp608QATitle');
- qa.innerHTML='<div class="mp608QAHead"><h2 id="mp608QATitle">머니톡톡 Q&A</h2><button type="button" id="mp608QABack">‹ 경제상식</button><button type="button" id="mp608QAClose" aria-label="닫기">×</button></div><p>자주 묻는 경제 질문</p><div id="mp608FAQ"></div><label for="mp608Question">다른 질문이 있나요?</label><textarea id="mp608Question" maxlength="800" placeholder="예: 복리와 단리의 차이를 쉽게 설명해 주세요."></textarea><div class="mp608QAActions"><button type="button" id="mp608CopyQuestion">AI 질문문 복사</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div><p>복사한 질문문을 ChatGPT에 붙여넣으세요. 앱이 직접 AI 답변을 생성하는 기능은 아닙니다. 개인정보는 입력하지 마세요.</p><p id="mp608QAStatus" role="status"></p><textarea id="mp608ManualCopy" readonly hidden aria-label="복사할 AI 질문문"></textarea>';
+ qa.innerHTML='<div class="mp608QAHead"><h2 id="mp608QATitle">머니톡톡 Q&A</h2><button type="button" id="mp608QABack">‹ 경제상식</button><button type="button" id="mp608QAClose" aria-label="닫기">×</button></div><p>자주 묻는 경제 질문</p><div id="mp608FAQ"></div><label for="mp608Question">다른 질문이 있나요?</label><textarea id="mp608Question" maxlength="800" placeholder="예: 복리와 단리의 차이를 쉽게 설명해 주세요."></textarea><div class="mp608QAActions"><button type="button" id="mp608CopyQuestion">AI 질문문 복사</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini 열기 ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude 열기 ↗</a></div><p>복사한 질문문을 원하는 AI에 붙여넣으세요. 앱이 직접 AI 답변을 생성하는 기능은 아닙니다. 개인정보는 입력하지 마세요.</p><p id="mp608QAStatus" role="status"></p><textarea id="mp608ManualCopy" readonly hidden aria-label="복사할 AI 질문문"></textarea>';
  const faq=[
  ['복리와 단리의 차이는?','단리는 최초 원금에만 이자가 붙고, 복리는 이전에 발생한 이자에도 이자가 붙는 방식입니다. 복리 계산 결과는 수익률과 기간, 비용에 따라 달라집니다.'],
  ['절약한 돈은 어떻게 관리하나요?','생활비에서 줄인 금액을 별도로 기록해 실제로 남은 금액을 확인하세요. 가까운 시기에 사용할 자금과 장기 자금을 구분하면 관리하기 편합니다.'],
@@ -2633,11 +2633,6 @@ body.mp554-core .core-sub>button.mp600CompoundLink{grid-column:1/-1!important}
 </style><style id="mp635CompareStyle">
 .mp635{color:#193d30}.mp635 h3{margin:0 0 5px;color:#064a34;font-size:18px}.mp635 p{margin:5px 0;line-height:1.4}.mp635 .mp635hint{font-size:12px;color:#415a50}.mp635 .mp635types{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 10px}.mp635types span{background:#e8f3ed;border:1px solid #c6e1d3;border-radius:20px;padding:3px 7px;font-size:11px;font-weight:750;color:#19513d}.mp635 .mp635form{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.mp635form label{min-width:0;margin:0;display:grid;gap:3px;text-align:left;font-size:12px;line-height:1.23;font-weight:700}.mp635form input,.mp635form select{min-width:0;width:100%;height:35px;display:block;padding:5px 6px;margin:0;border:1px solid #bad2c5;border-radius:8px;background:#fff;font-size:13px;color:#143d2d}.mp635form input[type=date]{min-inline-size:0}.mp635 .mp635wide{grid-column:1/-1}.mp635 .mp635wide>summary,.mp635legacy summary{font-size:13px;font-weight:750;cursor:pointer;padding:6px 0;color:#154e39}.mp635 .mp635advanced{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.mp635 .mp635row{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.mp635 .mp635row a{display:inline-block;text-decoration:none;padding:5px 8px;border:1px solid #bdd7cb;border-radius:7px;background:#f5fbf7;color:#155c40;font-size:12px;font-weight:740}.mp635 .mp635action{margin:4px 0;font-size:14px;min-height:38px;background:#126247;color:#fff}.mp635 .mp635status{min-height:0;font-size:12px;color:#234e3d}.mp635 .mp635status:empty{display:none}.mp635 .mp635preview{margin:4px 0}.mp635 .mp635preview textarea{width:100%;height:108px;resize:vertical;margin:0;border:1px solid #bad2c5;border-radius:8px;padding:6px;font:12px/1.4 system-ui,sans-serif}.mp635 .mp635official{margin-top:8px}.mp635legacy{margin-top:8px;border-top:1px solid #d6e5dc}.mp635 .mp635compareBtn{margin-top:0}.mp635 .mp635pending{background:#f4f8f5;border-left:2px solid #b28a32;padding:4px 6px}.mp635 .mp635brand b{color:#886300}.mp635 .mp635brand{color:#09533a;font-weight:800}
 .mp635 .mp636CopyControls{gap:6px;padding:3px 0 0}.mp635 .mp636CopyControls .mp635action{margin:0}
-.mp635 .mp635row button.mp635pickleBtn{display:inline-block;box-sizing:border-box;padding:5px 8px;border:1px solid #bdd7cb;border-radius:7px;background:#f5fbf7;color:#155c40;font:inherit;font-size:12px;font-weight:740;cursor:pointer}
-.mp635 .mp635row button.mp635pickleBtn[aria-expanded=true]{background:#e6f4ec;border-color:#8fbfa8}
-.mp635 .mp635pickle{margin:6px 0 2px;padding:8px 10px;border:1px solid #cfe2d8;border-left:3px solid #2f8f68;border-radius:8px;background:#f4faf7;font-size:12px;line-height:1.45;color:#1d4b3a}
-.mp635 .mp635pickle p{margin:0 0 5px}.mp635 .mp635pickle a{font-weight:740;color:#126247}
-@media(max-width:420px){.mp635 .mp635row.mp635aiRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mp635 .mp635row.mp635aiRow>a,.mp635 .mp635row.mp635aiRow>button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;padding:5px 6px;text-align:center}}
 </style>
 <script id="mp635CompareScript">
 (()=>{
@@ -2716,7 +2711,6 @@ function mount(id,title,subtitle,fields,types,maker){
  const manual=document.createElement('details');manual.className='mp635legacy';manual.innerHTML='<summary>직접 비용 계산 (기존 계산기)</summary>';
  const insertAt=oldCalc||h?.nextSibling||null;
  const box=document.createElement('div');box.className='mp635';
- const pickle=id==='phone';
  box.innerHTML='<h3>'+title+'</h3><p class="mp635hint">'+subtitle+'</p>'+
   (types.length?'<div class="mp635types" aria-label="비교 유형">'+types.map(t=>'<span>'+t+'</span>').join('')+'</div>':'')+
   '<form class="mp635form">'+fields+
@@ -2724,9 +2718,7 @@ function mount(id,title,subtitle,fields,types,maker){
   '<div class="mp635wide mp636CopyControls"><button class="primary mp635action" type="submit">AI 비교 요청문 복사</button><button type="button" class="mp636Select">전체 선택</button><small>길게 눌러 복사 · 문구 수정 가능</small></div>'+
   '<p class="mp635status mp635wide" role="status"></p></form>'+
   '<p class="mp636Paste">먼저 요청문을 복사한 뒤 AI를 여세요. AI 입력칸에서 직접 붙여넣어야 해요.</p>'+
-  '<div class="mp635row'+(pickle?' mp635aiRow':'')+'" aria-label="외부 AI 열기">'+links.map(([t,u])=>anchor(t+' 열기',u)).join('')+
-  (pickle?'<button type="button" class="mp635pickleBtn" aria-expanded="false" aria-controls="mp635PickleCard">피클 안내</button>':'')+'</div>'+
-  (pickle?'<div id="mp635PickleCard" class="mp635pickle" hidden><p>복사한 요청문을 피클(Pickle) 앱 채팅창에 그대로 붙여 넣으면, 공식 요금제·혜택까지 확인해서 비교해 드려요.</p><a href="https://pickle.com" target="_blank" rel="noopener">피클 공식 사이트 열기 ↗</a></div>':'')+
+  '<div class="mp635row" aria-label="외부 AI 열기">'+links.map(([t,u])=>anchor(t+' 열기',u)).join('')+'</div>'+
   (id==='phone'?'<div class="mp635official"><p class="mp635hint mp635pending">스마트초이스 API 미연결 · 아래 공식 사이트에서 직접 조회할 수 있어요.</p><div class="mp635row">'+anchor('이통3사 요금제',three)+anchor('알뜰폰 요금제',mvno)+'</div></div>':'<p class="mp635hint">실시간 가격 조회·예약은 연결하지 않았어요. 복사한 요청문을 선택한 AI에 붙여넣으세요.</p>');
  host.insertBefore(box,insertAt);for(const e of old)manual.append(e);box.after(manual);
  const form=box.querySelector('form'),preview=box.querySelector('textarea'),details=box.querySelector('.mp635preview'),status=box.querySelector('[role=status]');
@@ -2734,7 +2726,6 @@ function mount(id,title,subtitle,fields,types,maker){
  let lastGenerated='';
  const update=()=>{showCustom();try{lastGenerated=maker(form)}catch{lastGenerated=''}preview.value=lastGenerated;status.textContent=''};
  box.querySelector('.mp636Select').onclick=()=>window.mp636Request.reveal(preview,true);
- const pickleBtn=box.querySelector('.mp635pickleBtn'),pickleCard=box.querySelector('.mp635pickle');if(pickleBtn&&pickleCard)pickleBtn.onclick=()=>{const open=pickleCard.hidden;pickleCard.hidden=!open;pickleBtn.setAttribute('aria-expanded',String(open))};
  form.addEventListener('input',update);form.addEventListener('change',update);
  form.addEventListener('submit',async e=>{
   e.preventDefault();let text;try{text=maker(form)}catch(e){status.textContent=e.message;return}
@@ -2770,6 +2761,80 @@ body.mp554-core .core-sub.mp637Savings>button.mp637AI.mp618Card.mp619Corner{heig
   const title=ai.querySelector('strong');
   if(!title.querySelector('sup'))title.innerHTML='<span>AI</span> 맞춤 혜택<sup>+</sup>';
  }).observe(coreSub,{childList:true});
+})();
+</script>
+<style id="mp640InvestPickle">
+@media (max-width:480px){
+#mp594Mentor .mp594head{padding:12px 2px 12px!important;margin:0 0 12px!important;margin-bottom:1.42svh!important;min-height:100px!important;min-height:11.85svh!important;box-sizing:border-box}
+#mp594Mentor .mp606MentorLockup{gap:9px!important}
+#mp594Mentor .mp606MentorLockup .mp606Mark{--mp606-size:60px!important}
+#mp594Mentor .mp606MentorLockup .mp601SectionTitle{font-size:24px!important}
+#mp594Mentor .mp606MentorLockup p{font-size:13.5px!important;line-height:1.3!important}
+#mp594Mentor .mp594head #mp594Back{min-height:46px!important;padding:9px 8px!important;font-size:13px!important}
+#mp594Mentor .mp540-guide{min-height:150px!important;min-height:17.78svh!important;margin:0!important;padding:14px 12px!important;gap:12px!important;box-sizing:border-box}
+#mp594Mentor .mp540-guide img{width:84px!important;height:104px!important}
+#mp594Mentor .mp540-guide strong{font-size:19px!important;line-height:1.25!important}
+#mp594Mentor .mp540-guide p{font-size:14.5px!important;line-height:1.55!important;margin:5px 0 0!important}
+#mp594Mentor #mp594Tabs{row-gap:14px!important;row-gap:1.66svh!important;column-gap:8px!important;margin:18px 0 34px!important;margin:2.13svh 0 4.03svh!important}
+#mp594Mentor #mp594Tabs button{min-height:100px!important;min-height:11.85svh!important;padding:10px 12px!important;font-size:15px!important;border-radius:14px!important;line-height:1.25!important}
+#mp594Mentor #mp594Tabs button[data-tab594="analysis"]{min-height:110px!important;min-height:13.03svh!important;font-size:21px!important}
+#mp594Mentor #mp594Tabs button[data-tab594="portfolio"]{min-height:96px!important;min-height:11.37svh!important;font-size:19px!important}
+#mp594Mentor .mp594pane{scroll-margin-top:10px}
+}
+@media (max-width:360px){
+#mp594Mentor .mp606MentorLockup .mp601SectionTitle{font-size:21px!important}
+#mp594Mentor .mp606MentorLockup .mp606Mark{--mp606-size:52px!important}
+#mp594Mentor .mp606MentorLockup p{font-size:12px!important}
+#mp594Mentor .mp540-guide img{width:64px!important;height:84px!important}
+#mp594Mentor .mp540-guide strong{font-size:17px!important}
+#mp594Mentor .mp540-guide p{font-size:13px!important}
+#mp594Mentor #mp594Tabs button{font-size:14px!important}
+#mp594Mentor #mp594Tabs button[data-tab594="analysis"]{font-size:19px!important}
+#mp594Mentor #mp594Tabs button[data-tab594="portfolio"]{font-size:17px!important}
+}
+.mp640pickle{margin:6px 0 2px;padding:8px 10px;border:1px solid #cfe2d8;border-left:3px solid #2f8f68;border-radius:8px;background:#f4faf7;font-size:12px;line-height:1.45;color:#1d4b3a}
+.mp640pickle p{margin:0 0 5px}
+.mp640pickle a{font-weight:740;color:#126247}
+button.mp640pickleBtn{box-sizing:border-box;padding:5px 8px;border:1px solid #bdd7cb;border-radius:7px;background:#f5fbf7;color:#155c40;font:inherit;font-size:12px;font-weight:740;line-height:1.25;cursor:pointer;white-space:nowrap}
+button.mp640pickleBtn[aria-expanded=true]{background:#e6f4ec;border-color:#8fbfa8}
+#mp608QA .mp608QAActions>#mp608CopyQuestion{grid-column:1/-1}
+@media (max-width:480px){
+.mp640aiRow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+.mp640aiRow>a,.mp640aiRow>button:not(#mp608CopyQuestion){display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;min-height:36px!important;padding:5px 6px!important;margin:0!important;border:1px solid #bdd7cb!important;border-radius:7px!important;background:#f5fbf7!important;color:#155c40!important;font-size:12px!important;font-weight:740!important;line-height:1.2!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important}
+.mp640aiRow>button.mp640pickleBtn[aria-expanded=true],
+#mp594Mentor .mp604AIChoice.mp640aiRow>button.mp640pickleBtn[aria-expanded=true]{background:#e6f4ec!important;border-color:#8fbfa8!important}
+}
+/* 불리다 home menu: shrink the 7 cards (~30%) and center the full-width 복리마법 card with larger text. */
+body.mp554-core .core-sub:not(.mp637Savings)>button.mp618Card:not(.mp568-save){--mp640bc:clamp(70px,10.4svh,88px);height:var(--mp640bc)!important;min-height:var(--mp640bc)!important;max-height:var(--mp640bc)!important}
+body.mp554-core .core-sub:not(.mp637Savings)>button.mp618Card.mp600CompoundLink{grid-template-columns:auto auto!important;column-gap:12px!important;justify-content:center!important}
+body.mp554-core .core-sub:not(.mp637Savings)>button.mp618Card.mp600CompoundLink>strong{justify-self:center!important;text-align:center!important;font-size:clamp(18px,5vw,20px)!important;font-weight:900!important;line-height:1.2!important}
+body.mp554-core .core-sub:not(.mp637Savings)>button.mp618Card.mp600CompoundLink>small{justify-self:center!important;text-align:center!important;font-size:clamp(12px,3.4vw,14px)!important;font-weight:600!important;line-height:1.3!important}
+body.mp554-core .core-sub:not(.mp637Savings)>button.mp618Card.mp600CompoundLink>:is(svg,.mp606Mark){justify-self:center!important;--mp606-size:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important}
+</style>
+<script id="mp640Pickle">
+(()=>{
+const TIP='복사한 요청문을 피클(Pickle) 앱 채팅창에 그대로 붙여 넣으면, 공식 자료까지 확인해서 비교·정리해 드려요.';
+const ROWS='.mp635row,.mp619-ai-links,.mp622-ai-links,.mp604AIChoice,.mp608QAActions';
+let seq=0;
+function enhance(row){
+ if(!row||row.dataset.mp640)return;
+ if(!(row.matches('.mp619-ai-links,.mp622-ai-links,.mp604AIChoice')||row.querySelector('a[href*="chatgpt.com"],a[href*="gemini.google.com"],a[href*="claude.ai"]')))return;
+ row.dataset.mp640='1';row.classList.add('mp640aiRow');
+ if(row.querySelector('.mp640pickleBtn'))return;
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='mp640pickleBtn';btn.textContent='피클 안내';btn.setAttribute('aria-expanded','false');
+ const card=document.createElement('div');
+ card.className='mp640pickle';card.id='mp640PickleCard'+(++seq);card.hidden=true;
+ card.innerHTML='<p>'+TIP+'</p><a href="https://pickle.com" target="_blank" rel="noopener">피클 공식 사이트 열기 ↗</a>';
+ btn.setAttribute('aria-controls',card.id);
+ btn.onclick=()=>{const open=card.hidden;card.hidden=!open;btn.setAttribute('aria-expanded',String(open))};
+ row.append(btn);row.after(card);
+}
+function enhanceAll(){document.querySelectorAll(ROWS).forEach(enhance)}
+enhanceAll();
+let queued=false;
+new MutationObserver(()=>{if(queued)return;queued=true;Promise.resolve().then(()=>{queued=false;enhanceAll()})}).observe(document.body,{childList:true,subtree:true});
+window.mp640Pickle={enhanceAll};
 })();
 </script>
 </body></html>

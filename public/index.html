@@ -2632,6 +2632,12 @@ body.mp554-core .core-sub>button.mp600CompoundLink{grid-column:1/-1!important}
 #goods .mp619-info{margin-top:8px}
 </style><style id="mp635CompareStyle">
 .mp635{color:#193d30}.mp635 h3{margin:0 0 5px;color:#064a34;font-size:18px}.mp635 p{margin:5px 0;line-height:1.4}.mp635 .mp635hint{font-size:12px;color:#415a50}.mp635 .mp635types{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 10px}.mp635types span{background:#e8f3ed;border:1px solid #c6e1d3;border-radius:20px;padding:3px 7px;font-size:11px;font-weight:750;color:#19513d}.mp635 .mp635form{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.mp635form label{min-width:0;margin:0;display:grid;gap:3px;text-align:left;font-size:12px;line-height:1.23;font-weight:700}.mp635form input,.mp635form select{min-width:0;width:100%;height:35px;display:block;padding:5px 6px;margin:0;border:1px solid #bad2c5;border-radius:8px;background:#fff;font-size:13px;color:#143d2d}.mp635form input[type=date]{min-inline-size:0}.mp635 .mp635wide{grid-column:1/-1}.mp635 .mp635wide>summary,.mp635legacy summary{font-size:13px;font-weight:750;cursor:pointer;padding:6px 0;color:#154e39}.mp635 .mp635advanced{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.mp635 .mp635row{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.mp635 .mp635row a{display:inline-block;text-decoration:none;padding:5px 8px;border:1px solid #bdd7cb;border-radius:7px;background:#f5fbf7;color:#155c40;font-size:12px;font-weight:740}.mp635 .mp635action{margin:4px 0;font-size:14px;min-height:38px;background:#126247;color:#fff}.mp635 .mp635status{min-height:0;font-size:12px;color:#234e3d}.mp635 .mp635status:empty{display:none}.mp635 .mp635preview{margin:4px 0}.mp635 .mp635preview textarea{width:100%;height:108px;resize:vertical;margin:0;border:1px solid #bad2c5;border-radius:8px;padding:6px;font:12px/1.4 system-ui,sans-serif}.mp635 .mp635official{margin-top:8px}.mp635legacy{margin-top:8px;border-top:1px solid #d6e5dc}.mp635 .mp635compareBtn{margin-top:0}.mp635 .mp635pending{background:#f4f8f5;border-left:2px solid #b28a32;padding:4px 6px}.mp635 .mp635brand b{color:#886300}.mp635 .mp635brand{color:#09533a;font-weight:800}
+.mp635 .mp636CopyControls{gap:6px;padding:3px 0 0}.mp635 .mp636CopyControls .mp635action{margin:0}
+.mp635 .mp635row button.mp635pickleBtn{display:inline-block;box-sizing:border-box;padding:5px 8px;border:1px solid #bdd7cb;border-radius:7px;background:#f5fbf7;color:#155c40;font:inherit;font-size:12px;font-weight:740;cursor:pointer}
+.mp635 .mp635row button.mp635pickleBtn[aria-expanded=true]{background:#e6f4ec;border-color:#8fbfa8}
+.mp635 .mp635pickle{margin:6px 0 2px;padding:8px 10px;border:1px solid #cfe2d8;border-left:3px solid #2f8f68;border-radius:8px;background:#f4faf7;font-size:12px;line-height:1.45;color:#1d4b3a}
+.mp635 .mp635pickle p{margin:0 0 5px}.mp635 .mp635pickle a{font-weight:740;color:#126247}
+@media(max-width:420px){.mp635 .mp635row.mp635aiRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mp635 .mp635row.mp635aiRow>a,.mp635 .mp635row.mp635aiRow>button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;padding:5px 6px;text-align:center}}
 </style>
 <script id="mp635CompareScript">
 (()=>{
@@ -2710,11 +2716,17 @@ function mount(id,title,subtitle,fields,types,maker){
  const manual=document.createElement('details');manual.className='mp635legacy';manual.innerHTML='<summary>직접 비용 계산 (기존 계산기)</summary>';
  const insertAt=oldCalc||h?.nextSibling||null;
  const box=document.createElement('div');box.className='mp635';
+ const pickle=id==='phone';
  box.innerHTML='<h3>'+title+'</h3><p class="mp635hint">'+subtitle+'</p>'+
   (types.length?'<div class="mp635types" aria-label="비교 유형">'+types.map(t=>'<span>'+t+'</span>').join('')+'</div>':'')+
-  '<form class="mp635form">'+fields+'<div class="mp635wide"><button class="primary mp635action" type="submit">AI 비교 요청문 복사</button><p class="mp635status" role="status"></p></div></form>'+
-  '<p class="mp636Paste">먼저 요청문을 복사한 뒤 AI를 여세요. AI 입력칸에서 직접 붙여넣어야 해요.</p><div class="mp635row" aria-label="외부 AI 열기">'+links.map(([t,u])=>anchor(t+' 열기',u)).join('')+'</div>'+
-  '<details class="mp635wide mp635preview"><summary>비교 요청문 미리보기 · 직접 복사</summary>'+window.mp636Request.markup+'<textarea spellcheck="false" aria-label="'+title+' 요청문"></textarea><div class="mp636CopyControls"><button type="button" class="mp636Select">전체 선택</button><small>길게 눌러 복사 · 문구 수정 가능</small></div></details>'+
+  '<form class="mp635form">'+fields+
+  '<details class="mp635wide mp635preview"><summary>비교 요청문 미리보기 · 직접 복사</summary>'+window.mp636Request.markup+'<textarea spellcheck="false" aria-label="'+title+' 요청문"></textarea></details>'+
+  '<div class="mp635wide mp636CopyControls"><button class="primary mp635action" type="submit">AI 비교 요청문 복사</button><button type="button" class="mp636Select">전체 선택</button><small>길게 눌러 복사 · 문구 수정 가능</small></div>'+
+  '<p class="mp635status mp635wide" role="status"></p></form>'+
+  '<p class="mp636Paste">먼저 요청문을 복사한 뒤 AI를 여세요. AI 입력칸에서 직접 붙여넣어야 해요.</p>'+
+  '<div class="mp635row'+(pickle?' mp635aiRow':'')+'" aria-label="외부 AI 열기">'+links.map(([t,u])=>anchor(t+' 열기',u)).join('')+
+  (pickle?'<button type="button" class="mp635pickleBtn" aria-expanded="false" aria-controls="mp635PickleCard">피클 안내</button>':'')+'</div>'+
+  (pickle?'<div id="mp635PickleCard" class="mp635pickle" hidden><p>복사한 요청문을 피클(Pickle) 앱 채팅창에 그대로 붙여 넣으면, 공식 요금제·혜택까지 확인해서 비교해 드려요.</p><a href="https://pickle.com" target="_blank" rel="noopener">피클 공식 사이트 열기 ↗</a></div>':'')+
   (id==='phone'?'<div class="mp635official"><p class="mp635hint mp635pending">스마트초이스 API 미연결 · 아래 공식 사이트에서 직접 조회할 수 있어요.</p><div class="mp635row">'+anchor('이통3사 요금제',three)+anchor('알뜰폰 요금제',mvno)+'</div></div>':'<p class="mp635hint">실시간 가격 조회·예약은 연결하지 않았어요. 복사한 요청문을 선택한 AI에 붙여넣으세요.</p>');
  host.insertBefore(box,insertAt);for(const e of old)manual.append(e);box.after(manual);
  const form=box.querySelector('form'),preview=box.querySelector('textarea'),details=box.querySelector('.mp635preview'),status=box.querySelector('[role=status]');
@@ -2722,6 +2734,7 @@ function mount(id,title,subtitle,fields,types,maker){
  let lastGenerated='';
  const update=()=>{showCustom();try{lastGenerated=maker(form)}catch{lastGenerated=''}preview.value=lastGenerated;status.textContent=''};
  box.querySelector('.mp636Select').onclick=()=>window.mp636Request.reveal(preview,true);
+ const pickleBtn=box.querySelector('.mp635pickleBtn'),pickleCard=box.querySelector('.mp635pickle');if(pickleBtn&&pickleCard)pickleBtn.onclick=()=>{const open=pickleCard.hidden;pickleCard.hidden=!open;pickleBtn.setAttribute('aria-expanded',String(open))};
  form.addEventListener('input',update);form.addEventListener('change',update);
  form.addEventListener('submit',async e=>{
   e.preventDefault();let text;try{text=maker(form)}catch(e){status.textContent=e.message;return}
@@ -2736,11 +2749,11 @@ mount('phone','내 사용량으로 요금제 비교','최근 3개월 평균 사�
 })();
 </script>
 <style id="mp637SavingsMenu">
-body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner{height:56px!important;max-height:56px!important;min-height:56px!important;padding:6px!important;column-gap:6px!important;grid-template-columns:24px minmax(0,1fr)!important}
-body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>svg{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;max-height:22px!important}
-body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>strong{font-size:clamp(12px,3.55vw,16px)!important}
-body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>small{font-size:clamp(10px,2.75vw,13px)!important}
-body.mp554-core .core-sub.mp637Savings>button.mp637AI.mp618Card.mp619Corner{height:62px!important;max-height:62px!important;min-height:62px!important;grid-column:1/-1!important;border:1.5px solid #b99a52!important;background:#fffdf6!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner{height:84px!important;max-height:84px!important;min-height:84px!important;padding:10px!important;column-gap:10px!important;row-gap:6px!important;grid-template-columns:30px minmax(0,1fr)!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>svg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>strong{font-size:clamp(13px,3.85vw,17px)!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>small{font-size:clamp(10.5px,2.9vw,13.5px)!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637AI.mp618Card.mp619Corner{height:92px!important;max-height:92px!important;min-height:92px!important;grid-column:1/-1!important;border:1.5px solid #b99a52!important;background:#fffdf6!important}
 .mp637AI>strong,.mp637AI>strong sup{color:#084d3c!important}.mp637AI>strong span{color:#91660b!important}.mp637AI>strong sup{font-size:.72em;margin-left:2px}
 </style>
 <script id="mp637SavingsLabels">

@@ -3010,4 +3010,44 @@ button,input,select,textarea{font-family:'Pretendard',-apple-system,BlinkMacSyst
 #travel .mp645group label{font-weight:700}
 #travel .mp645group input{height:38px;font-size:14px;border-radius:9px}
 </style>
+<style id="mp720-core-home">
+body.mp554-core main>.mp-brand-header,body.mp554-core main>.mp-brand-header+p{display:none!important}
+main>.mp720-bar{display:flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important;width:auto!important;height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 10px!important;margin:0 0 4px!important;border:0!important;border-bottom:1px solid #dce8e0!important;border-radius:16px 16px 0 0!important;background:#edf4ef!important;color:#173c32!important;font-size:12px!important;line-height:1!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;cursor:pointer!important}
+main>.mp720-bar[hidden],main>.mp720-head[hidden]{display:none!important}
+main>.mp720-bar .mp690-badge{width:20px!important;height:20px!important;min-width:20px!important;flex:none!important;display:block!important;border-radius:5px!important;margin:0!important;padding:0!important;background:transparent!important}
+main>.mp720-bar .mp690-name{flex:none!important;font-size:12.5px!important;font-weight:800!important;color:#064637!important;letter-spacing:-.02em!important;line-height:1!important;margin:0!important;padding:0!important}
+main>.mp720-bar .mp690-sub{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:10.5px!important;font-weight:600!important;color:#6d8177!important;line-height:1.1!important;margin:0!important;padding:0!important}
+main>.mp720-bar .mp720-intro{flex:none!important;height:22px!important;padding:0 8px!important;margin:0 0 0 4px!important;border:1px solid #b8cfc3!important;border-radius:7px!important;background:#fff!important;color:#064637!important;font-size:10.5px!important;font-weight:750!important;line-height:1!important;cursor:pointer!important}
+main>.mp720-head{display:flex!important;align-items:center!important;gap:10px!important;padding:4px 4px 8px!important;margin:0!important}
+main>.mp720-head .mp720-mark{width:46px!important;height:46px!important;flex:none!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#fff!important;border:1px solid #d7e6dd!important;overflow:hidden!important}
+main>.mp720-head .mp720-mark img{width:44px!important;height:44px!important;object-fit:contain!important;display:block!important}
+main>.mp720-head h2{margin:0!important;font-size:24px!important;font-weight:900!important;line-height:1.15!important;color:#084d3c!important;letter-spacing:-.02em!important}
+main>.mp720-head p{margin:2px 0 0!important;font-size:13px!important;line-height:1.3!important;color:#385b50!important;font-weight:650!important}
+</style>
+<script id="mp720-core-home">
+(()=>{
+ const main=document.querySelector('main');if(!main)return;
+ const bar=document.createElement('div');bar.className='mp720-bar';bar.hidden=true;
+ bar.innerHTML='<img class="mp690-badge" src="logo-dark.svg?v=591" alt="" width="20" height="20"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶으로</span><button type="button" class="mp720-intro" aria-label="브랜드 소개">소개</button>';
+ const head=document.createElement('div');head.className='mp720-head';head.hidden=true;
+ head.innerHTML='<span class="mp720-mark"><img src="logo-dark.svg?v=591" alt="머니플러스"></span><div class="mp720-copy"><h2></h2><p></p></div>';
+ let last='';
+ function sync(){
+  const core=document.body.classList.contains('mp554-core');
+  const sub=core?[...document.querySelectorAll('.core-sub')].find(x=>!x.hidden&&x.offsetParent!==null):null;
+  if(!sub){if(!bar.hidden)bar.hidden=true;if(!head.hidden)head.hidden=true;last='';return}
+  const save=document.body.classList.contains('mp564-save')||sub.classList.contains('mp637Savings');
+  const mode=save?'save':'grow';
+  if(mode!==last){last=mode;head.querySelector('h2').textContent=save?'모으다':'불리다';head.querySelector('p').textContent=save?'저축·금융·생활혜택':'투자·미래자산'}
+  if(head.nextElementSibling!==sub||bar.nextElementSibling!==head){sub.parentNode.insertBefore(bar,sub);bar.after(head)}
+  if(bar.hidden)bar.hidden=false;if(head.hidden)head.hidden=false;
+ }
+ bar.querySelector('.mp720-intro').addEventListener('click',e=>{e.stopPropagation();const b=document.getElementById('mp590Brand');if(b)b.click()});
+ bar.addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
+ let q=false;const schedule=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;sync()})};
+ new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
+ document.addEventListener('click',()=>setTimeout(sync,30));
+ sync();
+})();
+</script>
 </body></html>

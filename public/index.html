@@ -2169,12 +2169,20 @@ function generate(){if(!$('mp619AIForm').reportValidity())return false;$('mp619P
 $('mp619AIForm').onsubmit=e=>{e.preventDefault();generate()};
 $('mp619AIForm').addEventListener('input',()=>{$('mp619Prompt').value='';$('mp619Status').textContent=''});
 $('mp619Copy').onclick=()=>{if(!$('mp619Prompt').value&&!generate())return;return window.mp636Request.copy($('mp619Prompt').value,$('mp619Prompt'),$('mp619Status'));};
-const pager=document.createElement('div');pager.id='mp619BuildPager';pager.hidden=true;pager.innerHTML='<div class="mp619-pager-top"><button id="mp619Back" type="button">‹ 모으다</button><strong tabindex="0" id="mp619Title"></strong><span id="mp619Count"></span></div>';sub.before(pager);
+const HOT_ACCENTS=['#2563eb','#047857','#7c3aed','#b45309','#7c3aed','#d97706','#956519','#1768cf','#1768cf'],HOT_TINTS=['#EDF4FF','#E9F6F0','#F2EEFF','#FCF2E6','#F2EEFF','#FEF4E4','#F7F1E4','#EBF3FE','#EBF3FE'],HOT_RIMS=['#C9DBFB','#BFE3D3','#D8CCFA','#EDD3AE','#D8CCFA','#F2D9A8','#E3D2AF','#C2DAF7','#C2DAF7'];
+const pager=document.createElement('div');pager.id='mp619BuildPager';pager.hidden=true;pager.innerHTML='<button type="button" class="mp690-brandbar mp721-bar" aria-label="머니플러스 · 홈으로 이동"><img class="mp690-badge" src="logo-dark.svg?v=591" alt="" width="20" height="20"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶으로</span></button><div class="mp721-head"><span class="mp721-mark" aria-hidden="true"></span><div class="mp721-copy"><h2 tabindex="0" id="mp619Title"></h2><p><span id="mp619Desc"></span><span id="mp619Count"></span></p></div><button id="mp619Back" type="button">‹ 모으다</button></div>';sub.before(pager);
+pager.querySelector('.mp721-bar').addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
 function current(){if(!body.classList.contains('mp619-build-detail'))return -1;return groups.findIndex(g=>g.ids.some(id=>$(id)&&!$(id).hidden))}
 function sync(){
  const i=current();pager.hidden=i<0;
+ document.querySelectorAll('.mp721-dup').forEach(h=>h.classList.remove('mp721-dup'));
  if(i<0)return;
- $('mp619Title').textContent=groups[i].title;$('mp619Count').textContent=(i+1)+' / '+groups.length;
+ const g=groups[i];
+ $('mp619Title').textContent=g.title;$('mp619Desc').textContent=g.description||'';$('mp619Count').textContent=(i+1)+' / '+groups.length;
+ const mark=pager.querySelector('.mp721-mark');
+ if(mark){mark.style.setProperty('--mc',HOT_ACCENTS[i]);mark.style.setProperty('--mt',HOT_TINTS[i]);mark.style.setProperty('--mb',HOT_RIMS[i]);mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(window.mp618LineIcons[g.icon]||'')+'</svg>'}
+ const key=t=>String(t||'').replace(/[^\p{L}\p{N}]/gu,''),want=key(g.title);
+ document.querySelectorAll('#panels h2').forEach(h=>{if(key(h.textContent)===want&&!h.closest('[hidden]'))h.classList.add('mp721-dup')});
 }
 function open(i){
  if(!Number.isInteger(i)||i<0||i>=groups.length)return false;
@@ -3050,4 +3058,54 @@ main>.mp720-head p{margin:2px 0 0!important;font-size:13px!important;line-height
  sync();
 })();
 </script>
+<style id="mp721-detail-header">
+/* Save submenu detail: thin 32px brand bar + G+/A+/MM+ style 46px icon header, menu title shown once. */
+body.mp619-build-detail #mp619BuildPager:not([hidden]){display:block!important;background:#fff!important;border:1px solid #d0e2d9!important;border-radius:14px!important;padding:0 10px 4px!important;margin:3px 0 9px!important;overflow:hidden!important;box-sizing:border-box!important}
+#mp619BuildPager>.mp721-bar{display:flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important;width:calc(100% + 20px)!important;height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 10px!important;margin:0 -10px 8px!important;border:0!important;border-bottom:1px solid #dce8e0!important;border-radius:0!important;background:#edf4ef!important;color:#173c32!important;font:inherit!important;font-size:12px!important;font-weight:400!important;line-height:1!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;cursor:pointer!important;box-shadow:none!important;text-shadow:none!important;-webkit-tap-highlight-color:transparent}
+#mp619BuildPager>.mp721-bar:active{background:#e3efe8!important}
+#mp619BuildPager>.mp721-bar:focus-visible{outline:2px solid #08795b!important;outline-offset:-2px!important}
+#mp619BuildPager>.mp721-bar .mp690-badge{width:20px!important;height:20px!important;min-width:20px!important;flex:none!important;display:block!important;border-radius:5px!important;margin:0!important;padding:0!important;background:transparent!important}
+#mp619BuildPager>.mp721-bar .mp690-name{flex:none!important;font-size:12.5px!important;font-weight:800!important;color:#064637!important;letter-spacing:-.02em!important;line-height:1!important;margin:0!important;padding:0!important;background:transparent!important}
+#mp619BuildPager>.mp721-bar .mp690-sub{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:10.5px!important;font-weight:600!important;color:#6d8177!important;line-height:1.1!important;margin:0!important;padding:0!important;background:transparent!important}
+#mp619BuildPager .mp721-head{display:flex!important;align-items:center!important;gap:10px!important;padding:2px 0 10px!important;margin:0!important;border-bottom:1px solid #dce8e0!important}
+#mp619BuildPager .mp721-mark{width:46px!important;height:46px!important;min-width:46px!important;flex:none!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;border-radius:12px!important;background:var(--mt,#eef6f1)!important;border:1.5px solid var(--mb,#d7e6dd)!important;color:var(--mc,#047857)!important}
+#mp619BuildPager .mp721-mark svg{width:27px!important;height:27px!important;display:block!important}
+#mp619BuildPager .mp721-copy{flex:1 1 auto!important;min-width:0!important}
+#mp619BuildPager #mp619Title{display:block!important;margin:0!important;font-size:clamp(20px,6vw,24px)!important;font-weight:900!important;line-height:1.15!important;letter-spacing:-.02em!important;color:#07543f!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mp619BuildPager #mp619Title:focus-visible{outline:2px solid #08795b!important;outline-offset:2px!important;border-radius:6px}
+#mp619BuildPager .mp721-copy p{display:flex!important;align-items:center!important;gap:6px!important;margin:2px 0 0!important;min-width:0!important;font-size:13px!important;font-weight:650!important;line-height:1.3!important;color:#53665e!important}
+#mp619BuildPager #mp619Desc{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#mp619BuildPager #mp619Count{flex:none!important;font-size:11.5px!important;font-weight:750!important;color:#4f6f61!important;background:#eef5f0!important;border:1px solid #d7e6dd!important;border-radius:999px!important;padding:1px 7px!important;line-height:1.25!important;white-space:nowrap!important}
+#mp619BuildPager #mp619Back{flex:none!important;min-height:39px!important;height:auto!important;padding:9px 9px!important;margin:0!important;font-size:13px!important;font-weight:700!important;line-height:1.1!important;color:#07543f!important;background:#e5f1ea!important;border:0!important;border-radius:10px!important;white-space:nowrap!important;cursor:pointer!important}
+/* Hide the in-card duplicate h2 so the submenu name appears once in the header. */
+#panels .mp721-dup{display:none!important}
+@media(max-width:380px){
+ #mp619BuildPager .mp721-copy p{font-size:12px!important;gap:5px!important}
+ #mp619BuildPager #mp619Count{font-size:11px!important;padding:1px 6px!important}
+}
+@media(max-width:350px){
+ #mp619BuildPager .mp721-head{gap:8px!important}
+ #mp619BuildPager .mp721-mark{width:42px!important;height:42px!important;min-width:42px!important}
+ #mp619BuildPager .mp721-mark svg{width:24px!important;height:24px!important}
+ #mp619BuildPager #mp619Title{font-size:19px!important}
+ #mp619BuildPager .mp721-copy p{font-size:12px!important}
+ #mp619BuildPager #mp619Back{padding:8px 7px!important;font-size:12px!important}
+}
+/* Main SIDONSI (#mpEduMessage): Pretendard, fixed single line that fits at 360/390. */
+body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide .mp604Speech #mpEduMessage{
+ font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif!important;
+ font-size:clamp(11.5px,3.4vw,13.5px)!important;
+ font-weight:750!important;
+ line-height:1.3!important;
+ letter-spacing:-.03em!important;
+ color:#084D3C!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ word-break:normal!important;
+ overflow-wrap:normal!important;
+ max-width:100%!important;
+ margin:0!important;
+}
+</style>
 </body></html>

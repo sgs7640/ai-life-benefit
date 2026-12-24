@@ -3048,7 +3048,7 @@ main>.mp720-head p{margin:2px 0 0!important;font-size:13px!important;line-height
   if(!sub){if(!bar.hidden)bar.hidden=true;if(!head.hidden)head.hidden=true;last='';return}
   const save=document.body.classList.contains('mp564-save')||sub.classList.contains('mp637Savings');
   const mode=save?'save':'grow';
-  if(mode!==last){last=mode;head.querySelector('h2').textContent=save?'모으다':'불리다';head.querySelector('p').textContent=save?'저축·금융·생활혜택':'투자·미래자산';const mark=head.querySelector('.mp720-mark'),badge=bar.querySelector('.mp690-badge');if(save){head.classList.remove('mp810-grow');mark.innerHTML='<img src="logo-dark.svg?v=591" alt="머니플러스">';if(badge&&badge.classList.contains('mp810-mini'))badge.outerHTML='<img class="mp690-badge" src="logo-dark.svg?v=591" alt="" width="20" height="20">'}else{head.classList.add('mp810-grow');mark.innerHTML='<span class="mp606Mark mp627I mp810-mark" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span>';if(badge&&!badge.classList.contains('mp810-mini'))badge.outerHTML='<span class="mp690-badge mp606Mark mp627I mp810-mini" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span>'}}
+  if(mode!==last){last=mode;head.querySelector('h2').textContent=save?'모으다':'불리다';head.querySelector('p').textContent=save?'저축·금융·생활혜택':'투자·미래자산';const mark=head.querySelector('.mp720-mark'),badge=bar.querySelector('.mp690-badge');if(save){head.classList.remove('mp810-grow');head.classList.add('mp813-save');mark.innerHTML='<span class="mp606Mark mp813-mark" aria-hidden="true"><span class="mp606Glyph">S<sup>+</sup></span></span>';if(badge&&!badge.classList.contains('mp813-mini'))badge.outerHTML='<span class="mp690-badge mp606Mark mp813-mini" aria-hidden="true"><span class="mp606Glyph">S<sup>+</sup></span></span>'}else{head.classList.remove('mp813-save');head.classList.add('mp810-grow');mark.innerHTML='<span class="mp606Mark mp627I mp810-mark" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span>';if(badge&&!badge.classList.contains('mp810-mini'))badge.outerHTML='<span class="mp690-badge mp606Mark mp627I mp810-mini" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span>'}}
   const sb=document.getElementById('mp770SaveBubble');
   const follow=(sb&&sb.parentNode===sub.parentNode&&sb.previousElementSibling===head)?sb:sub;
   if(bar.nextElementSibling!==head||head.nextElementSibling!==follow){sub.parentNode.insertBefore(bar,follow);bar.after(head)}
@@ -4467,6 +4467,78 @@ if(dep){
   }
 }
 }catch(e){ console.error('mp812',e); }
+})();
+</script>
+
+<style id="mp813-flush-css">
+/* 2026-12-25 모으다 · 투자의 신+ · 쉬운 AI+: 여백 없는 흰색 한 덩어리 (불리다 홈 톤 통일) */
+
+/* A. 모으다 서브메뉴 상단 마크: M+ → S+ (흰 바탕 + 1.5px #059669 아웃라인 · 34px) */
+body.mp554-core main>.mp720-head.mp813-save .mp720-mark{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;background:transparent!important;border:0!important;border-radius:10px!important;overflow:visible!important}
+body.mp554-core main>.mp720-head.mp813-save .mp720-mark .mp606Mark.mp813-mark{--mp606-size:34px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;border-radius:10px!important;background:#FFFFFF!important;border:1.5px solid #059669!important;box-shadow:none!important;color:#059669!important;overflow:hidden!important}
+body.mp554-core main>.mp720-head.mp813-save .mp720-mark .mp606Mark.mp813-mark .mp606Glyph{font-size:22px!important;line-height:1!important;color:#059669!important;letter-spacing:-.06em!important}
+body.mp554-core main>.mp720-head.mp813-save .mp720-mark .mp606Mark.mp813-mark .mp606Glyph sup{font-size:14px!important;line-height:1!important;color:#059669!important}
+/* A-2. 얇은 브랜드 바(메뉴·상세)의 미니 S+ 아웃라인 배지 */
+main>.mp720-bar .mp690-badge.mp813-mini,#mp619BuildPager>.mp721-bar .mp690-badge.mp813-mini{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 20px!important;width:20px!important;height:20px!important;min-width:20px!important;max-width:20px!important;border-radius:5px!important;margin:0!important;padding:0!important;background:#FFFFFF!important;color:#059669!important;border:1.5px solid #059669!important;box-shadow:none!important;overflow:hidden!important;--mp606-size:22px!important}
+main>.mp720-bar .mp690-badge.mp813-mini .mp606Glyph,#mp619BuildPager>.mp721-bar .mp690-badge.mp813-mini .mp606Glyph{font-size:15px!important;line-height:1!important;color:#059669!important}
+main>.mp720-bar .mp690-badge.mp813-mini .mp606Glyph sup,#mp619BuildPager>.mp721-bar .mp690-badge.mp813-mini .mp606Glyph sup{font-size:.62em!important;line-height:1!important;top:-.42em!important;color:#059669!important}
+
+/* B. 모으다 홈: 8개 2열 카드 + AI 맞춤 혜택+ = 여백 0 흰색 한 덩어리 (맨 위/아래 14px 라운드) */
+body.mp554-core .core-sub.mp637Savings{gap:0!important;row-gap:0!important;column-gap:0!important;margin:6px 0 8px!important;background:transparent!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner{--mp813-row:clamp(70px,10.4svh,90px);grid-column:auto!important;height:var(--mp813-row)!important;min-height:var(--mp813-row)!important;max-height:var(--mp813-row)!important;margin:0!important;padding:8px 12px!important;border:0!important;border-radius:0!important;background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;grid-template-columns:26px minmax(0,1fr)!important;column-gap:10px!important;row-gap:2px!important;align-content:center!important;align-items:center!important;overflow:hidden!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner:nth-child(n+3){border-top:1px solid #EEF2F0!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner:nth-child(even){border-left:1px solid #EEF2F0!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner:first-child{border-radius:14px 0 0 0!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner:nth-child(2){border-radius:0 14px 0 0!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637AI.mp618Card.mp619Corner{grid-column:1/-1!important;border-left:0!important;border-radius:0 0 14px 14px!important;background:#FFFFFF!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>svg{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;max-height:22px!important;color:#059669!important;stroke:#059669!important;stroke-width:1.5!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>strong{grid-column:2!important;grid-row:1!important;justify-self:start!important;align-self:center!important;text-align:left!important;font-size:clamp(13.5px,3.85vw,16.5px)!important;font-weight:850!important;color:#172B2A!important;letter-spacing:-.03em!important;line-height:1.2!important;white-space:normal!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>small{grid-column:2!important;grid-row:2!important;justify-self:start!important;align-self:center!important;text-align:left!important;font-size:clamp(10.5px,2.9vw,13px)!important;font-weight:600!important;color:#6B7C74!important;line-height:1.3!important;white-space:normal!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637AI.mp618Card.mp619Corner>strong,body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637AI.mp618Card.mp619Corner>strong sup{color:#084d3c!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637AI.mp618Card.mp619Corner>strong span{color:#91660b!important}
+body.mp554-core .core-sub.mp637Savings>.mp567-card{margin-top:8px!important}
+@media (max-width:370px){
+ body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637Honey.mp618Card.mp619Corner>strong{font-size:12.2px!important}
+}
+
+/* C. 투자의 신+: 4개 탭 + AI 맞춤 투자 + 나의 맞춤 포트폴리오 = 여백 0 흰색 한 덩어리 */
+#mp594Mentor #mp594Tabs{gap:0!important;row-gap:0!important;column-gap:0!important;margin:6px 0 14px!important;border-radius:14px!important;overflow:hidden!important;background:transparent!important}
+#mp594Mentor #mp594Tabs button{min-height:56px!important;height:auto!important;margin:0!important;padding:8px 10px!important;border:0!important;border-radius:0!important;background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;color:#5E6F68!important;font-size:14px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;text-align:center!important}
+#mp594Mentor #mp594Tabs button:nth-child(n+3){box-shadow:inset 0 1px 0 0 #EEF2F0!important}
+#mp594Mentor #mp594Tabs button:nth-child(2){box-shadow:inset 1px 0 0 0 #EEF2F0!important}
+#mp594Mentor #mp594Tabs button:nth-child(4){box-shadow:inset 1px 0 0 0 #EEF2F0,inset 0 1px 0 0 #EEF2F0!important}
+#mp594Mentor #mp594Tabs button[data-tab594="analysis"],#mp594Mentor #mp594Tabs button[data-tab594="portfolio"]{grid-column:1/-1!important;min-height:56px!important;border:0!important;border-radius:0!important;background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;font-weight:800!important;color:#7A5A14!important}
+#mp594Mentor #mp594Tabs button[data-tab594="analysis"]{font-size:17px!important}
+#mp594Mentor #mp594Tabs button[data-tab594="portfolio"]{font-size:16px!important}
+#mp594Mentor #mp594Tabs button[aria-pressed="true"]{background:#FFFFFF!important;color:#064E3B!important;font-weight:800!important;box-shadow:inset 0 0 0 1.5px #059669!important}
+#mp594Mentor #mp594Tabs button[data-tab594="analysis"][aria-pressed="true"],#mp594Mentor #mp594Tabs button[data-tab594="portfolio"][aria-pressed="true"]{background:#FFFFFF!important;color:#6B4A0E!important;box-shadow:inset 0 0 0 1.5px #B38B2C!important}
+
+/* D. 쉬운 AI+: 4개 탭 = 여백 0 흰색 한 덩어리 */
+#mp622Easy #mp622Tabs{gap:0!important;row-gap:0!important;column-gap:0!important;margin:6px 0 12px!important;border-radius:14px!important;overflow:hidden!important;background:transparent!important}
+#mp622Easy #mp622Tabs button{min-height:56px!important;margin:0!important;padding:8px 6px!important;border:0!important;border-radius:0!important;background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;color:#5E6F68!important;font-size:14px!important;font-weight:700!important;line-height:1.25!important;text-align:center!important}
+#mp622Easy #mp622Tabs button:nth-child(n+3){box-shadow:inset 0 1px 0 0 #EEF2F0!important}
+#mp622Easy #mp622Tabs button:nth-child(2){box-shadow:inset 1px 0 0 0 #EEF2F0!important}
+#mp622Easy #mp622Tabs button:nth-child(4){box-shadow:inset 1px 0 0 0 #EEF2F0,inset 0 1px 0 0 #EEF2F0!important}
+#mp622Easy #mp622Tabs button[aria-pressed="true"]{background:#FFFFFF!important;color:#064E3B!important;font-weight:800!important;box-shadow:inset 0 0 0 1.5px #059669!important}
+</style>
+<script id="mp813-flush-script">
+(()=>{
+'use strict';
+try{
+ /* 모으다 상세 화면 상단 얇은 브랜드 바의 미니 배지도 S+ 아웃라인으로 (메뉴 화면은 mp720-core-home sync가 처리) */
+ const swap=()=>{
+  const bar=document.querySelector('#mp619BuildPager .mp721-bar');
+  if(!bar||bar.dataset.mp813)return;
+  const b=bar.querySelector('.mp690-badge');
+  if(!b)return;
+  const sp=document.createElement('span');
+  sp.className='mp690-badge mp606Mark mp813-mini';sp.setAttribute('aria-hidden','true');
+  sp.innerHTML='<span class="mp606Glyph">S<sup>+</sup></span>';
+  b.replaceWith(sp);bar.dataset.mp813='1';
+ };
+ if(typeof MutationObserver!=='undefined')new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});
+ swap();
+}catch(e){ console.error('mp813',e); }
 })();
 </script>
 </body></html>

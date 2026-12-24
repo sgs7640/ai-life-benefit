@@ -69,5 +69,17 @@
       "kind": "official"
     }
   ],
-  "note": "영상은 공식·교육용 출처만 연결했습니다. 특정 종목 추천이나 매수 권유가 아닙니다."
+  "note": "영상은 공식·교육용 출처만 연결했습니다. 특정 종목 추천이나 매수 권유가 아닙니다.",
+  "featured": [
+    {
+      "id": "yt-3week-2026",
+      "title": "비전문가 3주 앱 제작기",
+      "line": "공개 예정 · 머니톡톡에서 보기 ›",
+      "status": "coming_soon",
+      "url": "",
+      "badge": "유튜브",
+      "thumb": "assets/yt-3week-thumb.webp",
+      "kind": "youtube"
+    }
+  ]
 }

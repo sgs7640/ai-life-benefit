@@ -3500,10 +3500,11 @@ main>#mp770SaveBubble,main>#mp770GrowBubble{margin:8px 0!important}
 })();
 </script>
 <style id="mp800-white-menu-css">
-/* mp800: 메인 홈 5개 메뉴 탭 — 하나로 붙은 흰색 리스트(간격 0 · 높이 10% 축소) + 시돈시 말풍선 글자 확대 */
-html body:not(.detail-page):not(.mp554-core){--mp618-row:clamp(57.6px,calc((100dvh - 260px)*.1512),75.6px)}
+/* mp800: 메인 홈 5개 메뉴 탭 — 하나로 붙은 흰색 리스트(간격 0 · 높이 10% 상향) + 흰 배경 시돈시(캐릭터 +30%) + 아래 팀 라인과 간격 0 밀착 */
+html body:not(.detail-page):not(.mp554-core){--mp618-row:clamp(63.4px,calc((100dvh - 260px)*.16632),83.2px)}
 html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav:has(>.mp618Home:not([hidden])){
   row-gap:0!important;column-gap:0!important;gap:0!important;
+  margin-bottom:0!important;
   filter:drop-shadow(0 2px 6px rgba(20,55,44,.09));
 }
 html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){
@@ -3519,13 +3520,34 @@ html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Ho
   transition:background-color .12s ease;
 }
 html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])[data-core="build"]{border-radius:14px 14px 0 0!important}
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])#mp622EasyTile{border-radius:0 0 14px 14px!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])#mp622EasyTile{border-radius:0!important}
 html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):not([data-core="build"]){border-top:1px solid #EEF2F0!important}
 @media (hover:hover){
   html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):hover{background:#FAFCFB!important;background-color:#FAFCFB!important}
 }
 html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):active{background:#F4F7F5!important;background-color:#F4F7F5!important}
 html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):focus-visible{outline:3px solid #07523c!important;outline-offset:-4px!important}
+/* 시돈시 안내: 흰 배경 + 위 메뉴·아래 행복플러스/한우플러스 라인과 간격 0으로 밀착 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow{row-gap:0!important;margin:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide{
+  background:#FFFFFF!important;
+  background-color:#FFFFFF!important;
+  border-top:1px solid #EEF2F0!important;
+  border-radius:0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide .mp604Speech{border-color:#E5EBE8!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide .mp604Speech::before{border-color:#E5EBE8!important}
+/* 시돈시 캐릭터 30% 확대 (35px → 45.5px, 비율 유지) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide .mp605MascotStack :is(#mpMascotOpen,#mpMascot){
+  width:45.5px!important;height:45.5px!important;
+}
+/* 행복플러스·한우플러스 타일: 시돈시 박스 아래에 밀착(상단 모서리 각짐 · 1px #EEF2F0 구분선) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile{
+  border-radius:0 0 14px 14px!important;
+  border-color:#EEF2F0!important;
+  box-shadow:none!important;
+}
 /* 시돈시 말풍선: 글자 확대 + 필요 시 2줄까지 자연스럽게 (1줄 잘림 방지) */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide .mp604Speech #mpEduMessage{
   font-size:clamp(14.5px,3.9vw,15.5px)!important;

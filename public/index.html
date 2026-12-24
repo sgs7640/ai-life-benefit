@@ -2762,18 +2762,68 @@ body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637Honey{position:rela
 (()=>{
  const {coreSub}=window.mp561Core;
  const names=new Set(['지역화폐 주유소','통신비 절약','맞춤복지','정부지원금','여행·생활정보','생활물가정보','금융·절세','숨은 돈 찾기','AI 맞춤 혜택⁺']);
+ const honeyNames=new Set(['지역화폐 주유소','통신비 절약','맞춤복지','정부지원금','여행·생활정보','생활물가정보','금융·절세','숨은 돈 찾기']);
+ const SEEN_KEY='mp-honey-seen-v1';
+ const FALLBACK={maxCount:3,manual:[],auto:['지역화폐 주유소','통신비 절약','여행·생활정보'].map(id=>({id,updatedAt:'',expiresAt:''}))};
+ let picks=null,picked=[];
+ const norm=s=>(s||'').trim().replace(/\+$/,'⁺');
+ const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+ const readSeen=()=>{try{const o=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}};
+ const writeSeen=o=>{try{localStorage.setItem(SEEN_KEY,JSON.stringify(o))}catch(e){}};
+ function selectPicks(){
+  const src=picks||FALLBACK;
+  const max=Math.min(3,Math.max(1,Number(src.maxCount)||3));
+  const t=today(),seen=readSeen(),used=new Set(),selected=[];
+  const list=[...(Array.isArray(src.manual)?src.manual:[]),...(Array.isArray(src.auto)?src.auto:[])];
+  for(const x of list){
+   if(!x||typeof x!=='object')continue;
+   const id=norm(x.id);
+   if(!honeyNames.has(id)||used.has(id))continue;
+   const exp=String(x.expiresAt||'').trim();
+   if(exp&&exp<t)continue;
+   used.add(id);
+   selected.push({id,updatedAt:String(x.updatedAt||'')});
+   if(selected.length>=max)break;
+  }
+  return selected.filter(x=>seen[x.id]===undefined||String(seen[x.id])!==x.updatedAt);
+ }
+ function apply(){
+  const rows=[...coreSub.querySelectorAll(':scope > button.mp619Corner')];
+  if(!rows.length)return;
+  picked=selectPicks();
+  const honey=new Set(picked.map(x=>x.id));
+  for(const x of rows){
+   const id=norm(x.querySelector('strong')?.textContent);
+   if(!honey.has(id)){x.classList.remove('mp637Honey');const old=x.querySelector('.mp641-honey');if(old)old.remove();continue}
+   x.classList.add('mp637Honey');
+   if(!x.querySelector('.mp641-honey')){const badge=document.createElement('span');badge.className='mp641-honey';badge.setAttribute('aria-hidden','true');badge.textContent='🍯';x.append(badge)}
+  }
+ }
+ coreSub.addEventListener('click',e=>{
+  const b=e.target.closest('button.mp637Honey');if(!b)return;
+  const id=norm(b.querySelector('strong')?.textContent);
+  const item=picked.find(x=>x.id===id);if(!item)return;
+  const seen=readSeen();seen[id]=item.updatedAt;writeSeen(seen);
+ },true);
+ function load(){
+  apply();
+  fetch(new URL('honey-picks.json',location.href).href,{cache:'no-store'})
+   .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+   .then(d=>{if(!d||typeof d!=='object')throw new Error('invalid');picks=d;apply()})
+   .catch(()=>{picks=null;apply()});
+ }
  new MutationObserver(()=>{
   const rows=[...coreSub.querySelectorAll(':scope > button.mp619Corner')];
   const active=rows.length===9&&rows.every(x=>names.has(x.querySelector('strong')?.textContent.replace(/\+$/,'⁺')));
   coreSub.classList.toggle('mp637Savings',active);
   if(!active)return;
   for(const x of rows)x.classList.add('mp637Tile');
-  const honey=new Set(['지역화폐 주유소','통신비 절약','여행·생활정보']);
-  for(const x of rows){if(!honey.has(x.querySelector('strong')?.textContent.trim()))continue;x.classList.add('mp637Honey');if(!x.querySelector('.mp641-honey')){const badge=document.createElement('span');badge.className='mp641-honey';badge.setAttribute('aria-hidden','true');badge.textContent='🍯';x.append(badge)}}
+  apply();
   const ai=rows.at(-1);ai.classList.add('mp637AI');ai.setAttribute('aria-label','AI 맞춤 혜택⁺');
   const title=ai.querySelector('strong');
   if(!title.querySelector('sup'))title.innerHTML='<span>AI</span> 맞춤 혜택<sup>+</sup>';
  }).observe(coreSub,{childList:true});
+ load();
 })();
 </script>
 <style id="mp640InvestPickle">

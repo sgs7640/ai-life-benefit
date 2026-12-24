@@ -1,0 +1,42 @@
+name: Update Honey Picks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 22 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: honey-picks-update
+  cancel-in-progress: false
+
+jobs:
+  update-honey-picks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update Honey Picks
+        run: python scripts/update_honey_picks.py
+
+      - name: Save Honey Picks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/honey-picks.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update honey picks (auto)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

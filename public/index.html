@@ -3445,4 +3445,40 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  if(typeof window.mp619BuildOpen==='function'){window.mp619BuildHousing=()=>window.mp619BuildOpen(2)}
 })();
 </script>
+<style id="mp770-core-home-guide-css">
+/* 모으다/불리다 홈 맨 아래 46px 초슬림 시돈시 1줄 말풍선 */
+main>#mp770SaveBubble,main>#mp770GrowBubble{margin:8px 0 0!important}
+#mp770SaveBubble[hidden],#mp770GrowBubble[hidden]{display:none!important}
+</style>
+<script id="mp770-core-home-guide">
+(()=>{
+ const body=document.body,main=document.querySelector('main'),sub=window.mp561Core&&window.mp561Core.coreSub;
+ if(!main||!sub||document.getElementById('mp770SaveBubble'))return;
+ const srcImg=document.getElementById('mpMascot');
+ function bubble(id,text){
+  const a=document.createElement('aside');a.className='mp540-guide';a.id=id;a.hidden=true;a.setAttribute('aria-label','시돈시 경제 길잡이');
+  a.innerHTML='<img alt="시돈시"><div><strong></strong><p aria-live="polite"></p></div>';
+  const img=a.querySelector('img');if(srcImg&&srcImg.src)img.src=srcImg.src;
+  a.querySelector('p').textContent=text;
+  return a;
+ }
+ const save=bubble('mp770SaveBubble','한번 더 살피면 새는 돈이 줄어들어요');
+ const grow=bubble('mp770GrowBubble','종잣돈에 시간을 더하면 스스로 일해요');
+ sub.after(save);save.after(grow);
+ function mode(){
+  if(body.classList.contains('detail-page')||body.classList.contains('mp619-build-detail')||body.classList.contains('mp722-grow-detail')||body.classList.contains('mp560-media')||body.classList.contains('mp560-profile'))return '';
+  if(!body.classList.contains('mp554-core'))return '';
+  const vis=[...document.querySelectorAll('.core-sub')].some(x=>!x.hidden&&x.offsetParent!==null);
+  if(!vis)return '';
+  const p=document.querySelector('#nav [data-core][aria-pressed="true"]');
+  if(p){if(p.dataset.core==='grow')return 'grow';if(p.dataset.core==='build')return 'save'}
+  const h=document.querySelector('main>.mp720-head h2'),t=h?h.textContent.trim():'';
+  return t==='불리다'?'grow':t==='모으다'?'save':'';
+ }
+ function sync(){const m=mode();save.hidden=m!=='save';grow.hidden=m!=='grow'}
+ let q=false;const schedule=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;sync()})};
+ new MutationObserver(schedule).observe(body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
+ sync();
+})();
+</script>
 </body></html>

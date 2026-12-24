@@ -260,10 +260,9 @@ for(const [label,q] of [['장애인 복지','장애'],['청년 지원','청년']
 extra('water','수도요금 절약','<p>현재 월 수도요금과 목표 요금을 비교합니다.</p>');calc('water',[['a','현재 월 수도요금',30000],['b','목표 월 수도요금',25000]],v=>'연간 절약 목표 '+money((v.a-v.b)*12));
 extra('regional','지역화폐·온누리','<p>지역별 가맹점, 할인율 및 한도는 공식 안내에서 확인하세요. 자동 연동 전입니다.</p><p><a href="https://www.onnuri-giftcard.com/" target="_blank" rel="noopener">온누리상품권 안내</a></p><button id="regionalFuel">지역화폐 주유소 확인</button>');$('regionalFuel').onclick=()=>show('fuel');
 extra('pension','연금·절세 안내','<p>국민연금 예상액은 공식 조회를 이용하세요. 개인연금·ISA 절세 자동 계산은 후속 기능입니다.</p><p><a href="https://www.nps.or.kr/" target="_blank" rel="noopener">국민연금공단</a></p><button id="pensionAsset">미래자산 계산</button>');$('pensionAsset').onclick=()=>show('asset');
-extra('tips','생활 꿀팁','<p>주유 전 판매가격과 할인 한도를 함께 비교하세요.</p><p>생필품은 동일 단위당 가격으로 비교하세요.</p><p>카드포인트와 미환급금은 공식 사이트에서 확인하세요.</p>'+link('https://www.cardpoint.or.kr','카드포인트')+link('https://www.gov.kr','정부24')+'<p>자동 수집 전: 기본 안내입니다.</p>');
 extra('financialPolicy','신규 금융계좌·절세제도',`<div class="mp700-stamp" role="note"><b>최종 공식 자료 확인일 2026. 12. 23.</b><span>법령·부처 발표 기준 · 확정·시행과 발표·추진안을 구분 표시 · 자동 갱신 미연동</span></div><div class="mp700-card"><h3 class="mp700-h"><span class="mp700-badge ok">확정·시행</span> 2027년 신설 ‘생산적금융 ISA’</h3><ul class="mp700-list"><li><b>근거·시기</b> 조세특례제한법 제91조의29 신설(법률 제22152호, 2026. 12. 22. 공포 · 2027. 1. 1. 시행). 2027. 1. 1. 이후 가입·연장분부터 적용.</li><li><b>세제 혜택</b> 계좌 안 이자·배당소득을 <b>한도 없이 전액 비과세</b>(농어촌특별세도 비과세).</li><li><b>납입·기간</b> 연 2,000만원(미사용 한도 이월 가능), <b>총 2억원</b>. 계약기간 3년 이상, 만기 전 연장 가능.</li><li><b>투자 대상</b> 국내 상장주식, 국내 주식형 펀드(집합투자재산의 60% 이상 국내 상장주식), 국민성장펀드, 기업성장집합투자기구(BDC), 예탁금 등. 해외 주식·해외지수 ETF·예·적금은 편입 불가(세부 범위는 시행령).</li><li><b>가입 대상</b> 19세 이상 거주자 또는 직전 과세기간 근로소득이 있는 15세 이상. 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었던 사람은 제외.</li><li><b>청년 혜택</b> 대통령령으로 정하는 청년(정부안 만 15~34세 + 군복무 최대 6년)이 직전 과세기간 총급여 7,500만원(종합소득 6,300만원) 이하이면 납입금의 10%를 <b>연 200만원 한도 소득공제</b>(세액공제 아님).</li><li><b>중도해지</b> 3년 안에 원금을 넘겨 인출하거나 해지하면 비과세받은 세금을 추징. 청년 소득공제분은 인출액의 2.4%를 추가 추징.</li></ul><p class="mp700-warn">주의: 법 시행일(2027. 1. 1.)과 <b>계좌 출시일은 다릅니다.</b> 금융위원회는 2026. 9. 28. <b>2027년 하반기 출시</b>를 예고했습니다. 기존 ISA·청년도약계좌·청년미래적금 만기 잔액은 해지일이 속한 달의 다음 달 말일까지 연간 한도와 무관하게 일시납할 수 있습니다.</p></div><div class="mp700-card"><h3 class="mp700-h"><span class="mp700-badge ok">확정·시행</span> 기존 일반 ISA는 그대로</h3><ul class="mp700-list"><li>계약기간 <b>3년 이상</b>(최대 기간 제한 없음), 연 2,000만원 · 총 1억원, 미사용 납입한도 이월 모두 유지.</li><li>비과세 한도 일반형 200만원 / 서민·농어민형 400만원, 초과분은 9% 분리과세(지방소득세 포함 9.9%).</li><li>2026년 8월 정부안에 있던 ‘계약기간 총 5년 제한·한도 이월 폐지’는 9월 1일 정부안에서 철회되어 최종 법에도 들어가지 않았습니다. 지금 가진 ISA를 서둘러 해지할 이유는 없습니다.</li><li>생산적금융 ISA와 <b>중복 가입 가능</b> — 해외 ETF는 기존 ISA에, 국내 배당주·국내 주식형 ETF는 새 계좌에 나누는 식.</li></ul></div><div class="mp700-card"><h3 class="mp700-h"><span class="mp700-badge ok">확정·시행</span> 2027년 연금계좌 세액공제</h3><ul class="mp700-list"><li><b>청년 퇴직연금 15%</b>: 2027. 1. 1. 이후 IRP·DC형 본인 추가납입 등 <b>퇴직연금계좌</b> 납입분은 소득과 관계없이 15%(지방세 포함 16.5%) 세액공제. 대상 청년은 대통령령 기준(정부안 만 15~34세 + 군복무 최대 6년). <b>연금저축 납입분은 제외</b>되어 종전처럼 15%/12% 적용. (소득세법 제59조의3 개정, 법률 제22151호, 2026. 12. 22. 공포)</li><li>공제 대상 한도는 <b>연금저축 600만원, IRP 등 합산 900만원</b> 그대로.</li><li>ISA 만기 후 60일 이내 연금계좌로 전환하면 전환금액의 10%(최대 300만원) 추가 세액공제 — 생산적금융 ISA 만기 전환분도 포함되며, 2027. 1. 1. 이후 납입분부터 직전 2개 과세기간 적용분을 차감해 합산 300만원 한도로 계산.</li></ul></div><div class="mp700-card"><h3 class="mp700-h"><span class="mp700-badge plan">발표·추진</span> 2027년 정부 정책방향 (법령·시행령 확인 필요)</h3><ul class="mp700-list"><li><b>청년미래적금</b>: 2027년부터 일반형 개인·가구소득 요건 폐지(모두 정부기여금 6%), 우대형 기여금 12% → <b>15%</b>, 비수도권 중소기업 재직자는 <b>25%</b>. 3차 모집은 2027년 1분기 예정(금융위원회 카드뉴스, 2026. 12. 23.).</li><li><b>우리아이자립펀드</b>: 2027년 하반기 출시 목표. 만 18세까지 적립한 부모 납입금·정부 지원금에서 생기는 이자·배당소득 비과세.</li><li><b>BDC 배당 분리과세</b>: 전용계좌(1인 1개, 납입한도 1억원)를 통한 기업성장집합투자기구 배당소득에 2027. 1. 1.~2029. 12. 31. 9% 분리과세 적용(조세특례제한법 제91조의30 신설, 공포 법률 반영).</li><li>출처: 2027년 경제정책방향(재정경제부, 2026. 12. 22.), 금융위원회 보도자료·카드뉴스.</li></ul></div><h3 class="mp700-sechead">기존 계좌 비교</h3><div class="mp700-table-wrap"><table class="mp700-table mp700-compare"><colgroup><col style="width:17%"><col style="width:27.7%"><col style="width:27.7%"><col style="width:27.6%"></colgroup><thead><tr><th>구분</th><th>중개형 ISA</th><th>연금저축</th><th>IRP</th></tr></thead><tbody><tr><th>한도</th><td>연 2,000만원 · 총 1억원<br>(미사용 한도 이월)</td><td>세액공제 대상 연 600만원</td><td>연금저축 600 + IRP 합산 연 900만원</td></tr><tr><th>세제 혜택</th><td>비과세 200만원(서민·농어민 400만원), 초과분 9.9% 분리과세</td><td>세액공제 15%/12%<br>(지방세 포함 16.5%/13.2%) · 과세이연</td><td>세액공제 15%/12% · 2027년 청년 15%(퇴직연금 납입분)</td></tr><tr><th>의무·수령</th><td>의무 3년. 이후 연장 제한 없음</td><td>만 55세 이후 + 가입 5년 경과 후 연금 수령</td><td>만 55세 이상 연금 수령(5년 이상 지급)</td></tr><tr><th>인출 조건</th><td>3년 내 원금 범위 내 인출 가능. 원금 초과 인출 시 중도해지·추징</td><td>원칙적으로 중도인출 불가(해외이주·사망, 3개월 이상 요양, 파산·개인회생 등 법정 사유)</td><td>중도인출 제한(무주택자 주택·전세자금, 6개월 이상 요양, 파산·개인회생, 재난 등). 위험자산 최대 70%</td></tr><tr><th>예금자보호</th><td>예금 등 보호상품 운용분만 1인당 1억원</td><td>연금저축신탁·보험 1인당 1억원</td><td>DC·IRP 적립금 중 보호상품 운용분 별도 1억원</td></tr></tbody></table></div><p class="mp700-note">세액공제율 15%: 종합소득금액 4,500만원(근로소득만 있으면 총급여 5,500만원) 이하 / 12%: 초과. DC형 회사 부담금, IRP로 받은 퇴직금, 계좌 간 이전금은 세액공제 대상이 아닙니다.</p><details class="mp700-details"><summary>실전 활용 순서 — 세액공제부터 채우는 4단계</summary><ol class="mp700-steps"><li><b>연금저축 600만원</b> 먼저 채우기. (총급여 5,500만원 이하 16.5%, 초과 13.2% 환급)</li><li><b>IRP 300만원</b> 추가 → 합산 900만원 세액공제 완성(최대 148.5만원 / 118.8만원). 2027년부터 총급여 5,500만원 초과 청년은 IRP에 몰면 15% 일괄 적용으로 900만원에 최대 148.5만원.</li><li>여유자금은 <b>중개형 ISA</b> 연 2,000만원까지(총 1억원). 3년 의무기간 뒤에도 원금 인출은 가능.</li><li>ISA 만기(3년) 후 60일 안에 <b>연금계좌로 전환</b> → 전환금액 10%(최대 300만원) 추가 세액공제. 900만원 기본 한도에 더해 최대 1,200만원까지 공제 대상.</li></ol><p class="mp700-note">2027년 하반기 출시 예정인 생산적금융 ISA는 국내 배당·국내 주식형 자산이 중심이라면 별도 계좌로 검토. ISA·IRP 모두 투자상품이면 원금 손실 위험이 있고, IRP는 연금저축보다 중도인출이 더 제한적이므로 비상자금과 노후자금을 나눠 판단하세요.</p></details><div class="mp700-links" aria-label="공식 확인 링크"><a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회 ↗</a><a href="https://www.moef.go.kr/" target="_blank" rel="noopener">재정경제부 ↗</a><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 ↗</a><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청 ↗</a><a href="https://www.kdic.or.kr/" target="_blank" rel="noopener">예금보험공사 ↗</a><a href="https://www.kinfa.or.kr/financialProduct/youthFutureSavings.do" target="_blank" rel="noopener">청년미래적금 ↗</a></div><p class="mp700-note">상태: 최신 공식 자료 확인(2026-12-23) · 자동 갱신 미연동. 가입 전 시행령·금융회사 안내를 확인하세요.</p><button id="policyAsset">투자계좌별 상품 후보 보기</button>`);$('policyAsset').onclick=()=>{show('asset');$('portfolioAccount').scrollIntoView({behavior:'smooth'})};
 specs.push(['asset','미래자산 분석']);
-const shortcuts=[['🛒','생활비 절약',['saving','fuel','goods','phone','energy','water'],'주유·통신·생활물가'],['💰','금융·절세',['card','insurance','regional','pension','tax','asset','financialPolicy'],'카드·보험·세금'],['🎁','맞춤복지',['welfare','benefit','housing'],'정부지원·주거혜택'],['💡','생활꿀팁',['tips','travel'],'여행·생활정보']];
+const shortcuts=[['🛒','생활비 절약',['saving','fuel','goods','phone','energy','water'],'주유·통신·생활물가'],['💰','금융·절세',['card','insurance','regional','pension','tax','asset','financialPolicy'],'카드·보험·세금'],['🎁','맞춤복지',['welfare','benefit','housing'],'정부지원·주거혜택'],['💡','생활꿀팁',['travel'],'여행·생활정보']];
 function selectMenu(i){const ids=shortcuts[i][2];nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));sub.replaceChildren();sub.hidden=ids.length===1;for(const k of ids){const x=document.createElement('button');x.dataset.id=k;x.textContent=specs.find(a=>a[0]===k)[1];x.onclick=()=>show(k);sub.append(x)}show(ids[0],false);(sub.hidden?$(ids[0]):sub).scrollIntoView({behavior:'smooth',block:'start'})}
 
 const bottom=document.querySelector('.bottom');
@@ -423,8 +422,8 @@ function swipe(el,fn){let start=null;el.addEventListener('touchstart',e=>{if(e.t
 function btn(t,f){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b}
 function openIds(ids){ids=ids.filter(id=>$(id));if(!ids.length)return;sub.replaceChildren();sub.hidden=ids.length===1;for(const id of ids){const b=btn(specs.find(a=>a[0]===id)?.[1]||id,()=>show(id));b.dataset.id=id;sub.append(b)}show(ids[0],false);(sub.hidden?$(ids[0]):sub).scrollIntoView({block:'start'})}
 window.mp616OpenIds=openIds;
-coreItems.save=[['save','생활비 절약','실질 절약 정보·생활물가',()=>openIds(['saving','goods'])],['grow','교통·통신','지역화폐 주유소·통신비',()=>openIds(['fuel','phone'])],['build','카드·보험','할인·지역화폐·보험',()=>openIds(['card','insurance','regional'])],['bank','금융·절세','세금·공과금·금융비용',()=>openIds(['tax','energy','water','pension','asset','financialPolicy'])],['gift','정부지원·복지','정부지원 검색·주거혜택',()=>openIds(['benefit','welfare','housing'])],['bulb','생활꿀팁','여행·생활정보',()=>openIds(['tips','travel'])],['save','절약목표','월 절약금 설정 · 미래자산 연동',()=>{}]];
-window.mp614SaveOpen=id=>{const groups=[['saving','goods'],['fuel','phone'],['card','insurance','regional'],['tax','energy','water','pension','asset','financialPolicy'],['benefit','welfare','housing'],['tips','travel']];const ids=groups.find(g=>g.includes(id));if(ids){openIds(ids);if(ids[0]!==id)show(id)}};
+coreItems.save=[['save','생활비 절약','실질 절약 정보·생활물가',()=>openIds(['saving','goods'])],['grow','교통·통신','지역화폐 주유소·통신비',()=>openIds(['fuel','phone'])],['build','카드·보험','할인·지역화폐·보험',()=>openIds(['card','insurance','regional'])],['bank','금융·절세','세금·공과금·금융비용',()=>openIds(['tax','energy','water','pension','asset','financialPolicy'])],['gift','정부지원·복지','정부지원 검색·주거혜택',()=>openIds(['benefit','welfare','housing'])],['bulb','생활꿀팁','여행·생활정보',()=>openIds(['travel'])],['save','절약목표','월 절약금 설정 · 미래자산 연동',()=>{}]];
+window.mp614SaveOpen=id=>{const groups=[['saving','goods'],['fuel','phone'],['card','insurance','regional'],['tax','energy','water','pension','asset','financialPolicy'],['benefit','welfare','housing'],['travel']];const ids=groups.find(g=>g.includes(id));if(ids){openIds(ids);if(ids[0]!==id)show(id)}};
 for(const b of nav.querySelectorAll('[data-core]'))b.addEventListener('click',()=>{body.classList.remove('mp560-profile','mp560-media');if(b.dataset.core==='save'){coreSub.classList.remove('save-four');[...coreSub.children].forEach((x,i)=>x.style.setProperty('--accent',['#2563eb','#047857','#7c3aed','#b45309','#7c3aed','#d97706','#956519'][i]))}});
 function coreMove(d){if(!body.classList.contains('mp554-core'))return;const i=keys.findIndex(k=>nav.querySelector('[data-core="'+k+'"][aria-pressed="true"]'));if(i<0)return;nav.querySelector('[data-core="'+keys[(i+d+3)%3]+'"]').click()}
 /* V6.3.7: main menu gestures are centralized below. */const hint=document.createElement('div');hint.className='mp560pager';hint.append(btn('‹ 이전',()=>coreMove(-1)),document.createTextNode('좌우로 밀어서 메뉴 이동'),btn('다음 ›',()=>coreMove(1)));/* core pager intentionally not mounted */function syncHint(){hint.hidden=coreSub.hidden||!body.classList.contains('mp554-core')}new MutationObserver(syncHint).observe(coreSub,{attributes:true,attributeFilter:['hidden']});new MutationObserver(syncHint).observe(body,{attributes:true,attributeFilter:['class']});syncHint();
@@ -645,13 +644,12 @@ function score(p=profile(),b=bucket){
  }
  if(!p.answers.every(valid))return null;const a=p.answers;const cap=Math.min(...a.slice(0,4).map((v,i)=>capacityCaps[i][v]),b===buckets[4]?0:6);const tolerance=Math.min(Math.round(a.slice(4,8).reduce((s,x)=>s+x,0)*6/16),[0,1,3,5,6][a[4]],[1,2,4,5,6][a[7]]);return {cap,tolerance,level:Math.min(cap,tolerance),styles:mentors.slice(0,12).map((m,i)=>({m,score:a[i+8]+1})).sort((x,y)=>y.score-x.score),method:'기존 20문항 자가점검'}}
 const panel=document.createElement('section');panel.id='mp594Mentor';panel.className='card';panel.hidden=true;
-panel.innerHTML='<div class="mp594head"><div class="mp606MentorLockup"><span class="mp606Mark mp606G" role="img" aria-label="G 플러스"><span class="mp606Glyph">G<sup>+</sup></span></span><div><h2 class="mp601SectionTitle" aria-label="투자의 신 플러스"><span>투</span><small>자의</small><span>신</span><sup>+</sup></h2><p>거장의 DNA를 나에게 · AI 맞춤 투자</p></div></div><button type="button" id="mp594Back">‹ 불리다</button></div><div class="mp594-tabs" id="mp594Tabs"></div><div class="mp594pane" id="mp594learn"></div><div class="mp594pane" id="mp594dna" hidden></div><div class="mp594pane" id="mp594mentor" hidden></div><div class="mp594pane" id="mp594mix" hidden></div><div class="mp594pane" id="mp594analysis" hidden></div><div class="mp594pane" id="mp594portfolio" hidden></div><p class="mp594warning mp646warn">참고·자가점검용 · 손실 위험 · 기록은 기기 저장</p><details class="mp594More mp646warnMore"><summary>자세히</summary><p id="mp594SaveStatus"></p><p>교육·자가점검용이며 공식 투자성향 검사나 개인별 매수·매도 권유가 아닙니다. 모든 투자에는 손실 위험이 있으며, 특정 투자자의 실제 전략을 재현하거나 수익을 보장하지 않습니다.</p></details>';
+panel.innerHTML='<div class="mp594head"><div class="mp606MentorLockup"><span class="mp606Mark mp606G" role="img" aria-label="G 플러스"><span class="mp606Glyph">G<sup>+</sup></span></span><div><h2 class="mp601SectionTitle" aria-label="투자의 신 플러스"><span>투</span><small>자의</small><span>신</span><sup>+</sup></h2><p>거장의 DNA를 나에게 · AI 맞춤 투자</p></div></div></div><div class="mp594-tabs" id="mp594Tabs"></div><div class="mp594pane" id="mp594learn"></div><div class="mp594pane" id="mp594dna" hidden></div><div class="mp594pane" id="mp594mentor" hidden></div><div class="mp594pane" id="mp594mix" hidden></div><div class="mp594pane" id="mp594analysis" hidden></div><div class="mp594pane" id="mp594portfolio" hidden></div><p class="mp594warning mp646warn">참고·자가점검용 · 손실 위험 · 기록은 기기 저장</p><details class="mp594More mp646warnMore"><summary>자세히</summary><p id="mp594SaveStatus"></p><p>교육·자가점검용이며 공식 투자성향 검사나 개인별 매수·매도 권유가 아닙니다. 모든 투자에는 손실 위험이 있으며, 특정 투자자의 실제 전략을 재현하거나 수익을 보장하지 않습니다.</p></details>';
 root.append(panel);
 const tabs=[['learn','투자 거장에게 배우다'],['dna','나의 투자 DNA'],['mentor','나의 투자 멘토'],['mix','투자철학 혼합'],['analysis','AI 맞춤 투자'],['portfolio','나의 맞춤 포트폴리오']];
 for(const [k,t] of tabs){const b=document.createElement('button');b.type='button';b.dataset.tab594=k;b.textContent=t;b.onclick=()=>{setTab(k);const pane=$('mp594'+k);if(pane&&pane.scrollIntoView)requestAnimationFrame(()=>pane.scrollIntoView({behavior:'smooth',block:'start'}))};$('mp594Tabs').append(b)}
 function setTab(k){if(!tabs.some(([id])=>id===k))k='analysis';tabKey=k;for(const [id] of tabs)$('mp594'+id).hidden=id!==k;for(const b of $('mp594Tabs').children)b.setAttribute('aria-pressed',String(b.dataset.tab594===k));({learn:renderLearn,dna:renderDNA,mentor:renderMentor,mix:renderMix,analysis:renderAnalysis,portfolio:renderPortfolio})[k]();save()}
 function open(k='learn'){home();show(panel.id,false);tab('grow');setTab(k);window.scrollTo({top:0,behavior:'instant'})}
-$('mp594Back').onclick=()=>{home();document.querySelector('#nav [data-core="grow"]').click()};
 function selectBucket(el){const box=document.createElement('div');box.className='mp594grid';box.innerHTML='<label>자금의 목적<select class="mp594bucket">'+buckets.map(x=>'<option '+(x===bucket?'selected':'')+'>'+x+'</option>').join('')+'</select></label><label>전략 검토 기간<select class="mp594duration">'+duration.map(x=>'<option '+(x===profile().duration?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';el.prepend(box);box.querySelector('.mp594bucket').onchange=e=>{bucket=e.target.value;idx=0;mentorCandidate='';save();setTab(tabKey)};box.querySelector('.mp594duration').onchange=e=>{profile().duration=e.target.value;save();if(tabKey==='mentor')renderMentor()}}
 function renderLearn(){
  const el=$('mp594learn');
@@ -1957,18 +1955,12 @@ $('mp616Filter').oninput=render;render();
 const goods=$('goods');const oldGoods=goods.querySelector('.sv-old');if(oldGoods){oldGoods.classList.add('mp616-retired');oldGoods.hidden=true}
 const goodsPanel=goods.querySelector('.mp614PriceRows')?.parentElement;
 if(goodsPanel){const h=[...goodsPanel.children].find(e=>e.tagName==='H3'&&e.textContent.includes('단위가격'));if(h){const details=document.createElement('div');details.className='mp616-retired';details.hidden=true;while(h.nextSibling)details.append(h.nextSibling);details.prepend(h);goodsPanel.append(details)}}
-const tip=$('tips');archiveChildren(tip);
-tip.insertAdjacentHTML('beforeend','<h2>생활꿀팁</h2><p>실생활의 혜택과 필요한 지원정보를 바로 확인하세요.</p><div id="mp616TipLinks" class="mp616-tip-links"></div><div class="mp616-official"><a href="https://www.cardpoint.or.kr" target="_blank" rel="noopener noreferrer">카드포인트·미환급금 ↗</a><a href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">정부24 ↗</a></div>');
-const tipIds=['tips','fuel','phone','benefit','welfare','housing','travel'];
-const tipNames={tips:'생활꿀팁',fuel:'지역화폐 주유소',phone:'통신비 절약',benefit:'정부지원금',welfare:'맞춤복지',housing:'주거지원',travel:'여행·생활정보',goods:'생활물가 정보'};
+const tipIds=['fuel','phone','benefit','welfare','housing','travel'];
+const tipNames={fuel:'지역화폐 주유소',phone:'통신비 절약',benefit:'정부지원금',welfare:'맞춤복지',housing:'주거지원',travel:'여행·생활정보',goods:'생활물가 정보'};
 for(const spec of specs)if(tipNames[spec[0]])spec[1]=tipNames[spec[0]];
-function tipsOpen(id='tips'){window.mp616OpenIds(tipIds);if(id!=='tips')show(id)}
+function tipsOpen(id='tips'){if(id==='tips'||!tipIds.includes(id)){if(typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(4);return}window.mp616OpenIds(['travel']);return}window.mp616OpenIds(tipIds);if(id!=='fuel')show(id)}
 function goodsOpen(){window.mp616OpenIds(['goods'])}
-for(const [id,desc] of [['fuel','지역화폐 결제 가능 여부 확인'],['phone','3사·알뜰폰 요금제 비교'],['benefit','정부·지자체 지원사업 검색'],['welfare','나의 조건에 따른 복지 정보'],['housing','공공임대·주거지원 안내'],['travel','교통·숙박 관련 정보']]){
- const b=btn(tipNames[id],()=>tipsOpen(id));const p=document.createElement('small');p.textContent=desc;b.append(p);$('mp616TipLinks').append(b)
-}
-for(const a of [...tip.querySelectorAll('.mp616-official a')])$('mp616TipLinks').append(a);tip.querySelector('.mp616-official')?.remove();
-window.mp614SaveOpen=id=>{if(id==='goods')goodsOpen();else tipsOpen(tipIds.includes(id)?id:'tips')};
+window.mp614SaveOpen=id=>{if(id==='goods')goodsOpen();else tipsOpen(id==='tips'?'travel':id)};
 coreItems.save=[]; // old category is hidden and has no active menu items
 coreItems.build.push(['bulb','생활꿀팁','지역화폐·정부지원·복지',()=>tipsOpen()],['save','생활물가 정보','다봄·KAMIS·참가격',goodsOpen]);
 const original=coreItems.grow.slice(),find=n=>original.find(x=>x[1]===n);
@@ -1983,7 +1975,7 @@ coreItems.grow=[
 ].filter(Boolean);
 const financeTab=$('financeHub')?.querySelector('[data-fin="invest"] strong');if(financeTab)financeTab.textContent='투자상품';
 // The old routes may still be referenced by legacy saved items. Never open their obsolete UI.
-const originalShow=show;show=function(id,scroll=true){if(archived.has(id)){if(coreSub.hidden){home();tile('build').click()}return tipsOpen()}return originalShow.call(this,id,scroll)};
+const originalShow=show;show=function(id,scroll=true){if(id==='tips')return tipsOpen('tips');if(archived.has(id)){if(coreSub.hidden){home();tile('build').click()}return tipsOpen()}return originalShow.call(this,id,scroll)};
 const oldSave=tile('save');oldSave.onclick=()=>{home();tile('build').click()};
 function enhance(){if(coreSub.hidden)return;for(const b of coreSub.querySelectorAll(':scope > button')){const title=b.querySelector('strong')?.textContent;const source=title==='투자의 신+'?$('mp595MentorTile'):title==='돈이 돈을 버는 삶⁺'?$('mp592IncomeTile'):null;if(source&&!b.classList.contains('mp616-branded')){const mark=source.querySelector('.mp606Mark');if(mark){b.querySelector('svg')?.remove();b.prepend(mark.cloneNode(true))}b.classList.add('mp616-branded',title==='투자의 신+'?'mp616-gold':'mp616-green');const label=b.querySelector('strong');label.classList.add('mp620BrandTitle');label.setAttribute('aria-label',title==='투자의 신+'?'투자의 신 플러스':'돈이 돈을 버는 삶 플러스');label.innerHTML=title==='투자의 신+'?'<span class="mp620Gold">투</span><span class="mp620Gold mp620Join">자의 </span><span class="mp620Green">신</span><span class="mp620Plus">+</span>':'<span class="mp620Gold">돈</span><span class="mp620Gold mp620Join">이 </span><span class="mp620Gold">돈</span><span class="mp620Green mp620Join">을 버는 </span><span class="mp620DeepGreen">삶</span><span class="mp620Plus">⁺</span>'}}}
 new MutationObserver(enhance).observe(coreSub,{childList:true});homeNav.addEventListener('click',enhance);
@@ -2131,7 +2123,7 @@ const groups=[
  {title:'통신비 절약',description:'이통3사·알뜰폰',icon:'mp637phone',ids:['phone'],open:openIds(['phone'])},
  {title:'맞춤복지',description:'복지·주거 지원',icon:'mp637welfare',ids:['welfare'],open:openIds(['welfare'])},
  {title:'정부지원금',description:'정부·지자체 지원',icon:'mp637grant',ids:['benefit'],open:openIds(['benefit'])},
- {title:'여행·생활정보',description:'여행비 비교·꿀팁',icon:'mp637travel',ids:['travel','tips'],open:openIds(['travel','tips'])},
+ {title:'여행·생활정보',description:'여행비 비교·꿀팁',icon:'mp637travel',ids:['travel'],open:openIds(['travel'])},
  {title:'생활물가정보',description:'다봄·KAMIS·참가격',icon:'mp618market',ids:['goods','mp619Finance'],open:oldGoods},
  {title:'금융·절세',description:'ISA·연금·예적금',icon:'mp618pension',ids:['financialPolicy','pension','mp637Deposit'],open:openIds(['financialPolicy','pension','mp637Deposit'])},
  {title:'숨은 돈 찾기',description:'카드포인트·미환급금',icon:'mp637find',ids:['mp637Find'],open:openIds(['mp637Find'])},
@@ -2151,9 +2143,8 @@ function make(id,title,content){const section=document.createElement('section');
 specs.push(['mp637Deposit','예·적금 비교'],['mp637Find','숨은 돈 찾기']);
 make('mp637Deposit','예·적금 비교',`<div class="mp700-stamp" role="note"><b>금리 확인일 2026. 12. 23.</b><span>금융감독원 금융상품통합비교공시·은행연합회 공시 기준 · 금리는 수시 변동</span></div><div class="mp700-card"><h3 class="mp700-h">정기예금 vs 정기적금</h3><ul class="mp700-list"><li><b>정기예금</b>: 목돈을 한 번에 맡기고 만기에 원금과 이자를 받는 상품. 12개월(1년) 만기 기준으로 비교하기가 가장 쉽습니다.</li><li><b>정기적금</b>: 매달 일정 금액을 넣어 목돈을 만드는 상품. 같은 금리라도 12개월 적금의 실제 이자는 원금의 약 절반 수준(평균 예치기간 약 6개월)입니다.</li><li><b>단리</b>: 원금에만 약정이율을 적용. <b>복리</b>: 발생한 이자를 원금에 합산해 다시 이자를 계산(예: 1,000만원 12개월 4.00% → 단리 세전 40만원, 월복리 약 40만 7,000원).</li></ul></div><details class="mp700-details"><summary>우대금리 체크포인트 — 최고금리 ≠ 내 금리</summary><ul class="mp700-list"><li><b>기본금리와 최고우대금리</b>를 나눠서 확인. 우대조건(급여이체·자동이체·카드 결제·첫 거래·마케팅 동의·앱 전용 등)을 모두 채워야 최고금리가 적용됩니다.</li><li>우대조건은 <b>가입 기간 내내 유지</b>해야 하는 경우가 많고, 가입 한도·기간·판매 기한이 정해져 있을 수 있습니다.</li><li><b>변동금리(회전식)</b>는 일정 기간마다 금리가 바뀝니다. 중도해지 이자율(약정이율의 일부만 지급)도 함께 확인하세요.</li><li>이자소득에는 일반과세 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수됩니다. 비과세 상품은 세후 이자를 함께 비교하세요.</li></ul></details><div class="mp700-card mp700-protect"><h3 class="mp700-h">예금자보호 한도 — 1인당 1억원</h3><ul class="mp700-list"><li><b>2025. 9. 1.부터 1인당 1억원</b>(원금+이자 합계)으로 상향되었고, 그 이전에 가입한 예금도 <b>가입 시점과 관계없이</b> 1억원까지 보호됩니다. 별도 신청은 필요 없습니다.</li><li>같은 금융회사(은행·저축은행·신협·농협·수협·새마을금고 등)의 모든 예·적금을 <b>합쳐서</b> 1억원. 금융회사가 다르면 회사별로 각각 1억원 보호.</li><li>펀드·ELS 등 실적배당형은 보호되지 않습니다. 퇴직연금(DC·IRP)·연금저축신탁·보험은 일반 예금과 <b>별도로 각 1억원</b> 보호. ISA는 예금 등 보호상품으로 운용하는 경우에 한해 보호됩니다.</li></ul></div><h3 class="mp700-sechead">2026년 12월 12개월 정기예금 대표 금리 (세전 연이율)</h3><div class="mp700-table-wrap"><table class="mp700-table mp700-rates"><thead><tr><th>금융회사 · 상품</th><th>기본</th><th>최고 우대</th><th>유형</th></tr></thead><tbody><tr><td><b>SC제일은행</b> e-그린세이브예금</td><td>4.05%</td><td>4.25%</td><td>은행 · 신규고객 우대 0.2%p</td></tr><tr><td><b>전북은행</b> JB 123 정기예금</td><td>3.60%</td><td>4.20%</td><td>은행 · 우대조건 충족 시</td></tr><tr><td><b>BNK부산은행</b> 더(The) 특판 정기예금</td><td>2.10%</td><td>4.20%</td><td>은행 · 우대 최대 2.10%p</td></tr><tr><td><b>Sh수협은행</b> Sh첫만남우대예금</td><td>3.11%</td><td>4.16%</td><td>은행</td></tr><tr><td><b>신한은행</b> 신한My플러스 정기예금</td><td>2.55%</td><td>3.75%</td><td>은행</td></tr><tr><td><b>KB국민은행</b> KB Star 정기예금</td><td>2.40%</td><td>3.70%</td><td>은행</td></tr><tr><td><b>우리은행</b> WON플러스예금</td><td>3.70%</td><td>3.70%</td><td>은행 · 우대조건 없음</td></tr><tr><td><b>하나은행</b> 하나의정기예금</td><td>2.30%</td><td>3.70%</td><td>은행</td></tr><tr><td><b>한국산업은행</b> KDB 정기예금</td><td>3.90%</td><td>3.90%</td><td>국책은행</td></tr><tr><td><b>케이뱅크</b> 내맘대로 이자받는 정기예금</td><td>3.85%</td><td>3.85%</td><td>인터넷은행</td></tr><tr><td><b>카카오뱅크</b> 정기예금</td><td>3.80%</td><td>3.80%</td><td>인터넷은행</td></tr><tr><td><b>토스뱅크</b> 원하는 날 만기되는 정기예금</td><td>3.80%</td><td>3.80%</td><td>인터넷은행</td></tr><tr><td><b>OK저축은행</b> OK e-안심앱플러스정기예금6</td><td>4.25%</td><td>4.25%</td><td>저축은행 · 변동금리(6개월 회전)</td></tr><tr><td><b>부림저축은행</b> 톡톡정기예금(비대면)</td><td>4.23%</td><td>4.23%</td><td>저축은행 · 비대면</td></tr><tr><td><b>조흥저축은행</b> e-정기예금</td><td>4.22%</td><td>4.22%</td><td>저축은행</td></tr><tr><td><b>CK저축은행</b> 정기예금(비대면)</td><td>4.22%</td><td>4.22%</td><td>저축은행</td></tr></tbody></table></div><h3 class="mp700-sechead">2026년 12월 12개월 정기적금 대표 금리 (세전 연이율)</h3><div class="mp700-table-wrap"><table class="mp700-table mp700-rates"><thead><tr><th>금융회사 · 상품</th><th>기본</th><th>최고 우대</th><th>비고</th></tr></thead><tbody><tr><td><b>한국산업은행</b> KDB 자유적금</td><td>3.99%</td><td>3.99%</td><td>우대조건 없음</td></tr><tr><td><b>카카오뱅크</b> 자유적금</td><td>3.85%</td><td>4.05%</td><td>자동이체 우대</td></tr><tr><td><b>케이뱅크</b> 코드K 자유적금</td><td>3.80%</td><td>3.80%</td><td>인터넷은행</td></tr><tr><td><b>케이뱅크</b> 주거래우대 자유적금</td><td>3.70%</td><td>4.30%</td><td>거래실적 우대</td></tr><tr><td><b>수협은행</b> Sh해양플라스틱Zero!적금</td><td>3.65%</td><td>4.25%</td><td>우대조건 충족 시</td></tr><tr><td><b>우리은행</b> WON적금</td><td>3.45%</td><td>3.65%</td><td>스마트뱅킹</td></tr></tbody></table></div><p class="mp700-note">일부 은행·저축은행 12개월 적금은 최고 우대금리 6~8%대 상품도 공시되지만, 자녀 전용·특판·복합 거래실적 등 우대조건과 가입 한도가 까다롭습니다. 기본금리와 우대조건을 함께 확인하세요.</p><p class="mp700-warn">금리 변동 안내: 위 금리는 2026-12-23 금융감독원 금융상품통합비교공시 및 2026-12-18 은행연합회 소비자포털 공시를 참고한 예시이며 실제 가입 시점에 달라질 수 있습니다. 우대조건 미충족 시 기본금리가 적용됩니다. 가입 전 금융회사와 공식 사이트의 상세정보를 꼭 확인하세요.</p><div class="mp700-links" aria-label="공식 금리 비교 바로가기"><a href="https://finlife.fss.or.kr/" target="_blank" rel="noopener">금융감독원 금융상품한눈에 ↗</a><a href="https://portal.kfb.or.kr/" target="_blank" rel="noopener">은행연합회 소비자포털 ↗</a><a href="https://www.kdic.or.kr/" target="_blank" rel="noopener">예금보험공사 ↗</a><a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원 ↗</a></div>`);
 const find=make('mp637Find','숨은 돈 찾기','<p>미사용 카드포인트나 미환급금은 공식 페이지에서 확인하세요.</p><div class="mp619-info"></div>');
-const existingFind=[...$('mp616TipLinks').querySelectorAll('a')].find(a=>a.textContent.includes('카드포인트'));
 const findLinks=find.querySelector('.mp619-info');
-if(existingFind){const points=existingFind.cloneNode(true);points.textContent='카드포인트 통합조회 ↗';findLinks.append(points)}
+findLinks.insertAdjacentHTML('beforeend','<a href="https://www.cardpoint.or.kr" target="_blank" rel="noopener noreferrer">카드포인트 통합조회 ↗</a>');
 findLinks.insertAdjacentHTML('beforeend','<a href="https://m.gov.kr/mw/AA210LifeSvcInfo.do" target="_blank" rel="noopener noreferrer">정부24 미환급금·휴면예금 안내 ↗</a>');
 const financeInfo=make('mp619Finance','금융정보',`<div class="mp619-info"><a href="https://www.fss.or.kr/" target="_blank" rel="noopener noreferrer"><span><strong>금융감독원</strong><small>금융소비자 정보·유의사항</small></span><b>바로가기 ↗</b></a><a href="https://finlife.fss.or.kr/" target="_blank" rel="noopener noreferrer"><span><strong>금융상품 한눈에</strong><small>예·적금·대출 등 비교</small></span><b>바로가기 ↗</b></a><a href="https://www.fsc.go.kr/" target="_blank" rel="noopener noreferrer"><span><strong>금융위원회</strong><small>금융정책·제도 안내</small></span><b>바로가기 ↗</b></a><a href="https://www.cardpoint.or.kr/" target="_blank" rel="noopener noreferrer"><span><strong>카드포인트 통합조회</strong><small>미사용 포인트 확인</small></span><b>바로가기 ↗</b></a><a href="https://www.e-insmarket.or.kr/" target="_blank" rel="noopener noreferrer"><span><strong>보험다모아</strong><small>보험상품 비교·확인</small></span><b>바로가기 ↗</b></a><a href="https://www.nts.go.kr/" target="_blank" rel="noopener noreferrer"><span><strong>국세청</strong><small>세금·공제·환급 안내</small></span><b>바로가기 ↗</b></a><a href="https://www.nps.or.kr/" target="_blank" rel="noopener noreferrer"><span><strong>국민연금공단</strong><small>가입·예상연금 조회</small></span><b>바로가기 ↗</b></a></div><p class="v4note">상세 요건과 최신 정보는 각 공식 사이트에서 확인하세요. 실시간 정보는 연동되어 있지 않습니다.</p>`);
 const goodsBody=$('goods').querySelector('.mp614PriceRows')?.parentElement||$('goods');
@@ -2349,7 +2340,7 @@ const firm=f=>'<article class="mp624-card"><div class="mp624-title"><h4>'+esc(f.
 const holding=h=>'<div class="mp624-holding"><span>'+esc(h[0])+'</span><b>'+h[1].toFixed(2)+'%</b><div class="mp624-bar"><i style="width:'+h[1]+'%"></i></div></div>';
 const fund=(f,i)=>'<article class="mp624-card mp624-fund"><div class="mp624-title"><span>'+esc(f.issuer)+' · '+esc(f.type)+'</span><h4>'+esc(f.name)+'</h4><span class="mp624-code">'+esc(f.code)+'</span></div><p>'+esc(f.method)+'</p><div class="mp624-section-label">최근 수익률 <small>기준 '+f.date+'</small></div>'+metrics(f.r,i===1?1:2)+'<p class="mp624-meta">'+esc(f.basis)+'</p>'+(f.bench?'<details class="mp624-more"><summary>'+esc(f.benchName)+' 수익률 비교</summary>'+metrics(f.bench)+'</details>':'')+'<div class="mp624-section-label">최근 주요 구성종목 <small>'+esc(f.holdDate)+'</small></div>'+f.hold.slice(0,3).map(holding).join('')+'<details class="mp624-more"><summary>구성종목 더 보기 · 상위 '+f.hold.length+'개</summary>'+f.hold.slice(3).map(holding).join('')+'</details><p class="mp624-meta">'+esc(f.holdSource)+'</p><div class="mp624-purchase"><b>어디서 투자하나요?</b><p>'+esc(f.whereShort)+'</p><details class="mp624-more"><summary>자세히</summary><p>'+esc(f.where)+'</p></details><small>'+esc(f.fee)+' · 기타 거래비용 등 별도 확인</small></div>'+links(f.links)+'</article>';
 const tabs=[['services','AI 운용성과'],['follow','AI 펀드·ETF'],['experiment','AI 활용전략'],['long','ISA·IRP 투자방법']];
-panel.innerHTML=`<div class="mp622-head"><span class="mp606Mark mp606A mp622-mark" role="img" aria-label="A 플러스"><span class="mp606Glyph">A<sup>+</sup></span></span><div><h2>쉬운 <b>AI</b><sup>+</sup></h2><p>운용성과 · 구성종목 · 투자처</p></div><button id="mp622Back" type="button">‹ 홈</button></div>
+panel.innerHTML=`<div class="mp622-head"><span class="mp606Mark mp606A mp622-mark" role="img" aria-label="A 플러스"><span class="mp606Glyph">A<sup>+</sup></span></span><div><h2>쉬운 <b>AI</b><sup>+</sup></h2><p>운용성과 · 구성종목 · 투자처</p></div></div>
 <div class="mp622-guide"><strong>시돈시 안내</strong><p>AI 공개 성과·투자상품·투자처 비교</p></div>
 <div class="mp624-datestamp"><b>자료 확인 2026.12.21</b><span>저장된 공시 자료 · 실시간 연동 아님</span></div>
 <div class="mp622-tabs" id="mp622Tabs"></div>
@@ -2364,7 +2355,7 @@ function setTab(key){const selected=tabs.find(t=>t[0]===key)||tabs[0];for(const 
 for(const [key,title] of tabs){const b=document.createElement('button');b.type='button';b.id='mp622Tab'+key;b.textContent=title;b.onclick=()=>setTab(key);$('mp622Tabs').append(b)}
 panel.querySelectorAll('[data-easy-tab]').forEach(b=>b.onclick=()=>{setTab(b.dataset.easyTab);window.scrollTo({top:0,behavior:'instant'})});
 function open(key='services'){home();show(panel.id,false);tab('grow');setTab(key);window.scrollTo({top:0,behavior:'instant'})}
-tile.onclick=()=>open();$('mp622Back').onclick=()=>home();
+tile.onclick=()=>open();
 $('mp622Asset').onclick=()=>{home();nav.querySelector('[data-extra="asset"]').click()};
 $('mp622Portfolio').onclick=()=>window.mp594Open('portfolio');
 window.mp622Open=open;
@@ -2592,49 +2583,6 @@ const safeUrl=u=>{try{const p=new URL(u);return p.protocol==='https:'?p.href:nul
 const official=(label,url)=>{const a=node('a',label+' ↗');a.href=safeUrl(url);a.target='_blank';a.rel='noopener noreferrer';return a};
 const dateOk=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s));
 // This is a public publishing feed, not a login or client-side admin privilege.
-let posts=[];
-const types=['생활꿀팁','금융정보','할인·행사'];
-function normalize(d){
- if(d?.schemaVersion!==1||!Array.isArray(d.items))return [];
- return d.items.filter(x=>x&&types.includes(x.type)&&typeof x.title==='string'&&x.title.trim()&&typeof x.summary==='string'&&dateOk(x.date)&&x.date<=today()&&(!x.endDate||(dateOk(x.endDate)&&x.endDate>=today()&&x.endDate>=x.date))&&(x.type==='생활꿀팁'?!x.url||safeUrl(x.url):!!safeUrl(x.url))).map(x=>({...x,title:x.title.slice(0,100),summary:x.summary.slice(0,1000)})).sort((a,b)=>b.date.localeCompare(a.date));
-}
-const tipList=node('div',null,'mp631-tip-list');
-$('tips').append(tipList);
-function renderTips(){
- tipList.replaceChildren(node('h3','등록된 생활꿀팁'));
- const tips=posts.filter(x=>x.type==='생활꿀팁');
- if(!tips.length){tipList.append(node('p','등록된 꿀팁이 아직 없습니다.'));return}
- for(const x of tips){const article=node('article');article.append(node('strong',x.title),node('p',x.summary),node('small',x.date+' 등록'+(x.endDate?' · '+x.endDate+'까지':'')));if(x.url)article.append(official('출처·상세정보',x.url));tipList.append(article)}
-}
-fetch('./money-benefits.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{posts=normalize(d);renderTips()}).catch(()=>{renderTips()});
-renderTips();mount();
-
-// Replace visible legacy calculators with practical topic selectors; keep their IDs and data intact.
-const consults=[
- ['phone','통신비 절약',['통신 3사·알뜰폰 요금제 비교','선택약정·결합할인','데이터 사용량별 요금제','인터넷·가족 결합','위약금·변경 비용'],[['스마트초이스','https://www.smartchoice.or.kr']]],
- ['housing','주거지원',['공공임대·행복주택','청년·신혼부부 주거지원','주거급여·장애인 지원','전세·월세 지원','입주자 모집 공고'],[['마이홈','https://www.myhome.go.kr'],['LH 청약플러스','https://apply.lh.or.kr']]],
- ['travel','AI 맞춤 여행',['교통비 할인','숙박 할인·지원사업','국내 여행 행사','해외 여행 경비 절감','가족·어르신 여행 혜택'],[]]
-];
-for(const [id,title,topics,links] of consults){
- const section=$(id);if(!section)continue;
- const archive=node('div',null,'mp616-retired');archive.hidden=true;
- for(const child of [...section.children])if(!child.matches('.mp540-guide,.mp580save,.page-home'))archive.append(child);
- section.append(archive);
- const panel=node('div',null,'mp631-consult'), choices=node('div',null,'mp631-options'), selected=new Set();
- panel.append(node('h2',title),node('p','관심 항목을 선택해 조건에 맞는 최신 정보를 확인하세요.'));
- for(const t of topics){const b=button(t,()=>{selected.has(t)?selected.delete(t):selected.add(t);b.setAttribute('aria-pressed',String(selected.has(t)))});b.setAttribute('aria-pressed','false');choices.append(b)}
- const input=node('textarea');input.rows=2;input.placeholder='지역·기간·예산 등 (선택)';input.setAttribute('aria-label','상담 조건');
- const result=node('textarea');result.rows=7;result.readOnly=true;result.hidden=true;result.setAttribute('aria-label','AI 상담 요청문');const status=node('p');status.setAttribute('role','status');
- function generate(mode){
-  const prompt=['머니플러스 '+title+' · '+mode,'관심 항목: '+([...selected].join(' · ')||'종합 안내'),'조건: '+(input.value.trim()||'미입력'),'현재 기준 공식 자료를 확인하여 실제 이용 가능한 혜택, 비교 대상, 신청 조건, 예상 비용 및 주의사항을 정리해 주세요. 정확한 기준일·공식 출처·신청 또는 확인 링크를 제시하고, 확인되지 않은 최신 수치와 혜택은 추정하지 마세요. 정보가 부족하면 필요한 조건을 질문해 주세요. 마지막에 실행할 과제를 3줄로 요약해 주세요.'].join('\n');
-  result.value=prompt;result.hidden=false;navigator.clipboard?.writeText(prompt).then(()=>status.textContent='요청문 복사 완료. 원하는 AI에 붙여넣으세요.').catch(()=>{result.focus();result.select();status.textContent='요청문을 직접 복사하세요.'});if(!navigator.clipboard){result.focus();result.select();status.textContent='요청문을 직접 복사하세요.'}
- }
- const actions=node('div',null,'mp631-options');actions.append(button('AI 맞춤 상담',()=>generate('맞춤 상담')),button('최신 정보 확인',()=>generate('최신 정보 확인')));
- const sources=node('div',null,'mp631-options');for(const [label,url] of links)sources.append(official(label,url));
- const ai=node('div',null,'mp631-options');ai.append(official('ChatGPT','https://chatgpt.com/'),official('Gemini','https://gemini.google.com/'));
- panel.append(choices,input,actions,result,status,ai,sources,node('p','AI 요청문을 복사해 외부 AI에서 확인합니다. 개인정보·계좌정보는 입력하지 마세요.'));
- const save=section.querySelector(':scope > .mp580save');if(save)save.before(panel);else section.append(panel);
-}
 })();
 </script><style id="mp633-menu">
 body.mp554-core .core-sub>button.mp618Card.mp619Corner:last-of-type{grid-column:1/-1!important;border:1.5px solid #b99a52!important;background:#fffdf5!important}
@@ -2804,6 +2752,12 @@ body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>sm
 body.mp554-core .core-sub.mp637Savings>button.mp637AI.mp618Card.mp619Corner{--mp641ai:clamp(68px,9.2svh,80px);height:var(--mp641ai)!important;max-height:var(--mp641ai)!important;min-height:var(--mp641ai)!important;grid-column:1/-1!important;border:1.5px solid #b99a52!important;background:#fffdf6!important}
 .mp637AI>strong,.mp637AI>strong sup{color:#084d3c!important}.mp637AI>strong span{color:#91660b!important}.mp637AI>strong sup{font-size:.72em;margin-left:2px}
 </style>
+<style id="mp641HoneyBadge">
+/* 모으다 홈 핵심 3개 카드(지역화폐 주유소·통신비 절약·여행·생활정보) 우측 황금색 꿀통 배지 */
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637Honey{position:relative!important}
+.mp637Honey>.mp641-honey{position:absolute!important;right:5px!important;top:50%!important;transform:translateY(-50%)!important;width:23px!important;height:23px!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;border:1px solid #e5b93a!important;border-radius:8px!important;background:#fff4cc!important;font-size:13px!important;line-height:1!important;pointer-events:none!important}
+@media (max-width:370px){body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637Honey>strong{font-size:12px!important}.mp637Honey>.mp641-honey{right:4px!important;width:21px!important;height:21px!important;font-size:12px!important}}
+</style>
 <script id="mp637SavingsLabels">
 (()=>{
  const {coreSub}=window.mp561Core;
@@ -2814,6 +2768,8 @@ body.mp554-core .core-sub.mp637Savings>button.mp637AI.mp618Card.mp619Corner{--mp
   coreSub.classList.toggle('mp637Savings',active);
   if(!active)return;
   for(const x of rows)x.classList.add('mp637Tile');
+  const honey=new Set(['지역화폐 주유소','통신비 절약','여행·생활정보']);
+  for(const x of rows){if(!honey.has(x.querySelector('strong')?.textContent.trim()))continue;x.classList.add('mp637Honey');if(!x.querySelector('.mp641-honey')){const badge=document.createElement('span');badge.className='mp641-honey';badge.setAttribute('aria-hidden','true');badge.textContent='🍯';x.append(badge)}}
   const ai=rows.at(-1);ai.classList.add('mp637AI');ai.setAttribute('aria-label','AI 맞춤 혜택⁺');
   const title=ai.querySelector('strong');
   if(!title.querySelector('sup'))title.innerHTML='<span>AI</span> 맞춤 혜택<sup>+</sup>';
@@ -3031,7 +2987,9 @@ main>.mp720-head p{margin:2px 0 0!important;font-size:13px!important;line-height
   const save=document.body.classList.contains('mp564-save')||sub.classList.contains('mp637Savings');
   const mode=save?'save':'grow';
   if(mode!==last){last=mode;head.querySelector('h2').textContent=save?'모으다':'불리다';head.querySelector('p').textContent=save?'저축·금융·생활혜택':'투자·미래자산'}
-  if(head.nextElementSibling!==sub||bar.nextElementSibling!==head){sub.parentNode.insertBefore(bar,sub);bar.after(head)}
+  const sb=document.getElementById('mp770SaveBubble');
+  const follow=(sb&&sb.parentNode===sub.parentNode&&sb.previousElementSibling===head)?sb:sub;
+  if(bar.nextElementSibling!==head||head.nextElementSibling!==follow){sub.parentNode.insertBefore(bar,follow);bar.after(head)}
   if(bar.hidden)bar.hidden=false;if(head.hidden)head.hidden=false;
  }
  bar.querySelector('.mp720-intro').addEventListener('click',e=>{e.stopPropagation();const b=document.getElementById('mp590Brand');if(b)b.click()});
@@ -3436,18 +3394,18 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  // 3) 옛 진입 경로(통합검색 등)도 맞춤복지 상세로 유도
  if(typeof window.mp616OpenIds==='function'){
   const origOpen=window.mp616OpenIds;
-  window.mp616OpenIds=function(ids){const a=[...new Set((ids||[]).filter(Boolean).map(x=>x==='housing'?'welfare':x))];return origOpen(a)};
+  window.mp616OpenIds=function(ids){const a=[...new Set((ids||[]).filter(Boolean).map(x=>x==='housing'?'welfare':x==='tips'?'travel':x))];return origOpen(a)};
  }
  if(typeof window.mp614SaveOpen==='function'){
   const origSave=window.mp614SaveOpen;
-  window.mp614SaveOpen=function(id){if((id==='housing'||id==='welfare')&&typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(2);return}return origSave(id)};
+  window.mp614SaveOpen=function(id){if(id==='tips'){if(typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(4);return}id='travel'}if((id==='housing'||id==='welfare')&&typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(2);return}return origSave(id)};
  }
  if(typeof window.mp619BuildOpen==='function'){window.mp619BuildHousing=()=>window.mp619BuildOpen(2)}
 })();
 </script>
 <style id="mp770-core-home-guide-css">
-/* 모으다/불리다 홈 맨 아래 46px 초슬림 시돈시 1줄 말풍선 */
-main>#mp770SaveBubble,main>#mp770GrowBubble{margin:8px 0 0!important}
+/* 모으다/불리다 홈 헤더 아래·메뉴 위 46px 초슬림 시돈시 1줄 말풍선 */
+main>#mp770SaveBubble,main>#mp770GrowBubble{margin:8px 0!important}
 #mp770SaveBubble[hidden],#mp770GrowBubble[hidden]{display:none!important}
 </style>
 <script id="mp770-core-home-guide">
@@ -3462,9 +3420,10 @@ main>#mp770SaveBubble,main>#mp770GrowBubble{margin:8px 0 0!important}
   a.querySelector('p').textContent=text;
   return a;
  }
- const save=bubble('mp770SaveBubble','한번 더 살피면 종잣돈이 쌓여요');
+ const save=bubble('mp770SaveBubble','작은 꿀팁부터 챙기면 종잣돈이 쌓여요');
  const grow=bubble('mp770GrowBubble','종잣돈에 시간을 더하면 스스로 일해요');
  sub.after(save);save.after(grow);
+ function place(){const head=main.querySelector(':scope > .mp720-head');if(!head||head.hidden)return;if(head.nextElementSibling!==save||save.nextElementSibling!==grow||grow.nextElementSibling!==sub){head.after(save);save.after(grow)}}
  function mode(){
   if(body.classList.contains('detail-page')||body.classList.contains('mp619-build-detail')||body.classList.contains('mp722-grow-detail')||body.classList.contains('mp560-media')||body.classList.contains('mp560-profile'))return '';
   if(!body.classList.contains('mp554-core'))return '';
@@ -3475,7 +3434,7 @@ main>#mp770SaveBubble,main>#mp770GrowBubble{margin:8px 0 0!important}
   const h=document.querySelector('main>.mp720-head h2'),t=h?h.textContent.trim():'';
   return t==='불리다'?'grow':t==='모으다'?'save':'';
  }
- function sync(){const m=mode();save.hidden=m!=='save';grow.hidden=m!=='grow'}
+ function sync(){place();const m=mode();save.hidden=m!=='save';grow.hidden=m!=='grow'}
  let q=false;const schedule=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;sync()})};
  new MutationObserver(schedule).observe(body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
  sync();

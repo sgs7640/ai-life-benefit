@@ -325,7 +325,7 @@ for(const c of cats){const b=button(c,()=>{category=c;for(const x of $('usCats')
 })();</script><script>
 (()=>{const a=document.getElementById('asset'),b=document.getElementById('goalEdit');if(!a||!b)return;b.setAttribute('aria-controls','asset');const sync=()=>{b.setAttribute('aria-expanded',String(!a.hidden));b.setAttribute('aria-label',a.hidden?'미래자산 설계: 상세 분석 펼치기':'미래자산 설계: 상세 분석 접기')};new MutationObserver(sync).observe(a,{attributes:true,attributeFilter:['hidden']});a.hidden=true;sync()})();
 </script><script>(()=>{const seed={"schemaVersion": 1, "articles": [{"id": "benefits-start", "category": "맞춤복지", "title": "놓치기 쉬운 정부지원 혜택 찾기", "summary": "지원 대상부터 신청까지 확인하는 방법", "sources": [["정부24", "https://www.gov.kr/"], ["복지로", "https://www.bokjiro.go.kr/"]], "slides": [["나에게 맞는 혜택", "지원금은 신청해야 받을 수 있는 경우가 많습니다."], ["내 조건 정리", "나이, 거주지, 가구원, 소득과 재산을 확인하세요."], ["공식 서비스 검색", "정부24와 복지로에서 지원사업을 검색하세요."], ["신청 조건 확인", "모집 기간, 소득 기준, 필요 서류를 해당 공고에서 확인하세요."], ["오늘 할 일", "관심 사업을 저장하고 신청 기한을 기록하세요. 자동 지급이나 수급 자격을 보장하지 않습니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}, {"id": "saving-20", "category": "미래자산", "title": "매월 20만원이 만드는 미래자산", "summary": "20년 동안 꾸준히 모으면 얼마나 될까요?", "sources": [], "slides": [["작은 절약의 시작", "매월 20만원을 20년간 모으는 가상의 사례입니다."], ["원금은 4,800만원", "20만원 × 12개월 × 20년 = 4,800만원"], ["연 3% 가정", "월말 납입, 월복리 가정 시 약 6,566만원입니다."], ["연 5% 가정", "같은 조건에서 약 8,221만원입니다. 수익률은 보장되지 않습니다."], ["나의 목표 설정", "머니플러스에서 금액과 기간을 바꿔 보세요. 세금·수수료 제외, 연이율을 12로 나눈 월복리 예시입니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}, {"id": "etf-compare", "category": "투자정보", "title": "S&P500과 QQQ 무엇이 다를까?", "summary": "대표 지수와 ETF의 차이를 이해하기", "sources": [["S&P Dow Jones Indices", "https://www.spglobal.com/spdji/"], ["Invesco QQQ", "https://www.invesco.com/qqq-etf/en/home.html"]], "slides": [["지수와 ETF", "S&P500은 지수이며 QQQ는 나스닥100 지수를 추종하는 ETF입니다."], ["S&P500", "미국 대형 기업 중심의 지수로 여러 업종에 분산됩니다."], ["QQQ", "나스닥 상장 대형 비금융 기업 중심이며 기술·성장주 비중이 높을 수 있습니다."], ["중복과 위험", "두 상품군에는 같은 기업이 포함될 수 있습니다. 주가 하락과 환율 위험을 고려하세요."], ["비교할 항목", "추종 지수, 비용, 구성 종목, 계좌별 투자 가능 여부를 확인하세요. 특정 상품 매수 권유가 아닙니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}]};let data=seed.articles,cat='전체',current=null,idx=0;const colors={'맞춤복지':'#2563eb','생활비 절약':'#047857','금융·저축':'#92400e','투자정보':'#6d28d9','생활 꿀팁':'#0e7490','미래자산':'#047857'};const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=fn;return b};const old=document.querySelector('.money-news');const hub=el('div');hub.id='mpNewsHome';old.replaceWith(hub);const page=el('section');page.id='mpNewsPage';page.hidden=true;document.querySelector('#panels').append(page);const sorted=()=>data.filter(a=>a.status==='published'&&a.date<=new Date(Date.now()+32400000).toISOString().slice(0,10)).sort((a,b)=>b.date.localeCompare(a.date));function item(a){const b=btn('',()=>open(a));b.className='mp-item';const thumb=el('div','','mp-thumb');thumb.style.background=colors[a.category]||'#2563eb';thumb.append(el('b','M+'),el('span',a.category));const copy=el('div','','mp-copy');copy.append(el('strong',a.title),el('small',a.summary),el('small',a.date+' · '+a.slides.length+'장'));b.append(thumb,copy,el('span','›'));return b}function homeNews(){hub.replaceChildren();hub.hidden=true;let tile=document.getElementById('latestMpNews');if(!tile){tile=btn('',()=>open());tile.id='latestMpNews';const cta=document.getElementById('goalEdit'),row=el('div','','mp-cta-pair');cta.before(row);row.append(cta,tile)}const a=sorted()[0],group=a?.category==='투자정보'?'불리다':['금융·저축','미래자산'].includes(a?.category)?'모으다':'아끼다';tile.style.background={'아끼다':'#2563eb','모으다':'#047857','불리다':'#7c3aed'}[group];tile.replaceChildren(el('small','▤ 머플뉴스 · '+group),el('strong',((a?.id==='benefits-start'||a?.title==='놓치기 쉬운 정부지원 혜택 찾기')?'정부지원혜택 찾기':(a?.title||'머니플러스 소식'))+' ›'));if(a?.date){const age=(Date.parse(new Date(Date.now()+32400000).toISOString().slice(0,10))-Date.parse(a.date))/86400000;if(age>=0&&age<7){const badge=el('span','NEW','mp541-new');tile.firstChild.append(badge)}}tile.onclick=()=>open(a);}
-function open(a){current=a||null;idx=0;cat='전체';document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);show(page.id);tab('news');render()}window.mpNewsOpenById=id=>{const a=sorted().find(x=>x.id===id);if(a)open(a)};function render(){page.replaceChildren();const head=el('div','','mp-head');const back=btn('처음화면',()=>{current=null;idx=0;cat='전체';document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home();window.scrollTo({top:0,behavior:'instant'});});back.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>');head.append(el('h2',current?'카드뉴스 상세보기':'머플뉴스'));if(current)head.append(btn('소식 목록',()=>open()));page.append(head);if(!current){const filters=el('div','','mp-filters');for(const c of ['전체',...Object.keys(colors)]){const b=btn(c,()=>{cat=c;render()});b.setAttribute('aria-pressed',String(cat===c));filters.append(b)}page.append(filters);const list=el('div','','mp-list');const rows=sorted().filter(a=>cat==='전체'||a.category===cat);rows.forEach(a=>list.append(item(a)));if(!rows.length)list.append(el('p','아직 게시된 소식이 없습니다.'));page.append(list);return}const a=current,slide=el('article','','mp-slide');slide.style.background=colors[a.category]||'#2563eb';slide.append(el('strong','M+  AI MONEY PLUS · '+a.category),el('h3',idx===0?a.title:a.slides[idx][0]),el('p',a.slides[idx][1]),el('footer','오늘의 절약, 내일의 자산 · '+(idx+1)+' / '+a.slides.length));const mascot=document.createElement('img');mascot.className='mp540-slide-mascot';mascot.alt='시돈시';mascot.src=window.mp540Poses?.[idx===0?'wave':idx===a.slides.length-1?'goodbye':'news']||'';slide.insertBefore(mascot,slide.lastElementChild);const controls=el('div','','mp-controls');const prev=btn('‹ 이전',()=>{idx--;render()}),next=btn('다음 ›',()=>{idx++;render()});prev.disabled=idx===0;next.disabled=idx===a.slides.length-1;controls.append(prev,el('strong',(idx+1)+' / '+a.slides.length),next);let start=0;slide.addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});slide.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45){idx=Math.max(0,Math.min(a.slides.length-1,idx+(d<0?1:-1)));render()}},{passive:true});page.append(slide,controls,el('p',a.date+' · '+a.type));const sources=el('div','','mp-sources');sources.append(el('strong',a.sources.length?'공식 참고 사이트':'계산 가정 및 안내'));for(const [name,url] of a.sources){try{const u=new URL(url);if(u.protocol!=='https:')continue;const link=el('a',name+' ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}catch{}}if(!a.sources.length)sources.append(el('p','월말 납입, 월복리, 세금 및 비용 제외. 실제 수익률은 달라질 수 있습니다.'));page.append(sources)}document.querySelector('.bottom [data-tab="news"]').onclick=()=>open();homeNews();fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(d.schemaVersion!==1||!Array.isArray(d.articles))return;const valid=d.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.date==='string'&&typeof a.category==='string'&&Array.isArray(a.sources)&&Array.isArray(a.slides)&&a.slides.length&&a.slides.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string')));if(valid.length!==d.articles.length)return;data=valid;homeNews();if(!page.hidden&&!current)render()}).catch(()=>{});})();</script><script>
+function open(a){current=a||null;idx=0;cat='전체';document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);show(page.id);tab('news');render()}function render(){page.replaceChildren();const head=el('div','','mp-head');const back=btn('처음화면',()=>{current=null;idx=0;cat='전체';document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home();window.scrollTo({top:0,behavior:'instant'});});back.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>');head.append(el('h2',current?'카드뉴스 상세보기':'머플뉴스'));if(current)head.append(btn('소식 목록',()=>open()));page.append(head);if(!current){const filters=el('div','','mp-filters');for(const c of ['전체',...Object.keys(colors)]){const b=btn(c,()=>{cat=c;render()});b.setAttribute('aria-pressed',String(cat===c));filters.append(b)}page.append(filters);const list=el('div','','mp-list');const rows=sorted().filter(a=>cat==='전체'||a.category===cat);rows.forEach(a=>list.append(item(a)));if(!rows.length)list.append(el('p','아직 게시된 소식이 없습니다.'));page.append(list);return}const a=current,slide=el('article','','mp-slide');slide.style.background=colors[a.category]||'#2563eb';slide.append(el('strong','M+  AI MONEY PLUS · '+a.category),el('h3',idx===0?a.title:a.slides[idx][0]),el('p',a.slides[idx][1]),el('footer','오늘의 절약, 내일의 자산 · '+(idx+1)+' / '+a.slides.length));const mascot=document.createElement('img');mascot.className='mp540-slide-mascot';mascot.alt='시돈시';mascot.src=window.mp540Poses?.[idx===0?'wave':idx===a.slides.length-1?'goodbye':'news']||'';slide.insertBefore(mascot,slide.lastElementChild);const controls=el('div','','mp-controls');const prev=btn('‹ 이전',()=>{idx--;render()}),next=btn('다음 ›',()=>{idx++;render()});prev.disabled=idx===0;next.disabled=idx===a.slides.length-1;controls.append(prev,el('strong',(idx+1)+' / '+a.slides.length),next);let start=0;slide.addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});slide.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45){idx=Math.max(0,Math.min(a.slides.length-1,idx+(d<0?1:-1)));render()}},{passive:true});page.append(slide,controls,el('p',a.date+' · '+a.type));const sources=el('div','','mp-sources');sources.append(el('strong',a.sources.length?'공식 참고 사이트':'계산 가정 및 안내'));for(const [name,url] of a.sources){try{const u=new URL(url);if(u.protocol!=='https:')continue;const link=el('a',name+' ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}catch{}}if(!a.sources.length)sources.append(el('p','월말 납입, 월복리, 세금 및 비용 제외. 실제 수익률은 달라질 수 있습니다.'));page.append(sources)}document.querySelector('.bottom [data-tab="news"]').onclick=()=>open();homeNews();fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(d.schemaVersion!==1||!Array.isArray(d.articles))return;const valid=d.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.date==='string'&&typeof a.category==='string'&&Array.isArray(a.sources)&&Array.isArray(a.slides)&&a.slides.length&&a.slides.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string')));if(valid.length!==d.articles.length)return;data=valid;homeNews();if(!page.hidden&&!current)render()}).catch(()=>{});})();</script><script>
 (()=>{const sel=document.getElementById('portfolioAccount');const wrap=document.createElement('div');wrap.className='account-buttons';const names=['일반계좌','ISA','연금저축','IRP','CMA'],colors=['#2563eb','#047857','#7c3aed','#b45309','#0e7490'];function sync(){[...wrap.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===sel.value)))};[...sel.options].forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.dataset.value=o.value;b.textContent=names[i];b.style.setProperty('--ac',colors[i]);b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));sync()};wrap.append(b)});sel.parentElement.hidden=true;sel.parentElement.after(wrap);sync();sel.addEventListener('change',sync);document.getElementById('assetYears').hidden=true;document.getElementById('applyWeights').hidden=true;
 for(const section of document.querySelectorAll('#panels > section')){if(section.id==='mpNewsPage')continue;let b=section.querySelector('#assetBack');if(!b){b=document.createElement('button');b.type='button';section.prepend(b)}b.classList.add('page-home');b.textContent='⌂ 처음화면';b.onclick=()=>{document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home()}}
 })();
@@ -413,7 +413,7 @@ body:not(.detail-page):not(.mp554-core) #today a{padding:4px 3px!important}
 #today .mp557-sub{font-size:12px;color:#64748b;margin:2px 0}
 #today a{display:inline-block;background:#edf5ff;border-radius:7px;padding:5px 7px!important;text-decoration:none;font-weight:700;font-size:13px}
 #today a:nth-of-type(2){background:#e6f5ec;color:#047857}#today a:nth-of-type(3){background:#fcf5e5;color:#956519}
-</style><script id="mp557-final-script">(()=>{const nav=document.getElementById('nav');const colors={save:'#CFE5FC',build:'#CFEBDD',grow:'#E6D8FA',asset:'#ECD398'};function paint(){for(const b of nav.querySelectorAll('button')){const c=colors[b.dataset.core||b.dataset.extra];if(c&&b.style.getPropertyValue('background-color')!==c){b.style.setProperty('background-color',c,'important');}}}paint();new MutationObserver(paint).observe(nav,{childList:true,subtree:true});})();</script>
+</style><script id="mp557-final-script">(()=>{const nav=document.getElementById('nav');const colors={save:'#CFE5FC',asset:'#ECD398'};function paint(){for(const b of nav.querySelectorAll('button')){const c=colors[b.dataset.core||b.dataset.extra];if(c&&b.style.getPropertyValue('background-color')!==c){b.style.setProperty('background-color',c,'important');}}}paint();new MutationObserver(paint).observe(nav,{childList:true,subtree:true});})();</script>
 <style id="mp560-style">
 body:not(.mp560-profile) #profile{display:none!important}body.mp560-profile #profile{display:block!important}body.mp560-profile #nav,body.mp560-profile #today,body.mp560-profile #mp553Guide,body.mp560-profile #homeAssetCard{display:none!important} .mp560tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.mp560tabs button{padding:9px 4px;font-size:13px;border:1px solid #ddd;border-radius:9px;background:white;color:#475569}.mp560tabs button[aria-pressed=true]{background:#f5e7c3;color:#795819;border-color:#b58a25;font-weight:800}.mp560pager{display:flex;align-items:center;justify-content:space-between;margin:10px 0;color:#64748b;font-size:12px}.mp560pager button{padding:8px 12px}.mp560page[hidden]{display:none!important}.mp560page{touch-action:pan-y}.mp560-media #nav,.mp560-media #mp553Guide,.mp560-media #homeAssetCard,.mp560-media #today{display:none!important}body.mp560-media #mpMedia{display:block!important}.mp560-media #mpMedia .mpSeriesGrid{display:grid!important;grid-template-columns:1fr!important;gap:12px}.mp560-media #mpMedia .mpSeries{min-height:150px}.mp560-media #mpMedia .mpSeries img{max-height:130px;object-fit:contain}.mp560-media #mpMedia{margin-top:10px}.mp560-media #mpMedia h2{text-align:center}.mp560edu{grid-template-columns:repeat(4,minmax(0,1fr))}.mp560edu button{font-size:11px}.core-sub{touch-action:pan-y}
 </style><script>
@@ -3499,343 +3499,30 @@ main>#mp770SaveBubble,main>#mp770GrowBubble{margin:8px 0!important}
  sync();
 })();
 </script>
-<style id="mp790-left-rail-css">
-/* mp790: 머니플러스 홈 좌측 슬림 메뉴 레일(~30%) + 우측 정보 패널(~70%) */
-#mp790Home{display:block}
-body.detail-page #mp790Home,body.mp554-core #mp790Home,body.mp560-profile #mp790Home,body.mp560-media #mp790Home,body.mp619-build-detail #mp790Home,body.mp722-grow-detail #mp790Home{display:none!important}
-#mp790Side{min-width:0;display:flex;flex-direction:column;gap:8px}
-.mp790card{box-sizing:border-box;min-width:0;border-radius:14px;padding:9px 10px;background:#fff;border:1px solid #e2ebe5;box-shadow:0 1px 3px #163c3009}
-.mp790head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px}
-.mp790title{font-size:13px;font-weight:800;color:#173c32;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
-.mp790more{border:0;background:none;padding:2px 0 2px 4px;font-size:11px;font-weight:700;color:#7a8c84;cursor:pointer;white-space:nowrap;flex:none;line-height:1.2}
-#mp790Home #nav .mp790RailLabel{display:none!important}
-#mp790Honey{background:#FFF8E6;border-color:#F1D58E}
-#mp790Honey .mp790title{color:#8A5A00}
-#mp790Honey .mp790more{color:#A47A1B}
-.mp790honeyList{display:flex;flex-direction:column;gap:5px}
-.mp790honeyItem{display:flex;align-items:center;gap:5px;width:100%;min-width:0;min-height:30px;padding:5px 7px;border:0;border-radius:9px;background:#fffdf5;box-shadow:0 1px 0 #ecdba9;text-align:left;cursor:pointer;font:inherit;color:#3b2f14;box-sizing:border-box}
-.mp790honeyItem:active{background:#fdf1cf}
-.mp790tag{flex:none;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#FCEFC6;color:#8a5a00;font-size:10px;font-weight:800;line-height:1.5;padding:1px 5px;border-radius:6px}
-.mp790reason{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;color:#4a3a16;letter-spacing:-.02em}
-.mp790chev{flex:none;color:#b09a63;font-size:12px;line-height:1}
-.mp790goalBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
-.mp790mini{min-width:0;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:1px}
-.mp790mini small{font-size:10px;font-weight:700;color:#5b7268;white-space:nowrap;line-height:1.2}
-.mp790mini strong{font-size:clamp(14px,4vw,18px);font-weight:850;line-height:1.15;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mp790mini.fv{background:#EDF7F1}
-.mp790mini.fv strong{color:#047857}
-.mp790mini.inc{background:#EEF4FF}
-.mp790mini.inc small{color:#51678a}
-.mp790mini.inc strong{color:#2563eb}
-.mp790goalFoot{margin-top:5px;font-size:10.5px;font-weight:700;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mp790goalLink{display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;padding:8px;border:0;border-radius:10px;background:#F1F7F4;color:#07543f;font-size:12.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-sizing:border-box;white-space:nowrap}
-.mp790goalLink:active{background:#E4F0EA}
-.mp790newsList{display:flex;flex-direction:column}
-.mp790newsItem{display:flex;align-items:center;gap:6px;width:100%;min-width:0;padding:6px 2px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:#1c3a30}
-.mp790newsItem+.mp790newsItem{border-top:1px solid #edf2ee}
-.mp790newsItem .mp790chev{color:#b6c2bc}
-.mp790dot{flex:none;width:6px;height:6px;border-radius:50%}
-.mp790newsTitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:-.02em}
-@media (max-width:640px){
-  body:not(.detail-page):not(.mp554-core):not(.mp560-profile):not(.mp560-media):not(.mp619-build-detail):not(.mp722-grow-detail) #mp790Home{
-    display:grid!important;
-    grid-template-columns:clamp(92px,28.5vw,114px) minmax(0,1fr)!important;
-    column-gap:8px!important;row-gap:0!important;align-items:stretch!important;
-    width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+<style id="mp800-white-menu-css">
+/* mp800: 메인 홈 5개 메뉴 탭 — 모두 흰색(#FFFFFF) 배경 · 테두리 없음 · 부드러운 그림자 */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){
+  background:#FFFFFF!important;
+  background-color:#FFFFFF!important;
+  background-image:none!important;
+  border:0!important;
+  outline:none!important;
+  box-shadow:0 1px 3px rgba(20,55,44,.08),0 2px 8px rgba(20,55,44,.05)!important;
+  transition:background-color .12s ease,box-shadow .12s ease,transform .12s ease;
+}
+@media (hover:hover){
+  html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):hover{
+    box-shadow:0 2px 5px rgba(20,55,44,.10),0 4px 12px rgba(20,55,44,.07)!important;
   }
-  body:not(.detail-page):not(.mp554-core) #mp790Home>#nav.grid.core-nav{
-    display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
-    gap:6px!important;grid-template-columns:none!important;grid-auto-rows:auto!important;
-    width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;
-    margin:0!important;padding:0!important;align-self:stretch!important;
-  }
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden]){
-    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-    gap:4px!important;flex:1 1 0!important;width:100%!important;height:auto!important;
-    min-height:82px!important;max-height:118px!important;padding:6px 4px!important;margin:0!important;
-    box-sizing:border-box!important;min-width:0!important;overflow:hidden!important;
-    border:0!important;border-radius:14px!important;box-shadow:none!important;
-    grid-column:auto!important;grid-row:auto!important;
-  }
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden])[data-core="build"]{background:#D5EFE2!important}
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden])[data-core="grow"]{background:#EBE1FC!important}
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden])#mp592IncomeTile{background:#E1F0E8!important}
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden])#mp595MentorTile{background:#FBF1D9!important}
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden])#mp622EasyTile{background:#E1EEF9!important}
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden])>.mp618HomeIcon{
-    --mp606-size:clamp(38px,10.6vw,44px)!important;
-    width:clamp(38px,10.6vw,44px)!important;height:clamp(38px,10.6vw,44px)!important;
-    min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
-    margin:0!important;flex:none!important;border-radius:12px!important;
-  }
-  body:not(.detail-page):not(.mp554-core):not(.mp619-build-detail) #mp790Home>#nav.grid.core-nav>button.mp790RailTile:not([hidden])>.mp602TileCopy{display:none!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Home #nav .mp790RailLabel{
-    display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
-    font-size:clamp(12px,3.35vw,13.5px)!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.03em!important;color:#173c32!important;text-align:center!important;
-  }
-  /* 우측 패널 하단: 머니톡톡 1줄 말풍선 + 행복플러스·한우플러스 작은 링크 */
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow{
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;
-    margin:0!important;height:auto!important;min-height:0!important;align-items:stretch!important;
-  }
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide{
-    grid-column:1/-1!important;grid-row:1!important;
-    display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;align-items:center!important;
-    gap:6px!important;padding:6px 7px!important;margin:0!important;border-radius:13px!important;
-    background:#EAF5F0!important;min-height:0!important;height:auto!important;
-  }
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide .mp605MascotStack{gap:0!important;align-self:center!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide .mp605MascotStack :is(#mpMascotOpen,#mpMascot){width:32px!important;height:32px!important;flex:0 0 32px!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide .mp605MascotStack b{font-size:9px!important;line-height:1.1!important;color:#047857!important;white-space:nowrap!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide .mp605MascotStack small{display:none!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide .mpBubble{align-self:center!important;min-width:0!important;width:100%!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide .mp604Speech{
-    display:block!important;min-height:0!important;height:auto!important;padding:5px 7px!important;
-    border-radius:12px!important;border:1px solid #d0e3d8!important;background:#fff!important;box-shadow:0 1px 2px #0d4b370d!important;
-  }
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide .mp604Speech::before{display:none!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide #mpEduMessage{
-    display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
-    white-space:normal!important;overflow-wrap:anywhere!important;
-    font-size:11.5px!important;line-height:1.28!important;letter-spacing:-.03em!important;margin:0!important;
-    text-align:left!important;font-weight:750!important;color:#084D3C!important;word-break:keep-all!important;
-  }
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide #mp618Attribution{
-    display:block!important;text-align:right!important;font-size:10px!important;line-height:1.2!important;margin:2px 0 0!important;
-  }
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp553Guide #mp618QuoteType{display:none!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp612HappyTile,
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp611HanTile{
-    height:34px!important;min-height:34px!important;padding:3px 4px!important;border-radius:10px!important;
-    gap:4px!important;box-shadow:none!important;border:1px solid #e3ebe6!important;
-  }
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp612HappyTile{grid-column:1!important;grid-row:2!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp611HanTile{grid-column:2!important;grid-row:2!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp612HappyTile .mp612HappyMark,
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp611HanTile .mp611HanMark{width:22px!important;height:22px!important;flex:0 0 22px!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp612HappyTile strong,
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp611HanTile strong{font-size:11px!important;font-weight:800!important;line-height:1.1!important;white-space:nowrap!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp612HappyTile small,
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp611HanTile small{display:none!important}
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp612HappyTile .mp612HappyCopy,
-  body:not(.detail-page):not(.mp554-core) #mp790Side #mp595QuickRow #mp611HanTile .mp611HanCopy{gap:0!important}
+}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):active{
+  background:#F4F7F5!important;
+  background-color:#F4F7F5!important;
+  box-shadow:0 1px 2px rgba(20,55,44,.10)!important;
+  transform:scale(.985);
+}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):focus-visible{
+  outline:3px solid #07523c!important;outline-offset:-4px!important;
 }
 </style>
-<script id="mp790-left-rail">
-(()=>{
-'use strict';
-const $=id=>document.getElementById(id);
-const nav=$('nav'),quickRow=$('mp595QuickRow');
-if(!nav||$('mp790Home'))return;
-const norm=s=>String(s||'').trim().replace(/\+$/,'⁺');
-const kstToday=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
-const isHome=()=>{const c=document.body.classList;return !c.contains('detail-page')&&!c.contains('mp554-core')&&!c.contains('mp560-profile')&&!c.contains('mp560-media')&&!c.contains('mp619-build-detail')&&!c.contains('mp722-grow-detail')};
-
-/* 1) 좌측 슬림 레일: 기존 5개 타일(핸들러·ID 그대로)에 아이콘 아래 짧은 라벨만 추가 */
-for(const [sel,label] of [['[data-core="build"]','모으다'],['[data-core="grow"]','불리다'],['#mp592IncomeTile','MM+'],['#mp595MentorTile','투신+'],['#mp622EasyTile','쉬운 AI+']]){
- const tile=nav.querySelector(sel);if(!tile||tile.querySelector('.mp790RailLabel'))continue;tile.classList.add('mp790RailTile');
- const span=document.createElement('span');span.className='mp790RailLabel';span.textContent=label;tile.append(span);
-}
-
-/* 2) 홈을 좌측 레일 + 우측 정보 패널 2단 래퍼로 감싼다 (기존 core-sub·detail·pager DOM 위치/동작 유지) */
-const wrap=document.createElement('div');wrap.id='mp790Home';
-const side=document.createElement('div');side.id='mp790Side';
-side.innerHTML=
- '<section class="mp790card" id="mp790Honey" aria-label="오늘의 꿀통">'+
-  '<div class="mp790head"><span class="mp790title">🍯 오늘의 꿀통</span><button type="button" class="mp790more" id="mp790HoneyMore" aria-label="모으다 메뉴에서 꿀통 더보기">더보기 ›</button></div>'+
-  '<div class="mp790honeyList" id="mp790HoneyList"></div>'+
- '</section>'+
- '<section class="mp790card" id="mp790Goal" aria-label="내 목표·자산 요약">'+
-  '<div class="mp790head"><span class="mp790title">내 목표·자산 요약</span><button type="button" class="mp790more" id="mp790GoalMore" aria-label="미래자산 상세 보기">더보기 ›</button></div>'+
-  '<div id="mp790GoalBody"></div>'+
- '</section>'+
- '<section class="mp790card" id="mp790News" aria-label="최신 머플뉴스">'+
-  '<div class="mp790head"><span class="mp790title">최신 머플뉴스</span><button type="button" class="mp790more" id="mp790NewsMore" aria-label="머플뉴스 전체 보기">더보기 ›</button></div>'+
-  '<div class="mp790newsList" id="mp790NewsList"></div>'+
- '</section>';
-nav.before(wrap);wrap.append(nav,side);if(quickRow)side.append(quickRow);
-
-/* 3) 🍯 오늘의 꿀통 — public/honey-picks.json + localStorage 읽음 상태(mp-honey-seen-v1) */
-const HONEY_SEEN='mp-honey-seen-v1';
-const HONEY_NAMES=new Set(['지역화폐 주유소','통신비 절약','맞춤복지','정부지원금','여행·생활정보','생활물가정보','금융·절세','숨은 돈 찾기']);
-const HONEY_INDEX={'지역화폐 주유소':0,'통신비 절약':1,'맞춤복지':2,'정부지원금':3,'여행·생활정보':4,'생활물가정보':5,'금융·절세':6,'숨은 돈 찾기':7,'AI 맞춤 혜택⁺':8};
-const HONEY_FALLBACK={maxCount:3,manual:[],auto:['지역화폐 주유소','통신비 절약','여행·생활정보'].map(id=>({id,updatedAt:'',expiresAt:''}))};
-let honeyData=null;
-const readSeen=()=>{try{const o=JSON.parse(localStorage.getItem(HONEY_SEEN)||'{}');return o&&typeof o==='object'?o:{}}catch{return{}}};
-function pickHoney(){
- const src=honeyData||HONEY_FALLBACK;
- const max=Math.min(3,Math.max(1,Number(src.maxCount)||3));
- const t=kstToday(),seen=readSeen(),used=new Set(),selected=[];
- const list=[...(Array.isArray(src.manual)?src.manual:[]),...(Array.isArray(src.auto)?src.auto:[])];
- for(const x of list){
-  if(!x||typeof x!=='object')continue;
-  const id=norm(x.id);
-  if(!HONEY_NAMES.has(id)||used.has(id))continue;
-  const exp=String(x.expiresAt||'').trim();
-  if(exp&&exp<t)continue;
-  used.add(id);
-  selected.push({id,updatedAt:String(x.updatedAt||''),reason:String(x.reason||'').trim()});
-  if(selected.length>=max)break;
- }
- return selected.filter(x=>seen[x.id]===undefined||String(seen[x.id])!==x.updatedAt);
-}
-function openBuildByName(name){
- const ci=window.mp561Core&&window.mp561Core.coreItems;
- const rows=ci&&Array.isArray(ci.build)?ci.build:[];
- let idx=rows.findIndex(r=>norm(r&&r[1])===norm(name));
- if(idx<0)idx=Object.prototype.hasOwnProperty.call(HONEY_INDEX,norm(name))?HONEY_INDEX[norm(name)]:-1;
- if(idx>=0&&typeof window.mp619BuildOpen==='function'){
-  try{window.mp619BuildOpen(idx);window.scrollTo({top:0,behavior:'instant'});return true}catch(e){}
- }
- return false;
-}
-function makeHoneyRow(tagText,reasonText,onClick,aria){
- const b=document.createElement('button');b.type='button';b.className='mp790honeyItem';
- if(aria)b.setAttribute('aria-label',aria);
- const tag=document.createElement('span');tag.className='mp790tag';tag.textContent=tagText;
- const r=document.createElement('span');r.className='mp790reason';r.textContent=reasonText;
- const c=document.createElement('span');c.className='mp790chev';c.textContent='›';
- b.append(tag,r,c);b.onclick=onClick;return b;
-}
-function renderHoney(){
- const list=$('mp790HoneyList');if(!list)return;
- const items=pickHoney();list.replaceChildren();
- if(items.length){
-  for(const it of items){
-   list.append(makeHoneyRow(it.id,it.reason||it.id,()=>{
-    const seen=readSeen();seen[it.id]=it.updatedAt;try{localStorage.setItem(HONEY_SEEN,JSON.stringify(seen))}catch{}
-    openBuildByName(it.id);
-   },it.id+' · '+(it.reason||'꿀통 열기')));
-  }
- }else{
-  for(const [tag,label] of [['정부지원금','정부지원금 찾기'],['통신비 절약','통신비 절약 점검']]){
-   list.append(makeHoneyRow(tag,label,()=>openBuildByName(tag),label));
-  }
- }
-}
-function loadHoney(){
- renderHoney();
- fetch(new URL('honey-picks.json',location.href).href,{cache:'no-store'})
-  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-  .then(d=>{if(!d||typeof d!=='object')return;honeyData=d;renderHoney()})
-  .catch(()=>{honeyData=null;renderHoney()});
-}
-$('mp790HoneyMore').onclick=()=>{const b=nav.querySelector('[data-core="build"]');if(b)b.click()};
-
-/* 4) 내 목표·자산 요약 — 앱이 localStorage에 저장하는 실제 값에 연결 */
-function fmtWon(w){
- w=Number(w)||0;
- if(w>=1e8)return (w/1e8).toFixed(1)+'억원';
- if(w>=1e4)return Math.round(w/1e4).toLocaleString('ko-KR')+'만원';
- return Math.round(w).toLocaleString('ko-KR')+'원';
-}
-function openForecast(){
- try{
-  if(window.mp561Core&&typeof window.mp561Core.openAsset==='function'){
-   window.mp561Core.openAsset();
-   if(typeof window.mp560AssetPage==='function')window.mp560AssetPage(7);
-   window.scrollTo({top:0,behavior:'instant'});return;
-  }
- }catch(e){}
- const b=nav.querySelector('[data-core="grow"]');if(b)b.click();
-}
-function openAssetHome(){
- try{
-  if(window.mp561Core&&typeof window.mp561Core.openAsset==='function'){
-   window.mp561Core.openAsset();
-   if(typeof window.mp560AssetPage==='function')window.mp560AssetPage(0);
-   window.scrollTo({top:0,behavior:'instant'});return;
-  }
- }catch(e){}
- openForecast();
-}
-function renderGoal(){
- const host=$('mp790GoalBody');if(!host)return;
- let annual=0;try{annual=Number(localStorage.getItem('ai-life-annual'))||0}catch{}
- let asset={};try{asset=JSON.parse(localStorage.getItem('life-v4-asset')||'{}')||{}}catch{}
- const asM=Number(asset.asM)||0,asP=Number(asset.asP)||0,asRegular=Number(asset.asRegular)||0;
- const hasSaved=annual>0||asM>0||asP>0||asRegular>0;
- host.replaceChildren();
- if(!hasSaved){
-  const link=document.createElement('button');link.type='button';link.className='mp790goalLink';
-  link.textContent='자산전망에서 목표 설정하기 ›';link.onclick=openForecast;host.append(link);return;
- }
- const fvEl=$('homeTotalFV');
- let fv=Number(fvEl&&fvEl.dataset?fvEl.dataset.won:NaN);if(!Number.isFinite(fv))fv=0;
- const outStrong=document.querySelector('#mp592Out .mp592OutRow strong');
- let incomeText=outStrong?String(outStrong.textContent||'').trim():'';
- if(!incomeText){
-  let inc={};try{inc=JSON.parse(localStorage.getItem('mp592-income-v1')||'{}')||{}}catch{}
-  const A=Number(inc.A)||0,R=Number(inc.R)||0,T=Number(inc.T)||0,F=Number(inc.F)||0;
-  const net=A>0?A*10000*(R*(1-T/100)-F)/1200:0;
-  incomeText=net>0?net.toLocaleString('ko-KR',{maximumFractionDigits:1})+'만원':'—';
- }
- const grid=document.createElement('div');grid.className='mp790goalBody';
- const t1=document.createElement('div');t1.className='mp790mini fv';
- const l1=document.createElement('small');l1.textContent='예상 미래자산';
- const v1=document.createElement('strong');v1.textContent=fv>0?fmtWon(fv):'—';
- t1.append(l1,v1);
- const t2=document.createElement('div');t2.className='mp790mini inc';
- const l2=document.createElement('small');l2.textContent='예상 월소득';
- const v2=document.createElement('strong');v2.textContent=incomeText||'—';
- t2.append(l2,v2);
- grid.append(t1,t2);host.append(grid);
- const parts=[];
- if(annual>0)parts.push('월 목표 '+Math.round(annual/12/10000).toLocaleString('ko-KR')+'만원');
- const goalMan=Number(asset.asT)||0;
- if(goalMan>0)parts.push('목표자산 '+fmtWon(goalMan*10000));
- if(parts.length){const foot=document.createElement('div');foot.className='mp790goalFoot';foot.textContent=parts.join(' · ');host.append(foot)}
-}
-$('mp790GoalMore').onclick=openAssetHome;
-
-/* 5) 최신 머플뉴스 — public/news.json 최신 2건 */
-const NEWS_COLORS={'맞춤복지':'#2563eb','생활비 절약':'#047857','금융·저축':'#92400e','투자정보':'#6d28d9','생활 꿀팁':'#0e7490','미래자산':'#047857'};
-let newsData=null;
-function sortedNews(){
- const today=kstToday();
- return (newsData||[]).filter(a=>a&&a.status==='published'&&typeof a.date==='string'&&a.date<=today&&typeof a.title==='string')
-  .slice().sort((a,b)=>b.date.localeCompare(a.date));
-}
-function openNews(id,title){
- if(typeof window.mpNewsOpenById==='function'){
-  window.mpNewsOpenById(id);window.scrollTo({top:0,behavior:'instant'});return;
- }
- const tabBtn=document.querySelector('.bottom [data-tab="news"]');if(!tabBtn)return;tabBtn.click();
- if(title)setTimeout(()=>{const rows=[...document.querySelectorAll('#mpNewsPage .mp-item')];const hit=rows.find(x=>{const t=x.querySelector('.mp-copy strong');return t&&t.textContent.trim()===title});if(hit)hit.click()},150);
-}
-function renderNews(){
- const list=$('mp790NewsList');if(!list)return;
- const rows=sortedNews().slice(0,2);list.replaceChildren();
- if(!rows.length){const d=document.createElement('div');d.className='mp790goalFoot';d.textContent='새 소식을 준비 중입니다.';list.append(d);return}
- for(const a of rows){
-  const b=document.createElement('button');b.type='button';b.className='mp790newsItem';
-  b.setAttribute('aria-label',a.title+' · '+(a.category||'머플뉴스'));
-  const dot=document.createElement('span');dot.className='mp790dot';dot.style.background=NEWS_COLORS[a.category]||'#2563eb';
-  const t=document.createElement('span');t.className='mp790newsTitle';t.textContent=a.title;
-  const c=document.createElement('span');c.className='mp790chev';c.textContent='›';
-  b.append(dot,t,c);b.onclick=()=>openNews(a.id,a.title);list.append(b);
- }
-}
-function loadNews(){
- fetch('./news.json',{cache:'no-cache'})
-  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-  .then(d=>{
-   if(!d||d.schemaVersion!==1||!Array.isArray(d.articles))return;
-   const valid=d.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.date==='string'&&typeof a.category==='string'&&a.status==='published');
-   if(valid.length!==d.articles.length)return;
-   newsData=valid;renderNews();
-  }).catch(()=>{});
-}
-$('mp790NewsMore').onclick=()=>{const tabBtn=document.querySelector('.bottom [data-tab="news"]');if(tabBtn)tabBtn.click()};
-
-function refreshAll(){if(!isHome())return;renderHoney();renderGoal()}
-loadHoney();loadNews();renderGoal();
-window.addEventListener('load',()=>setTimeout(()=>{renderGoal();renderNews()},250));
-window.addEventListener('pageshow',()=>setTimeout(refreshAll,80));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(refreshAll,80)});
-document.addEventListener('click',()=>setTimeout(refreshAll,120),true);
-new MutationObserver(()=>setTimeout(refreshAll,30)).observe(document.body,{attributes:true,attributeFilter:['class']});
-window.mp790Rail={refresh:refreshAll,openBuildByName,openForecast};
-})();
-</script>
 </body></html>

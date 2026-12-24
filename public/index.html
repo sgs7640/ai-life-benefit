@@ -520,27 +520,27 @@ body.mp554-core .core-sub .mp567-body button.mp567-total,body.mp554-core .core-s
 const $=id=>document.getElementById(id),nav=$('nav'),panels=$('panels');
 const field=(id,label,val,max=100000000,min=0)=>`<label>${label}<input id="${id}" type="number" inputmode="decimal" min="${min}" max="${max}" step="any" value="${val}"></label>`;
 const income=document.createElement('section');income.id='mp592Income';income.className='card mp592';income.hidden=true;
-income.innerHTML=`<h2 id="mp599IncomeTitle"><span class="mp606Mark mp606MMM mp626MM" role="img" aria-label="MM 플러스 · 돈이 돈을 버는 삶"><svg class="mp626MMGlyph" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M10 79V45H16.5L23 56L29.5 45H36V79H28.5V59L23 68L17.5 59V79Z" style="fill:#F5CE56!important;stroke:none!important"/><path d="M40 79V27H49L58 44L67 27H76V79H67V45L58 60L49 45V79Z" style="fill:#F5CE56!important;stroke:none!important"/><path d="M82 12H89V20H97V27H89V35H82V27H74V20H82Z" style="fill:#F5CE56!important;stroke:none!important"/></svg></span><span class="mp603IncomeDetailCopy"><span class="mp603IncomeWord" aria-label="돈이 돈을 버는 삶 플러스"><span class="mp603Money">돈</span><span class="mp605GoldSmall">이&nbsp;</span><span class="mp603Money">돈</span><span class="mp605GreenSmall">을 버는&nbsp;</span><span class="mp605Life">삶</span><sup class="mp612LifePlus">+</sup></span><small class="mp603IncomeSub"><span class="mp603English"><b class="mp603Money">M</b>oney <b class="mp603Work mp611LowerM">m</b>akes <b class="mp603Money">M</b>oney</span><span class="mp603IncomeCaption">자산이 만드는 월소득</span></small></span></h2><div class="mp593tabs"><button id="mp593PlanTab" type="button" aria-pressed="true">자산 유지형 인출</button><button id="mp593CashTab" type="button" aria-pressed="false">배당·이자 월소득</button></div><div id="mp599IncomeResults"><div class="mp592result" id="mp593Summary" aria-live="polite"></div><div id="mp592Out" class="mp592result" aria-live="polite" hidden></div></div><div class="mp599IncomeBase">${field('mp592A','보유·미래자산 (만원)',50000)}<button type="button" id="mp592Import">미래자산 불러오기 ›</button></div><div id="mp593Plan"><div class="mp592grid">${field('mp593R','연 총수익률 (%)',7,30,-100)}${field('mp593C','세금·비용 차감 (%p)',1,20)}${field('mp592I','연 물가상승률 (%)',2,20)}${field('mp593W','목표 연 인출률 (%)',4,30)}${field('mp593Y','인출기간 (년)',30,50,1)}<label>첫해 수익 시나리오<select id="mp593Stress"><option value="base">기본 수익률</option><option value="loss">첫해 -20% 총수익률</option></select></label></div><p class="mp592note">연말 복리 · 월 평균 인출(매월 지급 아님)</p><h3>인출 전략 비교</h3><div id="mp593Compare"></div><div class="mp599IncomeGraph"><h3>자산추이</h3><label>자산 기준<select id="mp593GraphMode"><option value="real">실질자산 (현재 구매력)</option><option value="nominal">명목자산 (미래 금액)</option></select></label><div id="mp593Legend" class="mp593legend"></div><svg id="mp593Graph" viewBox="0 0 360 200" role="img" aria-label="인출 후 자산 비교 그래프"></svg></div><details><summary>연도별 실제 모의 인출액 및 자산</summary><div class="mp593tablewrap"><table><thead><tr><th>연도</th><th>고정 인출</th><th>명목 유지</th><th>실질 유지</th></tr></thead><tbody id="mp593Years"></tbody></table></div></details><p class="mp592note">손실 시 자산 감소 가능 · 가정치(보장 아님)</p><details class="mp592More"><summary>전략별 계산식</summary><p class="mp592note">고정 인출: 초기자산 × 설정 인출률. 명목 유지: 초기 원금 이상 남기는 범위에서만 인출. 실질 유지: 물가 누적 상승분까지 남기는 범위에서 인출. 손실이 나면 인출액을 줄이거나 0원으로 조정해도 자산이 감소할 수 있습니다. 수익률·세금·비용은 가정이며 원금이나 4% 인출의 안전성을 보장하지 않습니다.</p></details></div><div id="mp593Cash" hidden><div class="mp592grid">${field('mp592R','연 현금수익률 (%)',4,30)}${field('mp592T','유효세율 가정 (%)',15.4,100)}${field('mp592F','연 비용률 (%)',0,10)}</div><p class="mp592note">물가상승률 공통 적용</p><h3>자산 규모별 월소득</h3><table><thead><tr><th>자산</th><th>세후·비용 차감 월소득</th></tr></thead><tbody id="mp592Rows"></tbody></table><h3>수익 감소 시나리오</h3><p id="mp592Stress"></p><p class="mp592note">배당·이자는 총수익률과 별개 · 원금·세금은 계좌별</p><details class="mp592More"><summary>전체 가정 보기</summary><p class="mp592note">현금수익률은 배당·이자 등 현금 유입 가정이며 총수익률과 다릅니다. 원금 매도는 포함하지 않습니다. 실제 수익·원금은 보장되지 않으며 세금은 계좌별로 다릅니다. 물가 재투자액은 단순 추정입니다.</p></details></div>`;
+income.innerHTML=`<h2 id="mp599IncomeTitle"><span class="mp606Mark mp606MMM mp626MM" role="img" aria-label="MM 플러스 · 돈이 돈을 버는 삶"><svg class="mp626MMGlyph" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M10 79V45H16.5L23 56L29.5 45H36V79H28.5V59L23 68L17.5 59V79Z" style="fill:#F5CE56!important;stroke:none!important"/><path d="M40 79V27H49L58 44L67 27H76V79H67V45L58 60L49 45V79Z" style="fill:#F5CE56!important;stroke:none!important"/><path d="M82 12H89V20H97V27H89V35H82V27H74V20H82Z" style="fill:#F5CE56!important;stroke:none!important"/></svg></span><span class="mp603IncomeDetailCopy"><span class="mp603IncomeWord" aria-label="돈이 돈을 버는 삶 플러스"><span class="mp603Money">돈</span><span class="mp605GoldSmall">이&nbsp;</span><span class="mp603Money">돈</span><span class="mp605GreenSmall">을 버는&nbsp;</span><span class="mp605Life">삶</span><sup class="mp612LifePlus">+</sup></span><small class="mp603IncomeSub"><span class="mp603English"><b class="mp603Money">M</b>oney <b class="mp603Work mp611LowerM">m</b>akes <b class="mp603Money">M</b>oney</span><span class="mp603IncomeCaption">자산이 만드는 월소득</span></small></span></h2><div class="mp593tabs"><button id="mp593PlanTab" type="button" aria-pressed="true">자산 유지형 인출</button><button id="mp593CashTab" type="button" aria-pressed="false">배당·이자 월소득</button></div><div id="mp599IncomeResults"><div class="mp592result" id="mp593Summary" aria-live="polite"></div><div id="mp592Out" class="mp592result" aria-live="polite" hidden></div></div><div class="mp599IncomeBase"><label>보유·미래자산 <small class="mp592Aunit">(만원)</small> <span class="mp592Aeok" id="mp592AEok"></span><input id="mp592A" type="number" inputmode="decimal" min="0" max="100000000" step="any" value="50000"></label><button type="button" id="mp592Import">미래자산 불러오기 ›</button></div><div id="mp593Plan"><div class="mp592grid">${field('mp593R','연 총수익률 (%)',7,30,-100)}${field('mp593C','세금·비용 차감 (%p)',1,20)}${field('mp592I','연 물가상승률 (%)',2,20)}${field('mp593W','목표 연 인출률 (%)',4,30)}${field('mp593Y','인출기간 (년)',30,50,1)}<label>첫해 수익 시나리오<select id="mp593Stress"><option value="base">기본 수익률</option><option value="loss">첫해 -20% 총수익률</option></select></label></div><p class="mp592note">연말 복리 · 월 평균 인출(매월 지급 아님)</p><h3>인출 전략 비교</h3><div id="mp593Compare"></div><div class="mp599IncomeGraph"><h3>자산추이</h3><p class="mp593GraphCap">실질자산 (현재 구매력) 기준 · 단위 억원</p><div id="mp593Legend" class="mp593legend"></div><svg id="mp593Graph" viewBox="0 0 360 200" role="img" aria-label="인출 후 자산 비교 그래프"></svg></div><details><summary>연도별 실제 모의 인출액 및 자산</summary><div class="mp593tablewrap"><table><thead><tr><th>연도</th><th>고정 인출</th><th>명목 유지</th><th>실질 유지</th></tr></thead><tbody id="mp593Years"></tbody></table></div></details><p class="mp592note">손실 시 자산 감소 가능 · 가정치(보장 아님)</p><details class="mp592More"><summary>전략별 계산식</summary><p class="mp592note">고정 인출: 초기자산 × 설정 인출률. 명목 유지: 초기 원금 이상 남기는 범위에서만 인출. 실질 유지: 물가 누적 상승분까지 남기는 범위에서 인출. 손실이 나면 인출액을 줄이거나 0원으로 조정해도 자산이 감소할 수 있습니다. 수익률·세금·비용은 가정이며 원금이나 4% 인출의 안전성을 보장하지 않습니다.</p></details></div><div id="mp593Cash" hidden><div class="mp592grid">${field('mp592R','연 현금수익률 (%)',4,30)}${field('mp592T','유효세율 가정 (%)',15.4,100)}${field('mp592F','연 비용률 (%)',0,10)}</div><p class="mp592note">물가상승률 공통 적용</p><h3>자산 규모별 월소득</h3><table class="mp592cashTable"><thead><tr><th scope="col">자산</th><th scope="col">세후·비용 차감 월소득</th></tr></thead><tbody id="mp592Rows"></tbody></table><h3>수익 감소 시나리오</h3><p id="mp592Stress"></p><p class="mp592note">배당·이자는 총수익률과 별개 · 원금·세금은 계좌별</p><details class="mp592More"><summary>전체 가정 보기</summary><p class="mp592note">현금수익률은 배당·이자 등 현금 유입 가정이며 총수익률과 다릅니다. 원금 매도는 포함하지 않습니다. 실제 수익·원금은 보장되지 않으며 세금은 계좌별로 다릅니다. 물가 재투자액은 단순 추정입니다.</p></details></div>`;
 panels.append(income);
-const oldKey='mp592-income-v1',newKey='mp593-withdraw-v1',oldIds=['A','R','T','I','F'],newIds=['R','C','W','Y','Stress','GraphMode'];
+const oldKey='mp592-income-v1',newKey='mp593-withdraw-v1',oldIds=['A','R','T','I','F'],newIds=['R','C','W','Y','Stress'];
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{return {}}};
 const old=read(oldKey),next=read(newKey);oldIds.forEach(k=>{if(old[k]!=null)$('mp592'+k).value=old[k]});newIds.forEach(k=>{if(next[k]!=null)$('mp593'+k).value=next[k]});
-const val=id=>{const e=$(id);return Math.min(+e.max,Math.max(+e.min,Number(e.value)||0))},num=k=>val('mp592'+k),n=k=>val('mp593'+k),fmt=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:1}),money=x=>fmt(x)+'만원',cash=(a,r,t,f)=>a*(r*(1-t/100)-f)/1200;
-function simulate(a,rate,cost,inf,w,years,stress){const targets=['fixed','nominal','real'];return targets.map(type=>{let balance=a,total=0;const rows=[{year:0,balance:a,real:a,withdraw:0,total:0}];for(let y=1;y<=years;y++){const ret=(y===1&&stress==='loss'?-20:rate)-cost;const before=balance*Math.max(0,1+ret/100),floor=type==='real'?a*(1+inf/100)**y:type==='nominal'?a:0;const withdraw=Math.max(0,Math.min(a*w/100,before-floor));balance=Math.max(0,before-withdraw);total+=withdraw;rows.push({year:y,balance,real:balance/(1+inf/100)**y,withdraw,total})}return rows})}
+const val=id=>{const e=$(id);return Math.min(+e.max,Math.max(+e.min,Number(e.value)||0))},num=k=>val('mp592'+k),n=k=>val('mp593'+k),fmt=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:1}),money=x=>fmt(x)+'만원',eok=x=>(x/10000).toFixed(1)+'억원',cash=(a,r,t,f)=>a*(r*(1-t/100)-f)/1200;
+function simulate(a,rate,cost,inf,w,years,stress){const targets=['fixed','nominal','real'];return targets.map(type=>{let balance=a,total=0;const rows=[{year:0,balance:a,real:a,withdraw:0,total:0}];for(let y=1;y<=years;y++){const ret=(y===1&&stress==='loss'?-20:rate)-cost;const before=balance*Math.max(0,1+ret/100),floor=type==='real'?a*(1+inf/100)**y:type==='nominal'?a:0;const cap=a*w/100,withdraw=Math.max(0,Math.min(before,type==='fixed'?cap:before-floor));balance=Math.max(0,before-withdraw);total+=withdraw;rows.push({year:y,balance,real:balance/(1+inf/100)**y,withdraw,total})}return rows})}
 const names=['고정 인출','명목 원금 유지','실질 구매력 유지'],colors=['#2563eb','#b18316','#08795b'];
-function render(){const a=num('A'),r=num('R'),t=num('T'),i=num('I'),f=num('F'),net=cash(a,r,t,f),usable=Math.max(0,net-a*i/1200);$('mp592Out').innerHTML=`세후·비용 차감 예상 월소득<strong>${money(net)}</strong><p>세전 월소득 ${money(a*r/1200)} · 연 순소득 ${money(net*12)}</p><p>물가만큼 재투자 후 월 사용 가능액 <b>${money(usable)}</b></p>`;$('mp592Rows').innerHTML=[1,3,5,7,10].map(v=>`<tr><th>${v}억원</th><td>${money(cash(v*10000,r,t,f))}</td></tr>`).join('');$('mp592Stress').textContent=`현금수익률 30% 감소 시 월 ${money(cash(a,r*.7,t,f))} (원금 변동 미반영)`;
-const years=Math.floor(n('Y')),rate=n('R'),cost=n('C'),w=n('W'),stress=$('mp593Stress').value,sets=simulate(a,rate,cost,i,w,years,stress),safe=sets[2][1],floor=a*(1+i/100);$('mp593Summary').innerHTML=`첫해 실질자산 유지형 월평균 인출액<strong>${money(safe.withdraw/12)}</strong><p>목표 월 ${money(a*w/1200)} · 첫해 남은 자산 ${money(safe.balance)}</p><p>${a===0?'보유자산을 입력하세요.':safe.balance+0.00001<floor?'⚠ 물가를 반영한 원금 유지 불가 (인출 0원이어도 감소 가능)':safe.withdraw+0.00001<a*w/100?'목표 인출액을 낮춰 구매력 유지를 우선합니다.':'구매력 유지 가능'}</p>`;
+function render(){const a=num('A'),r=num('R'),t=num('T'),i=num('I'),f=num('F'),net=cash(a,r,t,f),usable=Math.max(0,net-a*i/1200);const ae=$('mp592AEok');if(ae)ae.textContent='≈ '+eok(a);$('mp592Out').innerHTML=`세후·비용 차감 예상 월소득<strong>${money(net)}</strong><p>세전 월소득 ${money(a*r/1200)} · 연 순소득 ${money(net*12)}</p><p>물가만큼 재투자 후 월 사용 가능액 <b>${money(usable)}</b></p>`;$('mp592Rows').innerHTML=[1,3,5,7,10].map(v=>`<tr><th>${v}억원</th><td>${money(cash(v*10000,r,t,f))}</td></tr>`).join('');$('mp592Stress').textContent=`현금수익률 30% 감소 시 월 ${money(cash(a,r*.7,t,f))} (원금 변동 미반영)`;
+const years=Math.floor(n('Y')),rate=n('R'),cost=n('C'),w=n('W'),stress=$('mp593Stress').value,sets=simulate(a,rate,cost,i,w,years,stress),safe=sets[2][1],floor=a*(1+i/100);$('mp593Summary').innerHTML=`<span class="mp593SummaryLabel">자산유지형</span><strong>${money(safe.withdraw/12)}</strong><p class="mp593LeftAsset">남은 자산 <b>${eok(safe.balance)}</b></p><p>${a===0?'보유자산을 입력하세요.':safe.balance+0.00001<floor?'⚠ 물가를 반영한 원금 유지 불가 (인출 0원이어도 감소 가능)':safe.withdraw+0.00001<a*w/100?'목표 인출액을 낮춰 구매력 유지를 우선합니다.':'구매력 유지 가능'}</p>`;
 $('mp593Compare').innerHTML=sets.map((rows,j)=>{const first=rows[1],last=rows[years],below=j===2?rows.slice(1).some(x=>x.real+0.00001<a):rows.slice(1).some(x=>x.balance+0.00001<a);return `<div class="mp593strategy" style="--strategy:${colors[j]}"><b>${names[j]}</b><span>첫해 월평균 <strong>${money(first.withdraw/12)}</strong></span><span>${years}년 후 명목 ${money(last.balance)}</span><span>실질 ${money(last.real)} · 누적 인출 ${money(last.total)}</span>${below?'<small>⚠ 기간 중 기준자산 하회</small>':''}</div>`}).join('');
-const mode=$('mp593GraphMode').value==='nominal'?'balance':'real',max=Math.max(1,...sets.flatMap(rows=>rows.map(x=>x[mode]))),X=y=>58+288*y/years,Y=v=>168-152*v/max;const tick=v=>v>=10000?fmt(v/10000)+'억':fmt(v)+'만';$('mp593Legend').innerHTML=names.map((name,j)=>`<span style="color:${colors[j]}">● ${name}</span>`).join('');$('mp593Graph').innerHTML=[0,.25,.5,.75,1].map(k=>`<line x1="58" x2="346" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="#dce5e1"/><text x="54" y="${Y(max*k)+3}" font-size="10" text-anchor="end" fill="#475569">${tick(max*k)}</text>`).join('')+[...new Set([0,Math.round(years/2),years])].map(y=>`<text x="${X(y)}" y="187" font-size="10" fill="#475569" text-anchor="middle">${y}년</text>`).join('')+sets.map((rows,j)=>`<polyline points="${rows.map(x=>X(x.year)+','+Y(x[mode])).join(' ')}" fill="none" stroke="${colors[j]}" stroke-width="2.5" ${j===1?'stroke-dasharray="5 3"':j===2?'stroke-dasharray="2 3"':''}/>`).join('');
+const mode='real',max=Math.max(1,...sets.flatMap(rows=>rows.map(x=>x[mode]))),X=y=>58+288*y/years,Y=v=>168-152*v/max;const tick=v=>v>=10000?fmt(v/10000)+'억':fmt(v)+'만';$('mp593Legend').innerHTML=names.map((name,j)=>`<span style="color:${colors[j]}">● ${name}</span>`).join('');$('mp593Graph').innerHTML=[0,.25,.5,.75,1].map(k=>`<line x1="58" x2="346" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="#dce5e1"/><text x="54" y="${Y(max*k)+3}" font-size="10" text-anchor="end" fill="#475569">${tick(max*k)}</text>`).join('')+[...new Set([0,Math.round(years/2),years])].map(y=>`<text x="${X(y)}" y="187" font-size="10" fill="#475569" text-anchor="middle">${y}년</text>`).join('')+sets.map((rows,j)=>`<polyline points="${rows.map(x=>X(x.year)+','+Y(x[mode])).join(' ')}" fill="none" stroke="${colors[j]}" stroke-width="2.5" ${j===1?'stroke-dasharray="5 3"':j===2?'stroke-dasharray="2 3"':''}/>`).join('');
 $('mp593Years').innerHTML=Array.from({length:years},(_,k)=>`<tr><th>${k+1}</th>${sets.map(rows=>`<td>인출 ${money(rows[k+1].withdraw)}<br>남은 ${money(rows[k+1].balance)}</td>`).join('')}</tr>`).join('');
-try{localStorage.setItem(oldKey,JSON.stringify({...read(oldKey),...Object.fromEntries(oldIds.map(k=>[k,num(k)]))}));localStorage.setItem(newKey,JSON.stringify(Object.fromEntries(newIds.map(k=>[k,['Stress','GraphMode'].includes(k)?$('mp593'+k).value:n(k)]))))}catch{}}
+try{localStorage.setItem(oldKey,JSON.stringify({...read(oldKey),...Object.fromEntries(oldIds.map(k=>[k,num(k)]))}));localStorage.setItem(newKey,JSON.stringify(Object.fromEntries(newIds.map(k=>[k,k==='Stress'?$('mp593'+k).value:n(k)]))))}catch{}}
 function switchTab(plan){$('mp593Plan').hidden=!plan;$('mp593Cash').hidden=plan;$('mp593Summary').hidden=!plan;$('mp592Out').hidden=plan;$('mp593PlanTab').setAttribute('aria-pressed',String(plan));$('mp593CashTab').setAttribute('aria-pressed',String(!plan))}
 $('mp593PlanTab').onclick=()=>switchTab(true);$('mp593CashTab').onclick=()=>switchTab(false);
 function open(){home();show('mp592Income',false);window.scrollTo({top:0,behavior:'instant'});render()}
 const art='<span class="mp606Mark mp606MMM mp626MM" role="img" aria-label="MM 플러스 · 돈이 돈을 버는 삶"><svg class="mp626MMGlyph" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M10 79V45H16.5L23 56L29.5 45H36V79H28.5V59L23 68L17.5 59V79Z" style="fill:#F5CE56!important;stroke:none!important"/><path d="M40 79V27H49L58 44L67 27H76V79H67V45L58 60L49 45V79Z" style="fill:#F5CE56!important;stroke:none!important"/><path d="M82 12H89V20H97V27H89V35H82V27H74V20H82Z" style="fill:#F5CE56!important;stroke:none!important"/></svg></span>';
 const b=document.createElement('button');b.type='button';b.id='mp592IncomeTile';b.dataset.extra='income';b.className='mp592tile';b.style.setProperty('--tone','#e9cb80');b.style.setProperty('--tint','#084d3c');b.innerHTML=art+'<strong class="mp603IncomeWord" aria-label="돈이 돈을 버는 삶 플러스"><span class="mp603Money">돈</span><span class="mp605GoldSmall">이&nbsp;</span><span class="mp603Money">돈</span><span class="mp605GreenSmall">을 버는&nbsp;</span><span class="mp605Life">삶</span><sup class="mp612LifePlus">+</sup></strong><small class="mp603IncomeSub"><span class="mp603English"><b class="mp603Money">M</b>oney <b class="mp603Work mp611LowerM">m</b>akes <b class="mp603Money">M</b>oney</span><span class="mp603IncomeCaption">자산이 만드는 월소득</span></small>';b.onclick=open;nav.querySelector('[data-extra="asset"]').after(b);nav.querySelector('[data-extra="news"]').hidden=true;
 $('mp592Import').onclick=()=>{const raw=$('future')?.dataset.won;const v=Number(raw);if(raw==null||!Number.isFinite(v)){alert('미래자산에서 먼저 계산해 주세요.');return}$('mp592A').value=Math.min(100000000,Math.max(0,Math.round(v/100)/100));render()};
-oldIds.forEach(k=>$('mp592'+k).addEventListener('input',render));newIds.forEach(k=>$('mp593'+k).addEventListener(['Stress','GraphMode'].includes(k)?'change':'input',render));render();
+oldIds.forEach(k=>$('mp592'+k).addEventListener('input',render));newIds.forEach(k=>$('mp593'+k).addEventListener(k==='Stress'?'change':'input',render));render();
 })();
 </script>
 <style id="mp594-style">
@@ -962,9 +962,9 @@ $('mp617Prev').onclick=()=>render(selected-1);$('mp617Next').onclick=()=>render(
 const lessonData=window.mpEducationLessons;
 const menu=$('mp617EduMenu');
 for(const [label,count,sub,fn] of [
+ ['투신철학',data.length,'투자 거장별 철학',()=>{$('mp617PhilosophyList').hidden=!$('mp617PhilosophyList').hidden;if(!$('mp617PhilosophyList').hidden)$('mp617PhilosophyList').scrollIntoView({block:'nearest'})}],
  ['모으다',lessonData.filter(l=>l.category==='모으다').length,'절약 · 저축 · 생활경제',()=>window.mp617EduCategory('모으다')],
- ['불리다',lessonData.filter(l=>l.category==='불리다').length,'투자 · 미래자산',()=>window.mp617EduCategory('불리다')],
- ['투신철학',data.length,'투자 거장별 철학',()=>{$('mp617PhilosophyList').hidden=!$('mp617PhilosophyList').hidden;if(!$('mp617PhilosophyList').hidden)$('mp617PhilosophyList').scrollIntoView({block:'nearest'})}]
+ ['불리다',lessonData.filter(l=>l.category==='불리다').length,'투자 · 미래자산',()=>window.mp617EduCategory('불리다')]
 ]){const b=document.createElement('button');b.type='button';const title=document.createElement('strong'),caption=document.createElement('small');title.textContent=label+' '+count+'개';caption.textContent=sub;b.append(title,caption);b.onclick=fn;menu.append(b)}
 const list=$('mp617PhilosophyList');
 data.forEach((m,i)=>{const b=document.createElement('button');b.type='button';const title=document.createElement('strong'),caption=document.createElement('small');title.textContent=m[1];caption.textContent=m[3];b.append(title,caption);b.onclick=()=>{render(i);list.hidden=true;panel.querySelector('.mp617-philosophy').scrollIntoView({block:'start'})};list.append(b)});
@@ -1698,6 +1698,7 @@ body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide{
  function current(){
   if(document.querySelector('dialog[open]')||document.body.classList.contains('mp560-media')||document.body.classList.contains('mp560-profile'))return null;
   if(window.mp619Current?.()>=0)return 'build-detail';
+  if(window.mp722GrowCurrent?.()>=0)return 'grow-detail';
   if(visible('mp617Talk'))return 'talk';
   if(visible('mp594Mentor'))return 'mentor';
   if(visible('mp622Easy'))return 'easy';
@@ -1709,7 +1710,7 @@ body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide{
   return null;
  }
  function move(direction){
-  const here=current();if(here==='build-detail')return window.mp619BuildMove(direction);const i=order.indexOf(here);
+  const here=current();if(here==='build-detail')return window.mp619BuildMove(direction);if(here==='grow-detail')return window.mp722GrowMove(direction);const i=order.indexOf(here);
   if(i<0||![-1,1].includes(direction))return false;
   const next=order[(i+direction+order.length)%order.length],tile=nav.querySelector(selectors[next]);
   if(!tile)return false;
@@ -2128,7 +2129,7 @@ const openIds=ids=>()=>window.mp616OpenIds(ids);
 const groups=[
  {title:'지역화폐 주유소',description:'가맹점 확인',icon:'mp637fuel',ids:['fuel'],open:openIds(['fuel'])},
  {title:'통신비 절약',description:'이통3사·알뜰폰',icon:'mp637phone',ids:['phone'],open:openIds(['phone'])},
- {title:'맞춤복지',description:'복지·주거 지원',icon:'mp637welfare',ids:['welfare','housing'],open:openIds(['welfare','housing'])},
+ {title:'맞춤복지',description:'복지·주거 지원',icon:'mp637welfare',ids:['welfare'],open:openIds(['welfare'])},
  {title:'정부지원금',description:'정부·지자체 지원',icon:'mp637grant',ids:['benefit'],open:openIds(['benefit'])},
  {title:'여행·생활정보',description:'여행비 비교·꿀팁',icon:'mp637travel',ids:['travel','tips'],open:openIds(['travel','tips'])},
  {title:'생활물가정보',description:'다봄·KAMIS·참가격',icon:'mp618market',ids:['goods','mp619Finance'],open:oldGoods},
@@ -2182,7 +2183,8 @@ function sync(){
  const mark=pager.querySelector('.mp721-mark');
  if(mark){mark.style.setProperty('--mc',HOT_ACCENTS[i]);mark.style.setProperty('--mt',HOT_TINTS[i]);mark.style.setProperty('--mb',HOT_RIMS[i]);mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(window.mp618LineIcons[g.icon]||'')+'</svg>'}
  const key=t=>String(t||'').replace(/[^\p{L}\p{N}]/gu,''),want=key(g.title);
- document.querySelectorAll('#panels h2').forEach(h=>{if(key(h.textContent)===want&&!h.closest('[hidden]'))h.classList.add('mp721-dup')});
+ const tabKeys=[...document.querySelectorAll('#subnav button[aria-pressed="true"]')].map(b=>key(b.textContent)).filter(Boolean);
+ document.querySelectorAll('#panels h2').forEach(h=>{if(h.closest('[hidden]'))return;const k=key(h.textContent);if(k&&(k===want||tabKeys.includes(k)))h.classList.add('mp721-dup')});
 }
 function open(i){
  if(!Number.isInteger(i)||i<0||i>=groups.length)return false;
@@ -2693,6 +2695,7 @@ function travelPrompt(f){
  '출발지: '+get('from')+' / 목적지: '+(get('to')||'미정 · 예산과 날짜 조건에 맞는 후보 제안'),
  '출발일: '+(date1||'미정')+' / 귀국일: '+(date2||'미정')+' / 날짜 변경: '+get('flex'),
  '인원: 성인 '+get('adults')+'명, 아동 '+get('kids')+'명 / 숙박: '+(nights!==''?nights+'박 (입력)':inferred!==null?inferred+'박 (날짜 차이 기준)': '미정')+' / 전체 예산: '+(get('budget')!==''?Number(get('budget')).toLocaleString('ko-KR')+'원':'미입력')+' / 스탑오버: '+get('stop')+' / 선택 유형: '+(get('style')||'미선택'),
+ ...(get('style')==='스톱오버'?['경유 방식: '+(get('via')||'24시간 이상 스톱오버')]:[]),
  '1. 알뜰 / 가성비 / 럭셔리 / 패키지 / 스탑오버의 5개 유형을 같은 여행 기간·인원·조건으로 비교해 주세요. 스탑오버 제외를 선택한 경우에는 해당 칸에 제외 사유를, 불가능하면 불가 사유를 적으세요. 패키지와 개별 예약 비교 시 포함·불포함 항목을 맞추세요.',
  '2. 실제 예약 가능한 항공·열차/숙소/교통·식비·관광·수하물·세금 비용을 분리하고, 조회한 시각·통화·판매처의 날짜 및 조건과 예약 링크를 적으세요. 가격 확인이 안 되면 미확인으로 두고 총액·1인당 비용을 꾸며내지 마세요. 현지 비용 추정은 근거와 범위를 별도로 표시하세요.',
  '3. 표에 항공 경로·숙소 등급/객실 기준·총액·1인당 비용·예산차·장단점·취소/환불 조건을 넣으세요. 날짜 변경이 허용되면 앞뒤 후보의 실제 가격 차이를 비교하세요. 아동 나이·숙박 박수 등 요금에 필요한 정보가 빠졌다면 먼저 질문하고 임의 가정하지 마세요.',
@@ -2768,7 +2771,7 @@ mount('phone','내 사용량으로 요금제 비교','최근 3개월 평균 사�
 const box=document.querySelector('#travel .mp635');if(!box)return;
 const types=box.querySelector('.mp635types');if(!types)return;
 const form=box.querySelector('form.mp635form');if(!form)return;
-const meta={'알뜰':['💸','가장 낮은 경비로','알뜰'],'가성비':['⚖️','가격과 만족 균형','가성비'],'럭셔리':['✨','편안함과 품격','럭셔리'],'패키지':['🧳','일정·가이드 포함','패키지'],'스탑오버':['🌍','경유지에서 한 번 더','스톱오버'],'스톱오버':['🌍','경유지에서 한 번 더','스톱오버']};
+const meta={'알뜰':['💸','가장 낮은 경비로','알뜰'],'가성비':['⚖️','가격과 만족 균형','가성비'],'럭셔리':['✨','편안함과 품격','럭셔리'],'패키지':['🧳','일정·가이드 포함','패키지'],'스탑오버':['🌍','경유지 1박+ 여행','스톱오버'],'스톱오버':['🌍','경유지 1박+ 여행','스톱오버']};
 const info={};const names=[];
 [...types.querySelectorAll('span')].map(s=>s.textContent.trim()).forEach(raw=>{const [ico,sub,name]=meta[raw]||[];if(!name||info[name])return;info[name]=[ico,sub];names.push(name)});
 if(!names.length)return;
@@ -2856,23 +2859,12 @@ body.mp554-core:has(.core-sub:not([hidden])){padding-bottom:0!important;min-heig
 #mp622Easy .mp540-guide img{width:42px!important;height:52px!important}
 #mp622Easy .mp540-guide p{font-size:11.5px!important}
 }
-.mp640pickle{margin:6px 0 2px;padding:8px 10px;border:1px solid #cfe2d8;border-left:3px solid #2f8f68;border-radius:8px;background:#f4faf7;font-size:12px;line-height:1.45;color:#1d4b3a}
-.mp640pickle p{margin:0 0 5px}
-.mp640pickle a{font-weight:740;color:#126247}
-.mp640pickle p.mp640pickleTip{margin:0;font-weight:700}
-.mp640pickle .mp640pickleMore{margin-top:4px;padding-top:4px;border-top:1px dashed #c5ded1}
-.mp640pickle .mp640pickleMore summary{cursor:pointer;font-size:12px;font-weight:740;color:#126247;line-height:1.35}
-.mp640pickle .mp640pickleMore p{margin:5px 0 4px}
-.mp640aiRow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+.mp640aiRow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
 .mp640aiRow>a,.mp640aiRow>button:not(#mp608CopyQuestion){display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;min-height:36px!important;padding:5px 3px!important;margin:0!important;border:1px solid #bdd7cb!important;border-radius:7px!important;background:#f5fbf7!important;color:#155c40!important;font-size:clamp(10px,2.8vw,12px)!important;font-weight:740!important;line-height:1.2!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important}
-button.mp640pickleBtn{box-sizing:border-box;padding:5px 8px;border:1px solid #bdd7cb;border-radius:7px;background:#f5fbf7;color:#155c40;font:inherit;font-size:12px;font-weight:740;line-height:1.25;cursor:pointer;white-space:nowrap}
-button.mp640pickleBtn[aria-expanded=true]{background:#e6f4ec;border-color:#8fbfa8}
 #mp608QA .mp608QAActions>#mp608CopyQuestion{grid-column:1/-1}
 @media (max-width:480px){
-.mp640aiRow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+.mp640aiRow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
 .mp640aiRow>a,.mp640aiRow>button:not(#mp608CopyQuestion){display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;min-height:36px!important;padding:5px 3px!important;margin:0!important;border:1px solid #bdd7cb!important;border-radius:7px!important;background:#f5fbf7!important;color:#155c40!important;font-size:clamp(10px,2.8vw,12px)!important;font-weight:740!important;line-height:1.2!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important}
-.mp640aiRow>button.mp640pickleBtn[aria-expanded=true],
-#mp594Mentor .mp604AIChoice.mp640aiRow>button.mp640pickleBtn[aria-expanded=true]{background:#e6f4ec!important;border-color:#8fbfa8!important}
 }
 /* 불리다 home menu: shrink the 7 cards (~30%) and center the full-width 복리마법 card with larger text. */
 body.mp554-core .core-sub:not(.mp637Savings)>button.mp618Card:not(.mp568-save){--mp640bc:clamp(70px,10.4svh,88px);height:var(--mp640bc)!important;min-height:var(--mp640bc)!important;max-height:var(--mp640bc)!important}
@@ -2883,26 +2875,18 @@ body.mp554-core .core-sub:not(.mp637Savings)>button.mp618Card.mp600CompoundLink>
 </style>
 <script id="mp640Pickle">
 (()=>{
-const TIP='복사한 요청문을 피클(Pickle) 앱 채팅창에 그대로 붙여 넣으면, 공식 자료까지 확인해서 비교·정리해 드려요.';
-const ROWS='.mp635row,.mp619-ai-links,.mp622-ai-links,.mp604AIChoice,.mp608QAActions';
-let seq=0;
+const ROWS='.mp635row,.mp619-ai-links,.mp622-ai-links,.mp604AIChoice,.mp608QAActions,.mp730-ai';
 function enhance(row){
  if(!row||row.dataset.mp640)return;
- if(!(row.matches('.mp619-ai-links,.mp622-ai-links,.mp604AIChoice')||row.querySelector('a[href*="chatgpt.com"],a[href*="gemini.google.com"],a[href*="claude.ai"]')))return;
+ if(!(row.matches('.mp619-ai-links,.mp622-ai-links,.mp604AIChoice,.mp730-ai')||row.querySelector('a[href*="chatgpt.com"],a[href*="gemini.google.com"],a[href*="claude.ai"]')))return;
  row.dataset.mp640='1';row.classList.add('mp640aiRow');
  row.querySelectorAll('a[href*="chatgpt.com"],a[href*="gemini.google.com"],a[href*="claude.ai"]').forEach(el=>{const h=el.getAttribute('href')||'';el.textContent=h.includes('chatgpt')?'GPT ↗':h.includes('gemini')?'제미나이 ↗':h.includes('claude')?'클로드 ↗':el.textContent});
- row.querySelectorAll('button:not(.mp640pickleBtn)').forEach(el=>{if(el.id==='mp608CopyQuestion')return;const t=el.textContent.trim();if(/chatgpt|gpt/i.test(t))el.textContent='GPT ↗';else if(/gemini/i.test(t))el.textContent='제미나이 ↗';else if(/claude/i.test(t))el.textContent='클로드 ↗'});
- if(row.querySelector('.mp640pickleBtn'))return;
- const btn=document.createElement('button');
- btn.type='button';btn.className='mp640pickleBtn';btn.textContent='피클';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','피클 안내');
- const card=document.createElement('div');
- card.className='mp640pickle';card.id='mp640PickleCard'+(++seq);card.hidden=true;
- card.innerHTML='<p class="mp640pickleTip">복사한 요청문을 휴대폰 피클 앱에 붙여 넣어 비교해 보세요.</p><details class="mp640pickleMore"><summary>처음이신가요? 피클 설치·소개 (pickle.com)</summary><p>'+TIP+'</p><a href="https://pickle.com" target="_blank" rel="noopener">피클 공식 사이트 열기 ↗</a></details>';
- btn.setAttribute('aria-controls',card.id);
- btn.onclick=()=>{const open=card.hidden;card.hidden=!open;btn.setAttribute('aria-expanded',String(open))};
- row.append(btn);row.after(card);
+ row.querySelectorAll('button').forEach(el=>{if(el.id==='mp608CopyQuestion')return;const t=el.textContent.trim();if(/chatgpt|gpt/i.test(t))el.textContent='GPT ↗';else if(/gemini/i.test(t))el.textContent='제미나이 ↗';else if(/claude/i.test(t))el.textContent='클로드 ↗'});
 }
-function enhanceAll(){document.querySelectorAll(ROWS).forEach(enhance)}
+function enhanceAll(){
+ document.querySelectorAll(ROWS).forEach(enhance);
+ document.querySelectorAll('.mp640pickleBtn,.mp640pickle').forEach(el=>el.remove());
+}
 enhanceAll();
 let queued=false;
 new MutationObserver(()=>{if(queued)return;queued=true;Promise.resolve().then(()=>{queued=false;enhanceAll()})}).observe(document.body,{childList:true,subtree:true});
@@ -3108,4 +3092,357 @@ body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide .mp604Speech 
  margin:0!important;
 }
 </style>
+<style id="mp722-grow-header">
+/* Grow(불리다) submenu detail: same 32px brand bar + 46px icon header as 모으다, with count and ‹ 불리다. */
+#mp722GrowPager[hidden]{display:none!important}
+body:not(.mp722-grow-detail) #mp722GrowPager{display:none!important}
+body.mp722-grow-detail #mp722GrowPager:not([hidden]){display:block!important;background:#fff!important;border:1px solid #d0e2d9!important;border-radius:14px!important;padding:0 10px 4px!important;margin:3px 0 9px!important;overflow:hidden!important;box-sizing:border-box!important}
+#mp722GrowPager>.mp722-bar{display:flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important;width:calc(100% + 20px)!important;height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 10px!important;margin:0 -10px 8px!important;border:0!important;border-bottom:1px solid #dce8e0!important;border-radius:0!important;background:#edf4ef!important;color:#173c32!important;font:inherit!important;font-size:12px!important;font-weight:400!important;line-height:1!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;cursor:pointer!important;box-shadow:none!important;text-shadow:none!important;-webkit-tap-highlight-color:transparent}
+#mp722GrowPager>.mp722-bar:active{background:#e3efe8!important}
+#mp722GrowPager>.mp722-bar:focus-visible{outline:2px solid #08795b!important;outline-offset:-2px!important}
+#mp722GrowPager>.mp722-bar .mp690-badge{width:20px!important;height:20px!important;min-width:20px!important;flex:none!important;display:block!important;border-radius:5px!important;margin:0!important;padding:0!important;background:transparent!important}
+#mp722GrowPager>.mp722-bar .mp690-name{flex:none!important;font-size:12.5px!important;font-weight:800!important;color:#064637!important;letter-spacing:-.02em!important;line-height:1!important;margin:0!important;padding:0!important;background:transparent!important}
+#mp722GrowPager>.mp722-bar .mp690-sub{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:10.5px!important;font-weight:600!important;color:#6d8177!important;line-height:1.1!important;margin:0!important;padding:0!important;background:transparent!important}
+#mp722GrowPager .mp722-head{display:flex!important;align-items:center!important;gap:10px!important;padding:2px 0 10px!important;margin:0!important;border-bottom:1px solid #dce8e0!important}
+#mp722GrowPager .mp722-mark{width:46px!important;height:46px!important;min-width:46px!important;flex:none!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;border-radius:12px!important;background:var(--mt,#eef6f1)!important;border:1.5px solid var(--mb,#d7e6dd)!important;color:var(--mc,#047857)!important}
+#mp722GrowPager .mp722-mark>svg{width:27px!important;height:27px!important;display:block!important}
+#mp722GrowPager .mp722-mark .mp606Mark{width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important;--mp606-size:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;margin:0!important;padding:0!important;font-size:15px!important;line-height:1!important;overflow:hidden!important}
+#mp722GrowPager .mp722-mark .mp606Mark svg{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}
+#mp722GrowPager .mp722-mark .mp606Mark .mp606Glyph{font-size:15px!important;line-height:1!important}
+#mp722GrowPager .mp722-mark .mp606Mark .mp606Glyph sup{font-size:8.5px!important}
+#mp722GrowPager .mp722-copy{flex:1 1 auto!important;min-width:0!important}
+#mp722GrowPager #mp722Title{display:block!important;margin:0!important;font-size:clamp(20px,6vw,24px)!important;font-weight:900!important;line-height:1.15!important;letter-spacing:-.02em!important;color:#07543f!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mp722GrowPager #mp722Title.mp722-long{font-size:clamp(17px,4.9vw,21px)!important;letter-spacing:-.03em!important}
+#mp722GrowPager #mp722Title:focus-visible{outline:2px solid #08795b!important;outline-offset:2px!important;border-radius:6px}
+#mp722GrowPager .mp722-copy p{display:flex!important;align-items:center!important;gap:6px!important;margin:2px 0 0!important;min-width:0!important;font-size:13px!important;font-weight:650!important;line-height:1.3!important;color:#53665e!important}
+#mp722GrowPager #mp722Desc{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#mp722GrowPager #mp722Count{flex:none!important;font-size:11.5px!important;font-weight:750!important;color:#4f6f61!important;background:#eef5f0!important;border:1px solid #d7e6dd!important;border-radius:999px!important;padding:1px 7px!important;line-height:1.25!important;white-space:nowrap!important}
+#mp722GrowPager #mp722Back{flex:none!important;min-height:39px!important;height:auto!important;padding:9px 9px!important;margin:0!important;font-size:13px!important;font-weight:700!important;line-height:1.1!important;color:#07543f!important;background:#e5f1ea!important;border:0!important;border-radius:10px!important;white-space:nowrap!important;cursor:pointer!important}
+/* Grow detail: remove old in-screen titles so the menu name appears once in the header. */
+body.mp722-grow-detail main>.mp-brand-header,
+body.mp722-grow-detail main>.mp-brand-header+p{display:none!important}
+body.mp722-grow-detail #asset>#mp584AssetTitle,
+body.mp722-grow-detail #asset>#assetBack{display:none!important}
+body.mp722-grow-detail #mp594Mentor>.mp690-brandbar,
+body.mp722-grow-detail #mp594Mentor>.mp594head{display:none!important}
+body.mp722-grow-detail #mp592Income>.mp690-brandbar,
+body.mp722-grow-detail #mp592Income>#mp599IncomeTitle{display:none!important}
+body.mp722-grow-detail #mp552Panel>.mp552close,
+body.mp722-grow-detail #mp552Panel>h3{display:none!important}
+body.mp722-grow-detail #financeHub>h2{display:none!important}
+#panels .mp722-dup{display:none!important}
+@media(max-width:380px){
+ #mp722GrowPager .mp722-copy p{font-size:12px!important;gap:5px!important}
+ #mp722GrowPager #mp722Count{font-size:11px!important;padding:1px 6px!important}
+}
+@media(max-width:350px){
+ #mp722GrowPager .mp722-head{gap:8px!important}
+ #mp722GrowPager .mp722-mark{width:42px!important;height:42px!important;min-width:42px!important}
+ #mp722GrowPager .mp722-mark>svg{width:24px!important;height:24px!important}
+ #mp722GrowPager #mp722Title{font-size:19px!important}
+ #mp722GrowPager #mp722Title.mp722-long{font-size:16px!important}
+ #mp722GrowPager .mp722-copy p{font-size:12px!important}
+ #mp722GrowPager #mp722Back{padding:8px 7px!important;font-size:12px!important}
+}
+</style>
+<script id="mp722-grow-header">
+(()=>{
+ const $=id=>document.getElementById(id),body=document.body;
+ const core=window.mp561Core,items=core&&core.coreItems&&core.coreItems.grow,subnav=$('subnav');
+ if(!Array.isArray(items)||items.length<7||!subnav)return;
+ const META=[
+  {panel:'asset',title:'미래자산',desc:'투자 설계·분석',icon:'mp618future',mc:'#2563eb',mt:'#EDF4FF',mb:'#C9DBFB'},
+  {panel:'asset',title:'포트폴리오',desc:'투자 비중 분석',icon:'mp618portfolio',mc:'#7c3aed',mt:'#F2EEFF',mb:'#D8CCFA'},
+  {panel:'financeHub',title:'투자상품',desc:'주식·ETF·기타자산',icon:'mp618products',mc:'#7c3aed',mt:'#F2EEFF',mb:'#D8CCFA'},
+  {panel:'asset',title:'계좌별 투자',desc:'계좌별 상품',icon:'mp618account',mc:'#7c3aed',mt:'#F2EEFF',mb:'#D8CCFA'},
+  {panel:'mp594Mentor',title:'투자의신+',desc:'거장의 DNA를 나에게',brand:'#nav #mp595MentorTile .mp606Mark',mc:'#956519',mt:'#F7F1E4',mb:'#E3D2AF'},
+  {panel:'mp592Income',title:'돈이 돈을 버는 삶⁺',desc:'자산이 만드는 월소득',brand:'#mp592Income .mp606Mark',mc:'#047857',mt:'#E9F6F0',mb:'#BFE3D3'},
+  {panel:'mp552Panel',title:'복리마법',desc:'시간이 만드는 자산의 기적',icon:'mp618compound',mc:'#7c3aed',mt:'#F2EEFF',mb:'#D8CCFA'}
+ ];
+ const pager=document.createElement('div');pager.id='mp722GrowPager';pager.hidden=true;
+ pager.innerHTML='<button type="button" class="mp690-brandbar mp722-bar" aria-label="머니플러스 · 홈으로 이동"><img class="mp690-badge" src="logo-dark.svg?v=591" alt="" width="20" height="20"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶으로</span></button><div class="mp722-head"><span class="mp722-mark" aria-hidden="true"></span><div class="mp722-copy"><h2 tabindex="0" id="mp722Title"></h2><p><span id="mp722Desc"></span><span id="mp722Count"></span></p></div><button id="mp722Back" type="button">‹ 불리다</button></div>';
+ subnav.before(pager);
+ pager.querySelector('.mp722-bar').addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
+ $('mp722Back').onclick=()=>{if(typeof window.home==='function')window.home();const t=document.querySelector('#nav [data-core="grow"]');if(t)t.click();window.scrollTo({top:0,behavior:'instant'})};
+ const originals=items.map(it=>it[3]);
+ let active=-1;
+ function current(){
+  if(!body.classList.contains('mp722-grow-detail')||active<0)return -1;
+  if(body.classList.contains('mp560-media')||body.classList.contains('mp560-profile'))return -1;
+  const el=$(META[active].panel);return el&&!el.hidden?active:-1;
+ }
+ function paint(i){
+  const m=META[i],mark=pager.querySelector('.mp722-mark'),t=$('mp722Title');
+  t.textContent=m.title;t.classList.toggle('mp722-long',m.title.length>8);
+  $('mp722Desc').textContent=m.desc;$('mp722Count').textContent=(i+1)+' / '+META.length;
+  mark.style.setProperty('--mc',m.mc);mark.style.setProperty('--mt',m.mt);mark.style.setProperty('--mb',m.mb);
+  if(m.brand){const src=document.querySelector(m.brand);mark.innerHTML='';if(src)mark.append(src.cloneNode(true))}
+  else mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(window.mp618LineIcons[m.icon]||'')+'</svg>';
+ }
+ function sync(){
+  const i=current();pager.hidden=i<0;
+  document.querySelectorAll('.mp722-dup').forEach(h=>h.classList.remove('mp722-dup'));
+  if(i<0)return;
+  paint(i);
+  const key=t=>String(t||'').replace(/[^\p{L}\p{N}]/gu,''),want=key(META[i].title);
+  document.querySelectorAll('#panels h2,#panels h3').forEach(h=>{if(h.closest('[hidden]'))return;if(want&&key(h.textContent)===want)h.classList.add('mp722-dup')});
+ }
+ function openGrow(i){
+  if(!Number.isInteger(i)||i<0||i>=META.length)return false;
+  if(typeof window.home==='function')window.home();
+  active=i;
+  try{originals[i]()}catch(e){console.error(e)}
+  active=i;
+  body.classList.add('mp722-grow-detail');
+  window.scrollTo({top:0,behavior:'instant'});
+  sync();
+  return true;
+ }
+ function move(direction){const i=current();return i>=0&&[-1,1].includes(direction)&&openGrow((i+direction+META.length)%META.length)}
+ items.forEach((it,i)=>{const orig=originals[i];if(typeof orig==='function')it[3]=function(){return openGrow(i)}});
+ const oldHome=home;home=function(){body.classList.remove('mp722-grow-detail');active=-1;return oldHome.apply(this,arguments)};
+ const oldShow=show;show=function(id,scroll=true){if(body.classList.contains('mp722-grow-detail')&&(active<0||META[active].panel!==id)){body.classList.remove('mp722-grow-detail');active=-1}return oldShow.call(this,id,scroll)};
+ const bottom=document.querySelector('.bottom');if(bottom)bottom.addEventListener('click',()=>{body.classList.remove('mp722-grow-detail');active=-1},true);
+ const tEl=$('mp722Title');
+ tEl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();move(e.key==='ArrowRight'?1:-1)}});
+ tEl.setAttribute('aria-label','메뉴 제목 · 좌우 방향키로 메뉴 이동');
+ let raf=0;const schedule=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;sync()})};
+ const watcher=new MutationObserver(schedule);watcher.observe(body,{attributes:true,attributeFilter:['class']});
+ for(const m of META){const el=$(m.panel);if(el)watcher.observe(el,{attributes:true,attributeFilter:['hidden']})}
+ window.mp722Grow={open:openGrow,move,current};window.mp722GrowOpen=openGrow;window.mp722GrowMove=move;window.mp722GrowCurrent=current;
+ sync();
+})();
+</script>
+<style id="mp730-ai-first-css">
+/* "AI에게 먼저 물어보기" card on menus that used to send users to external sites first. */
+.mp730-card{background:#f6fbf8;border:1px solid #c6e2d4;border-radius:14px;padding:12px;margin:8px 0 10px;box-shadow:0 1px 0 rgba(8,77,60,.04)}
+.mp730-head{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:15.5px;font-weight:900;line-height:1.3;color:#07543f;letter-spacing:-.02em}
+.mp730-lead{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:#3c5e52;word-break:keep-all}
+.mp730-lead b{color:#07543f}
+.mp730-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}
+.mp730-fields.mp730-one{grid-template-columns:1fr}
+.mp730-fields label{display:grid!important;gap:3px;margin:0!important;font-size:12px!important;font-weight:750;line-height:1.3;color:#245242;min-width:0}
+.mp730-fields label.mp730-wide{grid-column:1/-1}
+.mp730-fields input,.mp730-fields select{width:100%!important;box-sizing:border-box;min-width:0;margin:0!important;padding:8px 9px!important;border:1px solid #c5d8cc!important;border-radius:9px!important;background:#fff!important;color:#173c32!important;font-size:14px!important;line-height:1.3}
+.mp730-copy{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:42px;margin:10px 0 6px!important;padding:9px 10px!important;border:0!important;border-radius:10px!important;background:#0b6a4b!important;color:#fff!important;font-size:14px!important;font-weight:850!important;line-height:1.2;cursor:pointer}
+.mp730-copy:active{background:#09583f!important}
+.mp730-status{margin:2px 0 4px;font-size:12px;line-height:1.45;color:#084d3c}
+.mp730-status:empty{display:none}
+.mp730-preview{margin:6px 0 2px;border:1px dashed #bfd7ca;border-radius:9px;padding:6px 8px;background:#fff}
+.mp730-preview summary{cursor:pointer;font-size:12px;font-weight:750;color:#126247;line-height:1.35}
+.mp730-preview textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;margin-top:6px;padding:8px;border:1px solid #c5d8cc;border-radius:8px;background:#fbfefc;color:#173c32;font-size:13px;line-height:1.45}
+.mp730-official{margin:8px 0 10px;border:1px solid #cfe2d8;border-radius:12px;padding:8px 10px;background:#fff}
+.mp730-official>summary{cursor:pointer;font-size:13px;font-weight:800;color:#07543f;line-height:1.4}
+.mp730-official[open]>summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2ece6}
+.mp730-official .mp730-body{display:grid;gap:6px;min-width:0}
+.mp730-official .mp730-body>p{margin:0}
+.mp730-official .mp730-body #mp616Find{width:100%;margin:2px 0}
+.mp730-official .mp616-official{margin:2px 0}
+.mp730-official .mp619-info a:first-child{border-top:0}
+.mp730-sub{margin:12px 0 4px;font-size:13px;font-weight:800;color:#07543f;line-height:1.35}
+@media(max-width:350px){.mp730-fields{grid-template-columns:1fr}.mp730-fields label.mp730-wide{grid-column:auto}}
+</style>
+<script id="mp730-ai-first">
+(()=>{
+ const $=id=>document.getElementById(id),body=document.body;
+ if(!document.getElementById('panels')||!window.mp636Request)return;
+ function card(id,title,lead,fieldsHTML){
+  const el=document.createElement('div');el.className='mp730-card';el.id=id;el.setAttribute('aria-label','AI에게 먼저 물어보기');
+  el.innerHTML='<h3 class="mp730-head"><span aria-hidden="true">🤖</span>AI에게 먼저 물어보기</h3><p class="mp730-lead">'+lead+'</p>'+(fieldsHTML||'')+'<button type="button" class="mp730-copy" id="'+id+'Copy">AI 요청문 복사</button><p class="mp730-status" id="'+id+'Status" role="status"></p><div class="mp730-ai" aria-label="외부 AI 열기"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">GPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">제미나이 ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">클로드 ↗</a></div><details class="mp730-preview"><summary>요청문 미리보기 · 직접 복사</summary><textarea readonly spellcheck="false" aria-label="'+title+' AI 요청문"></textarea></details>';
+  return el;
+ }
+ function official(){const d=document.createElement('details');d.className='mp730-official';d.innerHTML='<summary>공식 사이트에서 직접 확인하기</summary><div class="mp730-body"></div>';return d}
+ function wire(c,maker){
+  const ta=c.querySelector('textarea'),status=c.querySelector('.mp730-status'),btn=c.querySelector('.mp730-copy');
+  btn.onclick=()=>window.mp636Request.copy(maker(),ta,status);
+  if(window.mp640Pickle&&window.mp640Pickle.enhanceAll)window.mp640Pickle.enhanceAll();
+ }
+ /* 1) 지역화폐 주유소 */
+ const host=document.querySelector('#fuel .mp616-fuel');
+ if(host&&!$('mp730Fuel')){
+  const h2=host.querySelector(':scope>h2'),intro=host.querySelector(':scope>p'),fields=host.querySelector(':scope>.mp616-fields'),
+        off=host.querySelector(':scope>.mp616-official'),find=$('mp616Find'),notes=[...host.querySelectorAll(':scope>p.v4note')];
+  const c=card('mp730Fuel','지역화폐 주유소','지역과 주유소 이름을 넣고 <b>AI 요청문 복사</b>를 누른 뒤 원하는 AI에 붙여 넣으면, 최신 가맹점·할인 정보를 공식 자료 기준으로 확인해 정리해 줍니다.');
+  if(fields)c.querySelector('.mp730-lead').after(fields);
+  const det=official();[off,find,notes[0]].filter(Boolean).forEach(el=>det.querySelector('.mp730-body').append(el));
+  if(intro)intro.after(c,det);else if(h2)h2.after(c,det);else host.prepend(det,c);
+  wire(c,()=>{
+   const r=$('mp616Region').value.trim(),s=$('mp616Station').value.trim();
+   return ['머니플러스 모으다 · 지역화폐 주유소를 AI에게 먼저 물어봅니다.','지역(시·군·구): '+(r||'미입력'),'주유소 이름: '+(s||'미입력'),
+    '1. '+(r||'해당 지역')+'에서 지역화폐(지역사랑상품권 등)로 결제할 수 있는 주유소를 찾는 방법과 공식 조회 경로(지자체·지역화폐 공식 앱)를 알려 주세요.',
+    '2. '+(s||'해당 주유소')+'의 지역화폐 사용 가능 여부와 할인·캐시백, 결제 한도, 적용 제외 조건을 확인할 때 무엇을 봐야 하는지 정리해 주세요.',
+    '3. 최신 정보는 기준일과 공식 출처 링크를 함께 표시하고, 확인되지 않은 내용은 추정하지 마세요. 최종 확인은 공식 앱·지자체 안내에서 하도록 안내해 주세요.'].join('\n');
+  });
+ }
+ /* 2) 정부지원금 */
+ const ben=$('benefit');
+ if(ben&&!$('mp730Benefit')){
+  const h2=ben.querySelector(':scope>h2');
+  const qL=$('benefitQuery')?.closest('label'),rL=$('benefitRegion')?.closest('label'),cL=$('category')?.closest('label');
+  const c=card('mp730Benefit','정부지원금','궁금한 지원금 조건을 입력하고 <b>AI 요청문 복사</b> 후 AI에 붙여 넣으면, 최신 공고 기준으로 받을 수 있는 정부·지자체 지원금을 찾아 정리해 줍니다.');
+  const fw=document.createElement('div');fw.className='mp730-fields mp730-one';
+  [qL,rL,cL].filter(Boolean).forEach(l=>fw.append(l));
+  c.querySelector('.mp730-lead').after(fw);
+  const govP=[...ben.querySelectorAll(':scope>p')].find(p=>p.querySelector('a[href*="gov.kr"]'));
+  const det=official();if(govP)det.querySelector('.mp730-body').append(govP);
+  if(h2){h2.after(c);c.after(det)}else ben.prepend(c,det);
+  const st=$('benefitStatus');if(st)st.insertAdjacentHTML('beforebegin','<p class="mp730-sub">또는 앱 공공데이터에서 직접 검색하기</p>');
+  wire(c,()=>{
+   const q=$('benefitQuery').value.trim(),r=$('benefitRegion').value.trim(),cat=$('category').value;
+   return ['머니플러스 모으다 · 정부지원금을 AI에게 먼저 물어봅니다.','검색어: '+(q||'미입력'),'지역 또는 소관기관: '+(r||'미입력'),'관심 분야: '+(cat||'전체'),
+    '1. '+(r?r+' 지역':'전국')+'에서 '+(q||'내 조건에 맞는')+' 정부·지자체 지원금·보조금·감면 제도를 최신 공고 기준으로 찾아 우선순위로 정리해 주세요.',
+    '2. 각 사업의 지원 대상, 지원 내용, 신청 기간·방법, 소관 기관, 공식 신청 링크를 표로 정리하고 신청 기한이 임박한 것부터 알려 주세요.',
+    '3. 자격은 공식 공고문과 담당 기관에서 최종 확인해야 함을 안내하고, 확인되지 않은 금액·기한은 추정하지 마세요.'].join('\n');
+  });
+ }
+ /* 3) 생활물가정보 */
+ const goods=$('goods');
+ if(goods&&!$('mp730Goods')){
+  const wrap=goods.querySelector(':scope>div');
+  const c=card('mp730Goods','생활물가정보','궁금한 품목을 넣고 <b>AI 요청문 복사</b> 후 AI에 붙여 넣으면, 최근 생활물가 동향과 더 저렴하게 사는 방법을 정리해 줍니다.','<div class="mp730-fields"><label class="mp730-wide">궁금한 품목 (선택)<input id="mp730GoodsItem" placeholder="예: 삼겹살, 계란, 쌀" autocomplete="off"></label></div>');
+  goods.prepend(c);
+  if(wrap){
+   const moved=[...wrap.children].filter(el=>el.tagName!=='H2'&&!el.classList.contains('mp616-retired'));
+   const det=official();moved.forEach(el=>det.querySelector('.mp730-body').append(el));
+   const anchor=wrap.querySelector(':scope>h2');if(anchor)anchor.after(det);else wrap.prepend(det);
+  }
+  wire(c,()=>{
+   const item=$('mp730GoodsItem').value.trim();
+   return ['머니플러스 모으다 · 생활물가정보를 AI에게 먼저 물어봅니다.','궁금한 품목: '+(item||'미입력'),
+    '1. 최근 생활물가(축산물·농수산물·가공식품·생필품) 동향과 '+(item?item+'의 ':'')+'가격이 오르내리는 이유를 초보자도 이해하기 쉽게 정리해 주세요.',
+    '2. 같은 품목을 더 저렴하게 사는 방법(대체 품목, 구매 시기, 단위가격 비교 등)을 알려 주고, 확인할 공식 가격 사이트(다봄·KAMIS·참가격)를 안내해 주세요.',
+    '3. 최신 가격은 조사일과 출처를 함께 표시하고, 확인되지 않은 가격은 추정하지 마세요.'].join('\n');
+  });
+ }
+ /* 4) 숨은 돈 찾기 */
+ const find=$('mp637Find');
+ if(find&&!$('mp730Find')){
+  const h2=find.querySelector(':scope>h2'),intro=find.querySelector(':scope>p'),info=find.querySelector(':scope>.mp619-info');
+  const c=card('mp730Find','숨은 돈 찾기','확인하고 싶은 항목을 넣고 <b>AI 요청문 복사</b> 후 AI에 붙여 넣으면, 숨은 돈을 찾는 순서와 준비물을 공식 절차에 맞춰 안내해 줍니다.','<div class="mp730-fields"><label class="mp730-wide">확인하고 싶은 항목 (선택)<input id="mp730FindItem" placeholder="예: 카드포인트, 미환급금, 휴면예금" autocomplete="off"></label></div>');
+  const det=official();const bodyEl=det.querySelector('.mp730-body');
+  if(intro)bodyEl.append(intro);if(info)bodyEl.append(info);
+  if(h2){h2.after(c);c.after(det)}else find.prepend(c,det);
+  wire(c,()=>{
+   const item=$('mp730FindItem').value.trim();
+   return ['머니플러스 모으다 · 숨은 돈 찾기를 AI에게 먼저 물어봅니다.','확인하고 싶은 항목: '+(item||'미입력'),
+    '1. 내가 찾을 수 있는 숨은 돈(카드포인트·미환급금·휴면예금 등)의 종류와 각각의 공식 조회처를 정리해 주세요.',
+    '2. 조회 전에 준비할 것(본인인증, 카드·계좌 정보)과 사칭·피싱을 피하는 주의사항을 알려 주세요.',
+    '3. 공식 사이트(카드포인트 통합조회, 정부24) 주소와 최신 기준일을 함께 안내하고, 조회 결과를 대신 확정하지 마세요.'].join('\n');
+  });
+ }
+})();
+</script>
+<style id="mp750-talk-vertical">
+/* MoneyTalk 경제학습: one-column vertical list cards, order 투신철학 → 모으다 → 불리다. */
+#mp617EduMenu{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin:8px 0 10px!important}
+#mp617EduMenu button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;width:100%!important;min-height:60px!important;height:auto!important;padding:12px 14px!important;margin:0!important;text-align:left!important;border-radius:12px!important;gap:2px}
+#mp617EduMenu button strong{font-size:16px!important;font-weight:850!important;line-height:1.25!important}
+#mp617EduMenu button small{margin-top:2px!important;font-size:12px!important;line-height:1.3!important;font-weight:600!important;opacity:.9}
+#mp617EduMenu button:nth-child(1){background:#fbf4de!important;border-color:#d8c38a!important;color:#805b15!important}
+#mp617EduMenu button:nth-child(2){background:#e7f2ed!important;border-color:#cfdfd6!important;color:#07543f!important}
+#mp617EduMenu button:nth-child(3){background:#eee6f9!important;border-color:#dfcefa!important;color:#6d28d9!important}
+</style>
+<style id="mp751-income-layout">
+/* MM+ 자산 유지형 인출 / 배당·이자 월소득 탭 레이아웃 정리 */
+#mp592Income .mp599IncomeBase label{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 6px;margin:0!important}
+#mp592Income .mp599IncomeBase .mp592Aunit{font-size:11px!important;font-weight:650!important;color:#51665d}
+#mp592Income .mp592Aeok{display:inline-block;padding:1px 7px;border-radius:999px;background:#e6f3ec;border:1px solid #bfe0cf;color:#07543f;font-size:11.5px;font-weight:850;line-height:1.35;white-space:nowrap}
+#mp592Income .mp599IncomeBase input#mp592A{flex:1 1 100%;width:100%!important}
+/* 6 inputs -> 3 cols x 2 rows (cash tab: 3 cols x 1 row) */
+#mp592Income .mp592grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
+#mp592Income .mp592grid>label{display:flex!important;flex-direction:column!important;min-width:0!important;margin:0!important;font-size:11.5px!important;line-height:1.25!important;color:#37574D!important;word-break:keep-all;overflow-wrap:anywhere}
+#mp592Income .mp592grid input,#mp592Income .mp592grid select{width:100%!important;min-width:0!important;box-sizing:border-box!important;height:36px!important;min-height:36px!important;margin:3px 0 0!important;padding:4px 6px!important;font-size:13px!important;text-align:right}
+#mp592Income .mp592grid select{text-align:left!important;font-size:11.5px!important;padding:4px 2px!important}
+/* 자산유지형 summary */
+#mp592Income #mp593Summary .mp593SummaryLabel{display:block!important;font-size:16px!important;font-weight:850!important;line-height:1.3!important;color:#07543f!important;letter-spacing:-.02em}
+#mp592Income #mp593Summary strong{font-size:clamp(31px,7.8vw,42px)!important;margin:2px 0 4px!important}
+#mp592Income #mp593Summary .mp593LeftAsset{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;margin:2px 0 4px!important;font-size:14px!important;font-weight:750!important;color:#1c4a3c!important}
+#mp592Income #mp593Summary .mp593LeftAsset b{font-size:clamp(19px,5.2vw,25px)!important;font-weight:900!important;color:#07543f!important;line-height:1.2!important;white-space:nowrap}
+#mp592Income .mp593GraphCap{margin:0 0 4px!important;text-align:center!important;font-size:12px!important;font-weight:750!important;color:#07543f!important}
+/* 자산 규모별 월소득 표 */
+#mp592Income table.mp592cashTable{width:100%!important;border-collapse:collapse!important;table-layout:fixed!important;margin:4px 0 10px!important;border:1px solid #DCE5E1!important;border-radius:10px!important;overflow:hidden!important;font-size:13px!important}
+#mp592Income table.mp592cashTable th,#mp592Income table.mp592cashTable td{padding:9px 10px!important;line-height:1.3!important;border-bottom:1px solid #E3ECE7!important;vertical-align:middle!important;text-align:left!important}
+#mp592Income table.mp592cashTable thead th{background:#EAF4EF!important;color:#07543f!important;font-weight:800!important;font-size:11.5px!important;white-space:nowrap}
+#mp592Income table.mp592cashTable thead th:last-child{text-align:right!important}
+#mp592Income table.mp592cashTable tbody th{width:38%!important;font-weight:750!important;color:#173c32!important;background:#FBFDFC!important;white-space:nowrap}
+#mp592Income table.mp592cashTable tbody td{text-align:right!important;font-weight:850!important;color:#084D3C!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+#mp592Income table.mp592cashTable tbody tr:last-child th,#mp592Income table.mp592cashTable tbody tr:last-child td{border-bottom:0!important}
+</style>
+<style id="mp752-travel-via-css">
+/* AI 맞춤 여행: 스톱오버 카드를 골랐을 때만 보이는 경유 방식 선택 */
+#travel .mp645via{margin:0 0 7px!important;padding:8px 9px 9px!important}
+#travel .mp645via[hidden]{display:none!important}
+#travel .mp645via>p{margin:0 0 5px!important;font-size:11.5px!important;font-weight:800!important;color:#2f6b57!important;letter-spacing:.02em!important;line-height:1.2!important}
+#travel .mp645viaChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#travel .mp645viaChips button{min-height:44px!important;height:auto!important;padding:8px 6px!important;border:1.5px solid #c6e1d3!important;border-radius:11px!important;background:#f5fbf7!important;color:#155c40!important;font:inherit!important;font-size:12.5px!important;font-weight:750!important;line-height:1.3!important;word-break:keep-all;white-space:normal!important;text-align:center}
+#travel .mp645viaChips button[aria-checked="true"]{border-color:#08795b!important;background:#e1f2e9!important;color:#064637!important;font-weight:850!important;box-shadow:0 0 0 1px #08795b inset!important}
+</style>
+<script id="mp752-travel-via">
+(()=>{
+ const box=document.querySelector('#travel .mp635');if(!box)return;
+ const form=box.querySelector('form.mp635form');if(!form)return;
+ const style=form.elements['style'];if(!style)return;
+ if(form.elements['via'])return;
+ const anchor=form.querySelector(':scope > details.mp635wide');
+ const via=document.createElement('div');via.className='mp645group mp645via';via.hidden=true;
+ via.innerHTML='<p>경유 방식</p><div class="mp645viaChips" role="radiogroup" aria-label="경유 방식"><button type="button" role="radio" aria-checked="true" data-via="24시간 이상 스톱오버">24시간 이상 스톱오버</button><button type="button" role="radio" aria-checked="false" data-via="24시간 미만 레이오버">24시간 미만 레이오버</button></div><input type="hidden" name="via" value="24시간 이상 스톱오버">';
+ const lastGroup=[...form.querySelectorAll(':scope > .mp645group')].pop();
+ if(lastGroup)lastGroup.after(via);else if(anchor)form.insertBefore(via,anchor);else form.append(via);
+ const viaInput=via.querySelector('input[name="via"]'),chips=[...via.querySelectorAll('button[data-via]')];
+ function paint(){chips.forEach(c=>c.setAttribute('aria-checked',String(c.dataset.via===viaInput.value)))}
+ function sync(){const on=String(style.value)==='스톱오버';via.hidden=!on;if(on&&!viaInput.value)viaInput.value='24시간 이상 스톱오버';paint()}
+ chips.forEach(c=>c.addEventListener('click',()=>{viaInput.value=c.dataset.via;paint();form.dispatchEvent(new Event('input',{bubbles:true}))}));
+ form.addEventListener('input',sync);form.addEventListener('change',sync);
+ sync();
+})();
+</script>
+<style id="mp760-welfare-housing-css">
+/* 맞춤복지 페이지 하단에 통합된 주거지원 섹션 */
+#welfare .mp760-housing{margin-top:16px;padding-top:14px;border-top:2px dashed #cfe2d8}
+#welfare .mp760-title{margin:0 0 4px;font-size:18px;font-weight:900;line-height:1.3;color:#07543f;letter-spacing:-.02em}
+#welfare .mp760-lead{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:#45665a;word-break:keep-all}
+#welfare .mp760-housing .mp730-card{margin:6px 0 10px}
+</style>
+<script id="mp760-welfare-housing">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const wel=$('welfare'),hou=$('housing');
+ if(!wel||!hou)return;
+ // 1) 기존 주거지원 계산기(보증금·기회비용률·월세·관리비 입력 + 계산하기) 삭제: 섹션은 숨기고 내용 비움
+ hou.innerHTML='<h2>🏠 주거지원</h2>';hou.hidden=true;
+ // 2) 맞춤복지 페이지 맨 아래에 주거지원 통합 섹션 추가
+ if(!$('mp760Housing')){
+  const box=document.createElement('div');box.className='mp760-housing';box.id='mp760Housing';
+  box.innerHTML='<h3 class="mp760-title">🏠 주거지원</h3><p class="mp760-lead">공공임대·월세·보증금 지원 등 내 조건에 맞는 주거지원을 AI에게 먼저 물어보고, 아래 공식 사이트에서 직접 확인할 수 있어요.</p>'+
+   '<div class="mp730-card" id="mp730Housing" aria-label="주거지원 AI에게 물어보기"><h3 class="mp730-head"><span aria-hidden="true">🤖</span>주거지원 AI에게 물어보기</h3><p class="mp730-lead">위 맞춤복지 조건이 있으면 <b>AI 요청문</b>에 자동으로 담깁니다. <b>AI 요청문 복사</b>를 누른 뒤 원하는 AI에 붙여 넣으면, 내 조건에 맞는 주거지원을 찾아 정리해 줍니다.</p><button type="button" class="mp730-copy" id="mp730HousingCopy">AI 요청문 복사</button><p class="mp730-status" id="mp730HousingStatus" role="status"></p><div class="mp730-ai" aria-label="외부 AI 열기"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">GPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">제미나이 ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">클로드 ↗</a></div><details class="mp730-preview"><summary>요청문 미리보기 · 직접 복사</summary><textarea readonly spellcheck="false" aria-label="주거지원 AI 요청문"></textarea></details></div>'+
+   '<details class="mp730-official"><summary>공식 사이트에서 직접 확인하기</summary><div class="mp730-body"><p><a href="https://www.myhome.go.kr" target="_blank" rel="noopener noreferrer">마이홈 공식 사이트 ↗</a></p><p><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer">LH 청약플러스 공식 사이트 ↗</a></p></div></details>';
+  const save=[...wel.querySelectorAll(':scope>button.mp580save')].pop();
+  if(save)save.before(box);else wel.append(box);
+  const card=$('mp730Housing'),ta=card.querySelector('textarea'),status=$('mp730HousingStatus');
+  const housingPrompt=()=>{
+   const g=id=>{const e=$(id);return e?String(e.value||'').trim():''};
+   const region=g('wr'),age=g('wa'),income=g('wi'),members=g('wh'),homeType=g('wt'),interest=g('wc');
+   return ['머니플러스 모으다 · 주거지원을 AI에게 먼저 물어봅니다.',
+    '거주지역: '+(region||'미입력'),'연령대: '+(age||'전체'),
+    '월 가구소득: '+(income?Number(income).toLocaleString('ko-KR')+'만원':'미입력'),
+    '가구원 수: '+(members?members+'명':'미입력'),'주거 형태: '+(homeType||'전체'),'관심 조건: '+(interest||'전체'),
+    '1. 위 조건에 맞는 주거지원(공공임대·행복주택·국민임대, 청년·신혼부부 주거지원, 주거급여, 전세·월세·보증금 지원)을 최신 모집 공고 기준으로 찾아 정리해 주세요.',
+    '2. 각 사업의 지원 대상·소득·자산 기준, 지원 내용, 신청 기간·방법, 공식 신청 사이트(마이홈·LH 청약플러스 등)를 표로 정리해 주세요.',
+    '3. 실제 자격과 모집 여부는 공식 기관에서 최종 확인해야 함을 안내하고, 확인되지 않은 금액·기한은 추정하지 마세요.'].join('\n');
+  };
+  $('mp730HousingCopy').onclick=()=>window.mp636Request.copy(housingPrompt(),ta,status);
+  if(window.mp640Pickle&&window.mp640Pickle.enhanceAll)window.mp640Pickle.enhanceAll();
+ }
+ // 3) 옛 진입 경로(통합검색 등)도 맞춤복지 상세로 유도
+ if(typeof window.mp616OpenIds==='function'){
+  const origOpen=window.mp616OpenIds;
+  window.mp616OpenIds=function(ids){const a=[...new Set((ids||[]).filter(Boolean).map(x=>x==='housing'?'welfare':x))];return origOpen(a)};
+ }
+ if(typeof window.mp614SaveOpen==='function'){
+  const origSave=window.mp614SaveOpen;
+  window.mp614SaveOpen=function(id){if((id==='housing'||id==='welfare')&&typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(2);return}return origSave(id)};
+ }
+ if(typeof window.mp619BuildOpen==='function'){window.mp619BuildHousing=()=>window.mp619BuildOpen(2)}
+})();
+</script>
 </body></html>

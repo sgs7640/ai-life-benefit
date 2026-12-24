@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "month": "2026-12",
+  "label": "2026년 12월",
+  "curiosity": [
+    {
+      "id": "lev-inv",
+      "emoji": "🧭",
+      "title": "ETF 이름 앞의 ‘레버리지·인버스’, 무슨 뜻일까?",
+      "line": "같은 지수를 따라가도 배수와 방향이 달라요.",
+      "body": "레버리지 ETF는 기초지수의 하루 변동을 2배 등으로 따라가고, 인버스는 반대로 움직여요. 변동성이 커서 오래 보유하면 원금이 크게 줄어들 수 있어요.",
+      "search": "레버리지 인버스 ETF 위험"
+    },
+    {
+      "id": "distribution",
+      "emoji": "🍬",
+      "title": "배당금을 받으면 왜 가격이 내려갈까?",
+      "line": "분배금은 새로 생긴 돈이 아니라, 담긴 자산을 꺼내주는 것.",
+      "body": "ETF가 모은 배당·이자를 분배금으로 지급하면 그만큼 기준가가 내려가요(분배락). 현금과 낮아진 평가금액을 합치면 내 자산은 그대로예요.",
+      "search": "ETF 분배금 분배락 이유"
+    }
+  ],
+  "balance": {
+    "id": "2026-12-one-etf-type",
+    "question": "내 평생 모아 가고 싶은 한 가지 ETF 유형은?",
+    "options": [
+      {
+        "id": "index",
+        "label": "시장 전체를 따라가는 인덱스형",
+        "hint": "예: S&P500 · 전체시장"
+      },
+      {
+        "id": "dividend",
+        "label": "꾸준히 나눠 주는 배당형",
+        "hint": "배당 · 배당성장"
+      }
+    ],
+    "note": "정답은 없어요. 투자 권유가 아닌 유형 비교·교육용 질문이에요."
+  },
+  "videos": [
+    {
+      "id": "ktv-etf",
+      "source": "KTV 국민방송",
+      "badge": "2분 6초",
+      "title": "ETF 분배금, 고정 수익으로 오해하면 안 되는 이유",
+      "line": "분배금은 새로 생긴 돈이 아니라 자산을 꺼내 주는 것",
+      "url": "https://www.youtube.com/watch?v=Ii7uH8z_YZg",
+      "thumb": "https://i.ytimg.com/vi/Ii7uH8z_YZg/hqdefault.jpg",
+      "kind": "youtube"
+    },
+    {
+      "id": "krx-ani",
+      "source": "KRX 아카데미 · 한국거래소",
+      "badge": "애니 6편",
+      "title": "애니메이션으로 보는 ETF 이야기",
+      "line": "ETF의 이해부터 레버리지·인버스 위험까지 짧게",
+      "url": "https://main.krxverse.co.kr/krx-academy/etf/ani-etf",
+      "thumb": "",
+      "kind": "official"
+    },
+    {
+      "id": "kcie-17",
+      "source": "전국투자자교육협의회",
+      "badge": "13분 31초",
+      "title": "[구해줘! ETF #17] 레버리지와 인버스 ETF",
+      "line": "이익도 손해도 커지는 레버리지·인버스의 원리",
+      "url": "https://kcie.or.kr/elearning/etf/102/",
+      "thumb": "",
+      "kind": "official"
+    }
+  ],
+  "note": "영상은 공식·교육용 출처만 연결했습니다. 특정 종목 추천이나 매수 권유가 아닙니다."
+}

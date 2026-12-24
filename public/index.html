@@ -151,7 +151,7 @@ body.mp554-core .core-sub>.mp616-green{border-color:#07543f!important;background
 </style>
 <script id="mp636Request">
 window.mp636Request=(()=>{
- const brand='🟨🟩 머니플러스 | AI MONEY PLUS';
+ const brand='[M+] 머니플러스 | AI MONEY PLUS';
  const markup='<div class="mp636brand"><span><b>머니</b>플러스</span><small lang="en">AI MONEY PLUS</small></div>';
  function format(raw){
   if(!raw||raw.startsWith(brand+'\n'))return raw;
@@ -2637,7 +2637,7 @@ const phone=
  dataLabel('contract','선택약정',['약정 없음','12개월 할인 검토','24개월 할인 검토'],'약정 없음')+
  dataLabel('bundle','가족·인터넷 결합',['없음·모름','적용 여부 확인','결합 할인 유지 우선'],'없음·모름')+
  amount('fee','현재 월 요금 (원·선택)',5000000)+'</div></details>';
-const brand='🟨🟩 머니플러스 | AI MONEY PLUS',line='━━━━━━━━━━━━━━';
+const brand='[M+] 머니플러스 | AI MONEY PLUS',line='━━━━━━━━━━━━━━';
 function localDate(v){return Date.parse(v+'T00:00:00Z')}
 const value=(f,n)=>f.elements[n].value.trim();
 function travelPrompt(f){
@@ -3234,8 +3234,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
 /* "AI에게 먼저 물어보기" card on menus that used to send users to external sites first. */
 .mp730-card{background:#f6fbf8;border:1px solid #c6e2d4;border-radius:14px;padding:12px;margin:8px 0 10px;box-shadow:0 1px 0 rgba(8,77,60,.04)}
 .mp730-head{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:15.5px;font-weight:900;line-height:1.3;color:#07543f;letter-spacing:-.02em}
-.mp730-lead{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:#3c5e52;word-break:keep-all}
-.mp730-lead b{color:#07543f}
+.mp730-lead{display:block;margin:0 0 8px;padding:5px 6px;border:1px solid #cfe6da;border-radius:8px;background:#eaf5ef;color:#0b5a43;font-size:clamp(9.5px,3.2vw,12.5px);font-weight:800;line-height:1.35;letter-spacing:-.03em;word-break:keep-all;white-space:nowrap;text-align:center}
 .mp730-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}
 .mp730-fields.mp730-one{grid-template-columns:1fr}
 .mp730-fields label{display:grid!important;gap:3px;margin:0!important;font-size:12px!important;font-weight:750;line-height:1.3;color:#245242;min-width:0}
@@ -3279,7 +3278,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  if(host&&!$('mp730Fuel')){
   const h2=host.querySelector(':scope>h2'),intro=host.querySelector(':scope>p'),fields=host.querySelector(':scope>.mp616-fields'),
         off=host.querySelector(':scope>.mp616-official'),find=$('mp616Find'),notes=[...host.querySelectorAll(':scope>p.v4note')];
-  const c=card('mp730Fuel','지역화폐 주유소','지역과 주유소 이름을 넣고 <b>AI 요청문 복사</b>를 누른 뒤 원하는 AI에 붙여 넣으면, 최신 가맹점·할인 정보를 공식 자료 기준으로 확인해 정리해 줍니다.');
+  const c=card('mp730Fuel','지역화폐 주유소','① 항목 입력 › ② AI 요청문 복사 › ③ AI 선택·붙여넣기');
   if(fields)c.querySelector('.mp730-lead').after(fields);
   const det=official();[off,find,notes[0]].filter(Boolean).forEach(el=>det.querySelector('.mp730-body').append(el));
   if(intro)intro.after(c,det);else if(h2)h2.after(c,det);else host.prepend(det,c);
@@ -3296,7 +3295,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  if(ben&&!$('mp730Benefit')){
   const h2=ben.querySelector(':scope>h2');
   const qL=$('benefitQuery')?.closest('label'),rL=$('benefitRegion')?.closest('label'),cL=$('category')?.closest('label');
-  const c=card('mp730Benefit','정부지원금','궁금한 지원금 조건을 입력하고 <b>AI 요청문 복사</b> 후 AI에 붙여 넣으면, 최신 공고 기준으로 받을 수 있는 정부·지자체 지원금을 찾아 정리해 줍니다.');
+  const c=card('mp730Benefit','정부지원금','① 항목 입력 › ② AI 요청문 복사 › ③ AI 선택·붙여넣기');
   const fw=document.createElement('div');fw.className='mp730-fields mp730-one';
   [qL,rL,cL].filter(Boolean).forEach(l=>fw.append(l));
   c.querySelector('.mp730-lead').after(fw);
@@ -3316,7 +3315,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  const goods=$('goods');
  if(goods&&!$('mp730Goods')){
   const wrap=goods.querySelector(':scope>div');
-  const c=card('mp730Goods','생활물가정보','궁금한 품목을 넣고 <b>AI 요청문 복사</b> 후 AI에 붙여 넣으면, 최근 생활물가 동향과 더 저렴하게 사는 방법을 정리해 줍니다.','<div class="mp730-fields"><label class="mp730-wide">궁금한 품목 (선택)<input id="mp730GoodsItem" placeholder="예: 삼겹살, 계란, 쌀" autocomplete="off"></label></div>');
+  const c=card('mp730Goods','생활물가정보','① 항목 입력 › ② AI 요청문 복사 › ③ AI 선택·붙여넣기','<div class="mp730-fields"><label class="mp730-wide">궁금한 품목 (선택)<input id="mp730GoodsItem" placeholder="예: 삼겹살, 계란, 쌀" autocomplete="off"></label></div>');
   goods.prepend(c);
   if(wrap){
    const moved=[...wrap.children].filter(el=>el.tagName!=='H2'&&!el.classList.contains('mp616-retired'));
@@ -3335,7 +3334,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  const find=$('mp637Find');
  if(find&&!$('mp730Find')){
   const h2=find.querySelector(':scope>h2'),intro=find.querySelector(':scope>p'),info=find.querySelector(':scope>.mp619-info');
-  const c=card('mp730Find','숨은 돈 찾기','확인하고 싶은 항목을 넣고 <b>AI 요청문 복사</b> 후 AI에 붙여 넣으면, 숨은 돈을 찾는 순서와 준비물을 공식 절차에 맞춰 안내해 줍니다.','<div class="mp730-fields"><label class="mp730-wide">확인하고 싶은 항목 (선택)<input id="mp730FindItem" placeholder="예: 카드포인트, 미환급금, 휴면예금" autocomplete="off"></label></div>');
+  const c=card('mp730Find','숨은 돈 찾기','① 항목 입력 › ② AI 요청문 복사 › ③ AI 선택·붙여넣기','<div class="mp730-fields"><label class="mp730-wide">확인하고 싶은 항목 (선택)<input id="mp730FindItem" placeholder="예: 카드포인트, 미환급금, 휴면예금" autocomplete="off"></label></div>');
   const det=official();const bodyEl=det.querySelector('.mp730-body');
   if(intro)bodyEl.append(intro);if(info)bodyEl.append(info);
   if(h2){h2.after(c);c.after(det)}else find.prepend(c,det);
@@ -3447,7 +3446,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  if(!$('mp760Housing')){
   const box=document.createElement('div');box.className='mp760-housing';box.id='mp760Housing';
   box.innerHTML='<h3 class="mp760-title">🏠 주거지원</h3><p class="mp760-lead">공공임대·월세·보증금 지원 등 내 조건에 맞는 주거지원을 AI에게 먼저 물어보고, 아래 공식 사이트에서 직접 확인할 수 있어요.</p>'+
-   '<div class="mp730-card" id="mp730Housing" aria-label="주거지원 AI에게 물어보기"><h3 class="mp730-head"><span aria-hidden="true">🤖</span>주거지원 AI에게 물어보기</h3><p class="mp730-lead">위 맞춤복지 조건이 있으면 <b>AI 요청문</b>에 자동으로 담깁니다. <b>AI 요청문 복사</b>를 누른 뒤 원하는 AI에 붙여 넣으면, 내 조건에 맞는 주거지원을 찾아 정리해 줍니다.</p><button type="button" class="mp730-copy" id="mp730HousingCopy">AI 요청문 복사</button><p class="mp730-status" id="mp730HousingStatus" role="status"></p><div class="mp730-ai" aria-label="외부 AI 열기"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">GPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">제미나이 ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">클로드 ↗</a></div><details class="mp730-preview"><summary>요청문 미리보기 · 직접 복사</summary><textarea readonly spellcheck="false" aria-label="주거지원 AI 요청문"></textarea></details></div>'+
+   '<div class="mp730-card" id="mp730Housing" aria-label="주거지원 AI에게 물어보기"><h3 class="mp730-head"><span aria-hidden="true">🤖</span>주거지원 AI에게 물어보기</h3><p class="mp730-lead">① 조건 입력 › ② AI 요청문 복사 › ③ AI 선택·붙여넣기</p><button type="button" class="mp730-copy" id="mp730HousingCopy">AI 요청문 복사</button><p class="mp730-status" id="mp730HousingStatus" role="status"></p><div class="mp730-ai" aria-label="외부 AI 열기"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">GPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">제미나이 ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">클로드 ↗</a></div><details class="mp730-preview"><summary>요청문 미리보기 · 직접 복사</summary><textarea readonly spellcheck="false" aria-label="주거지원 AI 요청문"></textarea></details></div>'+
    '<details class="mp730-official"><summary>공식 사이트에서 직접 확인하기</summary><div class="mp730-body"><p><a href="https://www.myhome.go.kr" target="_blank" rel="noopener noreferrer">마이홈 공식 사이트 ↗</a></p><p><a href="https://apply.lh.or.kr" target="_blank" rel="noopener noreferrer">LH 청약플러스 공식 사이트 ↗</a></p></div></details>';
   const save=[...wel.querySelectorAll(':scope>button.mp580save')].pop();
   if(save)save.before(box);else wel.append(box);

@@ -5332,4 +5332,80 @@ html body.mp554-core .core-sub.grow-five:not(.mp637Savings):not([hidden])>button
   border:0!important;border-top:0!important;box-shadow:none!important;background:#FFFFFF!important;background-image:none!important;
 }
 </style>
+
+<style id="mp824-detail-borderless-css">
+/* 2026-12-25: 머플 상세 — 불리다 5화면(투자설정·포트폴리오·투자상품·자산전망·복리마법) + MM+(돈이 돈을 버는 삶+)
+   메뉴 사이 상하 여백 축소 + 연한 1px 테두리·구분선·그림자 삭제 (숫자 입력칸·활성 탭·강조 버튼 테두리는 그대로 유지) */
+
+/* ── 1. 불리다 상세 공통: 브랜드 바·제목·탭 아래 구분선 삭제, 페이지 사이 선·여백 삭제 ── */
+html body.mp722-grow-detail #mp722GrowPager > .mp722-bar{border-bottom:0!important;margin-bottom:4px!important}
+html body.mp722-grow-detail #mp722GrowPager .mp722-head{border-bottom:0!important;padding-bottom:4px!important}
+html body.mp722-grow-detail #asset > .mp560tabs,
+html body.mp722-grow-detail #mp552Panel > .mp560tabs.mp810-tabs{margin-bottom:4px!important;padding-top:2px!important;padding-bottom:4px!important}
+html body.mp722-grow-detail #panels > #asset .mp560page:not([hidden]),
+html body.mp722-grow-detail #panels > #asset .mp560page:not([hidden]) ~ .mp560page:not([hidden]){border-top:0!important;margin-top:2px!important;padding-top:0!important}
+html body.mp722-grow-detail #asset .mp560page h3{margin-top:4px!important;margin-bottom:4px!important}
+html body.mp722-grow-detail #asset .mp560page h4,
+html body.mp722-grow-detail #mp552Panel h4{margin:8px 0 3px!important}
+html body.mp722-grow-detail #asset .mp560page .v4note{margin-top:4px!important;margin-bottom:4px!important}
+
+/* ── 2. 투자설정: 카드 래퍼(초기 투자금·투자 조건 설정) 테두리 삭제 + 여백 축소 ── */
+html body.mp722-grow-detail #asset :is(#fundSettings,.a511group){border:0!important;border-radius:0!important;box-shadow:none!important;background:#FFFFFF!important;margin:2px 0!important;padding:2px 0!important}
+html body.mp722-grow-detail #asset .mp570settings > .mp605BackPortfolio{margin:3px 0!important}
+html body.mp722-grow-detail #asset .mp570settings > .v4note{margin:3px 0!important}
+html body.mp722-grow-detail #asset #presetResult{border:0!important;box-shadow:none!important;margin:4px 0!important;padding:8px 6px!important}
+html body.mp722-grow-detail #asset #mp594AssetLink{margin:4px 0!important}
+
+/* ── 3. 포트폴리오·투자상품·자산전망: 표·카드 테두리·구분선 삭제 + 행 여백 축소 ── */
+html body.mp722-grow-detail #asset #weights{border:0!important;border-radius:0!important;margin:4px 0!important;background:#FFFFFF!important}
+html body.mp722-grow-detail #asset #weights .pfhead{background:#FFFFFF!important;border-bottom:0!important}
+html body.mp722-grow-detail #asset #weights .pfrow{border-top:0!important;background:#FFFFFF!important;padding-top:2px!important;padding-bottom:2px!important}
+html body.mp722-grow-detail #asset .pfsummary{margin:4px 0!important}
+html body.mp722-grow-detail #asset #pfChart{border:0!important;box-shadow:none!important;background:#FFFFFF!important;margin:2px 0!important;padding:2px 6px!important}
+html body.mp722-grow-detail #asset #pfChart h3{margin:4px 0!important}
+html body.mp722-grow-detail #asset #pfChartBody{margin-top:4px!important;gap:8px!important}
+html body.mp722-grow-detail #asset #pfLegend > div{border-bottom:0!important;padding:4px 0!important}
+html body.mp722-grow-detail #asset #pfContribution .pfMetrics{margin:4px 0!important}
+html body.mp722-grow-detail #asset #pfContribution td,
+html body.mp722-grow-detail #asset #pfContribution th{border-bottom:0!important;padding-top:4px!important;padding-bottom:4px!important}
+html body.mp722-grow-detail #asset #portfolioProducts .product-row{border-bottom:0!important;padding:4px 0!important;min-height:0!important}
+html body.mp722-grow-detail #asset .account-buttons{margin:4px 0!important}
+html body.mp722-grow-detail #panels > #asset :is(.card.hero,.card.hero:has(#future),#mp550DetailGraph){border:0!important;box-shadow:none!important;background:#FFFFFF!important;margin:2px 0!important}
+html body.mp722-grow-detail #asset .card.hero{padding:6px 4px!important}
+html body.mp722-grow-detail #asset #mp550DetailGraph{padding:4px 2px!important}
+html body.mp722-grow-detail #asset #homeAssumptions{margin:4px 0!important}
+html body.mp722-grow-detail #asset .mp579tabs{margin:2px 0 6px!important}
+html body.mp722-grow-detail #asset .asset-compare{margin:5px 0!important;gap:6px!important}
+html body.mp722-grow-detail #asset .mp579panel > h3{margin:3px 0!important}
+html body.mp722-grow-detail #asset .mp560page details table th,
+html body.mp722-grow-detail #asset .mp560page details table td{border-bottom:0!important}
+
+/* ── 4. 복리마법(#mp552Panel): 섹션 사이 여백 축소 ── */
+html body.mp722-grow-detail #panels > #mp552Panel:not([hidden]){border:0!important;border-radius:0!important;box-shadow:none!important;background:#FFFFFF!important;margin-bottom:0!important;padding-bottom:0!important}
+html body.mp722-grow-detail #mp552Panel label{margin-top:4px!important;margin-bottom:0!important}
+html body.mp722-grow-detail #mp552Panel .mp552choices{margin:2px 0 6px!important}
+html body.mp722-grow-detail #mp552Panel .mp552result{margin:4px 0!important}
+html body.mp722-grow-detail #mp552Panel .mp552bar{margin:2px 0 5px!important}
+html body.mp722-grow-detail #mp552Panel p{margin:6px 0!important}
+html body.mp722-grow-detail #mp552Panel svg{margin:0!important}
+
+/* ── 5. MM+(돈이 돈을 버는 삶+): 헤더·카드·표의 연한 1px 테두리·구분선 삭제 + 섹션 사이 여백 축소 ── */
+html body #panels > #mp592Income > .mp690-brandbar{border-bottom:0!important;margin-bottom:2px!important}
+html body #panels > #mp592Income > #mp599IncomeTitle{border-bottom:0!important;padding-bottom:6px!important;margin-bottom:2px!important}
+html body #panels > #mp592Income > .mp540-guide{border:0!important;margin:2px 0 4px!important}
+html body #panels > #mp592Income .mp593tabs{margin:2px 0!important}
+html body #panels > #mp592Income :is(#mp593Summary,#mp592Out){border:0!important;box-shadow:none!important;background:#FFFFFF!important;margin:2px 0!important}
+html body #panels > #mp592Income .mp599IncomeBase{border:0!important;box-shadow:none!important;background:#FFFFFF!important;margin:2px 0!important;padding-top:3px!important;padding-bottom:3px!important}
+html body #panels > #mp592Income .mp605BackPortfolio{margin:3px 0!important}
+html body #panels > #mp592Income .mp592grid{border:0!important;border-radius:0!important;background:#FFFFFF!important;padding:2px 0!important}
+html body #panels > #mp592Income .mp592note{margin:4px 1px!important}
+html body #panels > #mp592Income h3{margin:8px 0 3px!important}
+html body #panels > #mp592Income #mp593Compare{gap:2px!important}
+html body #panels > #mp592Income .mp593strategy{border:0!important;border-left:4px solid var(--strategy)!important;border-radius:10px!important;padding:6px 10px!important;margin:0!important}
+html body #panels > #mp592Income .mp599IncomeGraph{border:0!important;box-shadow:none!important;background:#FFFFFF!important;margin:2px 0!important;padding:4px 0!important}
+html body #panels > #mp592Income details{border:0!important;box-shadow:none!important;padding:4px 0!important}
+html body #panels > #mp592Income table.mp592cashTable{border:0!important;margin:4px 0 6px!important}
+html body #panels > #mp592Income table.mp592cashTable th,
+html body #panels > #mp592Income table.mp592cashTable td{border-bottom:0!important}
+</style>
 </body></html>

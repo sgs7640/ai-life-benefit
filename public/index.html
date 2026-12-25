@@ -413,27 +413,19 @@ function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.q
  const dl=upcomingDeadlines();
  if(cat==='전체'&&dl.length){
   const box=el('section','','mp-live-sec');box.id='mpDeadlines';
-  const h=el('div','','mp-live-sech');h.append(el('strong','이번 주 놓치면 안 될 일정'),el('small','마감 D-Day 자동 계산'));
+  const h=el('div','','mp-live-sech');h.append(el('strong','이번 주 마감 일정'),el('small','정부24 신청기한·소득세법 · '+kstDay()+' 기준'));
   box.append(h);
   const row=el('div','','mp-dl-row');row.id='mpDlRow';
   for(const {d,n} of dl){
-   const isA=!!d.link;const c=el(isA?'a':'div','','mp-dl-item');
+   const isA=!!d.link;const c=el(isA?'a':'div','','mp-dl-pill');
    if(isA){c.href=d.link;c.target='_blank';c.rel='noopener noreferrer'}
-   const badge=el('span',n===0?'D-DAY':'D-'+n,'mp-dl-badge');if(d.kind==='general')badge.classList.add('is-general');
-   const top=el('div','','mp-dl-top');top.append(badge,el('small',String(d.deadline).slice(5).replace('-','.'),'mp-dl-date'));
-   c.append(top,el('strong',d.label,'mp-dl-label'),el('small',d.org||'','mp-dl-org'));
+   const badge=el('b',n===0?'D-DAY':'D-'+n,'mp-dl-badge');if(d.kind==='general')badge.classList.add('is-general');
+   c.append(badge,el('span',d.label,'mp-dl-plabel'),el('i',String(d.deadline).slice(5).replace('-','.'),'mp-dl-pdate'));
+   c.title=(d.org||'')+(d.kind==='general'?' · 일반 일정':' · 정부24 신청기한');
    row.append(c);
   }
   box.append(row);
-  box.append(el('p','기준: 정부24 신청기한 + 소득세법 · '+kstDay()+' KST 기준','mp-live-note'));
   live.append(box);
- }
- if(cat==='전체'&&TERMS.length){
-  const ti=((termIndex%TERMS.length)+TERMS.length)%TERMS.length;const term=TERMS[ti];
-  const box=el('div','','mp-live-terms1');box.id='mpTermOfDay';
-  box.append(el('span','오늘의 용어','mp-term-k'),el('span',term.t+' — '+term.d,'mp-term-v'));
-  const again=btn('다시 보기 ↻',()=>{termIndex=ti+1;render()});again.className='mp-term-again';again.setAttribute('aria-label','다른 용어 보기');again.id='mpTermAgain';
-  box.append(again);live.append(box);
  }
  const pool=cat==='저장한 뉴스'?bookmarks:(cat==='전체'?newsItems:newsItems.filter(n=>n.category===cat));
  const lh=el('div','','mp-live-sech mp-live-head');
@@ -450,6 +442,13 @@ function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.q
   if(pool.length>NEWS_LIMIT){const more=btn(newsShowAll?'접기':('더 보기 · '+(pool.length-shown.length)+'건 더'),()=>{newsShowAll=!newsShowAll;render()});more.className='mp-live-more';more.id='mpLiveMore';live.append(more)}
  }else{
   live.append(el('p',cat==='저장한 뉴스'?'저장한 뉴스가 없습니다. 기사 아래 ☆ 저장을 눌러 모아 보세요.':(newsItems.length?'이 카테고리의 최신 뉴스가 아직 없습니다.':'최신 뉴스를 불러오는 중입니다.'),'mp-live-empty'));
+ }
+ if(cat==='전체'&&TERMS.length){
+  const ti=((termIndex%TERMS.length)+TERMS.length)%TERMS.length;const term=TERMS[ti];
+  const box=el('div','','mp-live-terms1');box.id='mpTermOfDay';
+  box.append(el('span','오늘의 용어','mp-term-k'),el('span',term.t+' — '+term.d,'mp-term-v'));
+  const again=btn('다시 보기 ↻',()=>{termIndex=ti+1;render()});again.className='mp-term-again';again.setAttribute('aria-label','다른 용어 보기');again.id='mpTermAgain';
+  box.append(again);live.append(box);
  }
  page.append(live);
  const rows=sorted().filter(a=>cat==='전체'||a.category===cat);
@@ -5959,19 +5958,22 @@ html body #mpNewsPage>.mp540-guide p::before,html body #mpNewsPage>.mp540-guide 
 #mpNewsPage .mp-filters button[aria-pressed="true"]{background:#3182f6!important;color:#fff!important}
 /* 섹션 공통 */
 #mpLiveNews{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-#mpLiveNews .mp-live-sec{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;background:transparent}
+#mpLiveNews .mp-live-sec{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;background:transparent}
 .mp-live-sech{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
 .mp-live-sech strong{font-size:15px;font-weight:800;color:#172b4d;letter-spacing:-.02em}
 .mp-live-sech small{font-size:11px;color:#8a97a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-live-src,.mp-live-note{margin:0;font-size:11px;line-height:1.4;color:#94a3b8;word-break:keep-all}
 /* A. 오늘의 핵심 3선 */
 .mp-core3-list{display:flex;flex-direction:column;gap:2px}
-.mp-core3-item{display:flex;align-items:center;gap:7px;padding:5px 2px;text-decoration:none;color:#172b4d;background:#fff;border:0;border-radius:8px}
+.mp-core3-item{display:flex;align-items:center;gap:7px;padding:4px 2px;text-decoration:none;color:#172b4d;background:#fff;border:0;border-radius:8px}
 .mp-core3-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;color:#fff;background:var(--c,#3182f6)}
-.mp-core3-title{flex:1;min-width:0;font-size:13.5px;font-weight:650;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-core3-title{flex:1;min-width:0;font-size:13px;font-weight:650;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* B. D-Day 일정 */
-.mp-dl-row{display:flex;gap:6px;overflow-x:auto;padding:0 0 3px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.mp-dl-row{display:flex;gap:5px;overflow-x:auto;padding:0 0 3px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .mp-dl-row::-webkit-scrollbar{display:none}
+.mp-dl-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#F7FAF8;border:0;box-shadow:none;text-decoration:none;color:#172b4d;max-width:260px}
+.mp-dl-plabel{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+.mp-dl-pdate{font-style:normal;font-size:10.5px;font-weight:700;color:#94a3b8;white-space:nowrap}
 .mp-dl-item{flex:0 0 140px;display:flex;flex-direction:column;gap:2px;padding:6px 9px;border-radius:11px;background:#F7FAF8;border:0;box-shadow:none;text-decoration:none;color:#172b4d;box-sizing:border-box;min-height:62px}
 .mp-dl-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .mp-dl-badge{display:inline-block;padding:1px 6px;border-radius:6px;background:#e8f3ff;color:#1768cf;font-size:11px;font-weight:800;letter-spacing:.01em}

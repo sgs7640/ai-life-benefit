@@ -116,32 +116,68 @@
       "type": "교육 콘텐츠"
     }
   ],
-  "updatedAt": "2026-12-26T05:56:55+09:00",
+  "updatedAt": "2026-12-26T06:08:57+09:00",
   "sources": [
     "연합뉴스 RSS",
     "경향신문 RSS",
     "Google 뉴스 검색"
   ],
   "publishers": [
+    "Chosunbiz",
     "MBC 뉴스",
     "강릉뉴스",
     "경남신문",
     "경향신문",
     "네이버페이 머니스토리",
-    "뉴시스",
+    "데일리안",
     "매일경제",
-    "머니앤로",
     "비즈워치",
     "연합뉴스",
     "위키트리",
     "재경일보",
     "전라매일",
     "전자신문",
-    "중앙일보",
     "컨슈머타임스",
-    "톱스타뉴스"
+    "톱스타뉴스",
+    "한국경제"
   ],
   "items": [
+    {
+      "id": "c07202068d57",
+      "category": "투자정보",
+      "title": "[경제뭔데]산타는 코스닥 시장에 선물을 두고 갔을까요",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-26T06:00:06+09:00",
+      "link": "https://www.khan.co.kr/article/202612260600061/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+      "summary": "경향신문 경제부 기자들이 쓰는 [경제뭔데] 코너입니다. 한 주간 일어난 경제 관련 뉴스를 쉽고 재미있게 풀어서 전해드립니다.4월 고점 찍은 코스닥, 반년 만에 40% 가까이 추락반도체 쏠림에 거래대금 반 토막, 투자심리 얼어붙어역대 산타 랠리, 코스피보다 코스닥이 강했다24일 장을 마친 서울 중구 하나은행 딜링룸 현황판에 코스피 지수 등 증시 현황이 표시되"
+    },
+    {
+      "id": "626445642ce5",
+      "category": "금융·저축",
+      "title": "진짜 연 8% 맞나?…예·적금 금리조건 이곳에서 한눈에",
+      "publisher": "한국경제",
+      "publishedAt": "2026-12-26T06:00:03+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5HdTFQZkVldGEyU1J4cFVYRGpBVlpzc1JLMlVnNEpzYVBfN3NULTd4VGhJSXBVMVl4MXlYU0xWcEp5dUdydWgtVVFPQkdjVjdXWTNZNVpVZVlHUQ?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "4e3e010ad079",
+      "category": "금융·저축",
+      "title": "다시 돌아온 연 4% 예금… 금리 상승기엔 만기 분산이 유리",
+      "publisher": "Chosunbiz",
+      "publishedAt": "2026-12-26T06:00:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeW1wVEktSmU1alZ6bHRBYS1USTFsQXZITVBadi1UVjJkMnVGdkdGaFByejV1SjYzQzg1ZFBKX2tTUXQ2RzNhRVB5blhUYnIzZWJxQVBhaVBGR2dzeWxYV2FlUXpPd2ZuVUFYT3E5N2wzTlJuUWRRTjlZRDNUYV9ENdIBlAFBVV95cUxOaVhGbm9pdDFURGhlMUluNTNtTzFTZFJjT05zWnRSTHZ1cnFEd3ZZN25yQ0xKV3RzQldBZTdjWVhhWllDVVBpbG4yYnMtU3RQaEdxa2E3cDd3X1lYbjBxSTlNSmUxMzZpOC1JWjlkcDkyZ0xSV29KWm5leG9BeXVkYjNJWGZudzMwLXNQaC1kX0JtSTRu?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "2204ee0b562b",
+      "category": "투자정보",
+      "title": "\"코스피200 담고 매달 수익까지\"…교보증권, 연 5.94% 추구 ELB 공모",
+      "publisher": "데일리안",
+      "publishedAt": "2026-12-26T06:00:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQSlRXYzdqSjJMVWhmbjBNQUFDY1dWeVBiOEhucVJ6MXFNWWIwWTVmMXJkakRlYVFON3VLbDRwMWZ6dlU5bkxDaWZCWTV6bGNBRnEwUGtDWXVDRDJWWlE1UmE3NU1vRmJ6c0QxRDVfVkJkNEIyQXlZUlhHR0RhR0JFbmY3bVA1UTB6VXlvc3ZselNrQk9sX1M1cTNUa0JJYllfdy02THM1MlFVZ0hPTzFIT2JoWHItZGNuMGJUWFlsYTVUWVJaWm9HNWxUd0hTcWRubjRwMFlLY1gyTVZIMXpVR1pUTlp0cGhrdVhjWjgzZGxMOFdTZGpWTHF2NW5YWTN5VW1YUU9jZ1JuRXN6aUE?oc=5",
+      "summary": ""
+    },
     {
       "id": "acfbfb17cb77",
       "category": "투자정보",
@@ -149,15 +185,6 @@
       "publisher": "강릉뉴스",
       "publishedAt": "2026-12-26T01:56:52+09:00",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE16VHFOeW1ZeW12RGFuWkhDNlhTbzFjMmVxN2g0MVg1Tl9IRzc4T2J5eXJ2eUNfYWdzQnF5djNxSmYxVGZwX2lvTXpvUnZvTllHd0I4cmpJX0xWTlB6Mjh2WnhjWkMwYUx1OVhaYXFCcw?oc=5",
-      "summary": ""
-    },
-    {
-      "id": "f39198db3eb0",
-      "category": "투자정보",
-      "title": "칩피크설·금리…주가는 앞당겨 반영했다",
-      "publisher": "중앙일보",
-      "publishedAt": "2026-12-26T01:13:23+09:00",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RdGpsbEM2MVBYWmdHamNRanVubTl3ejhqMHM0Q2daTU50eTZXWkdqNXZDNHQzMkVYUUpCZzNoelVLVkRfS194bWduaHNzdnJ5eWtnT3JB?oc=5",
       "summary": ""
     },
     {
@@ -296,24 +323,6 @@
       "summary": ""
     },
     {
-      "id": "0b71d8f82d2b",
-      "category": "금융·저축",
-      "title": "\"아직 늦지 않았다\"…최대 198만원 돌려받는 연말정산 꿀팁[연말 절세 막차①]",
-      "publisher": "뉴시스",
-      "publishedAt": "2026-12-25T08:00:00+09:00",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBQLW1xZXBuT1BucVFEYU52TVA2RERpcnNleUNnWVpXZGZKYk1EeWx0dTlGMVhyUnRQYmZHSml6THF1Ql9IM1NDVWVSeGExVXR4VmdKREhLTnVYSjd5bnZ1c9IBeEFVX3lxTE01YUl5QkVQVHdkZjhBaG9ockJ1dlVENW9nbmpWUEdXa2JrOTFMTkotRWhEeU5qWjBEdDVnQXM5TmQ1YlNqZ1NoOEV4N05ISVNzTHVVRmpyOWxfRmNIVWRwMTJSUVNpYVVvNFBSRlQwLXR2LTc0Q2taLQ?oc=5",
-      "summary": ""
-    },
-    {
-      "id": "7a683ebec802",
-      "category": "금융·저축",
-      "title": "영세 개인사업자 비은행 대출, 은행 추월…잔액 연체율 8배",
-      "publisher": "머니앤로",
-      "publishedAt": "2026-12-25T06:31:56+09:00",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2d2lxbXhmNXFITEZPMndKYm1Fb0x5RVVRM2ZWTHd5MlVPOHFqTm41NGFTejFIZnhsTV9HeG9QeUVwRXowUlRfTDc2NHc2OU1IOGVpYkdsbktXSHFVM0JNUEZOdjJ4RkY1YW5abA?oc=5",
-      "summary": ""
-    },
-    {
       "id": "89fb402f7498",
       "category": "맞춤복지",
       "title": "공부 잘하는 아이가 AI도 더 쓴다···취약계층과 AI 이용 격차도 커져",
@@ -330,15 +339,6 @@
       "publishedAt": "2026-12-24T20:36:00+09:00",
       "link": "https://www.khan.co.kr/article/202612242036005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
       "summary": "‘디지털 잊힐 권리’ 명문화·확대앞으로 부모가 SNS에 올린 자녀의 사진이나 영상 등 개인정보 게시물도 정부의 온라인 게시물 삭제 지원 대상이 된다. 아동·청소년이 온라인에 올린 개인정보 포함 게시물의 삭제를 요청하는 ‘디지털 잊힐 권리’가 법에 명문화된다.개인정보보호위원회는 24일 ‘아동·청소년 개인정보 보호 제도개선 방안’을 발표하고, 부모가 자녀의 사"
-    },
-    {
-      "id": "800f6fafd413",
-      "category": "투자정보",
-      "title": "AI 펀드에 100억달러 SK하닉 ‘통 큰 베팅’",
-      "publisher": "경향신문",
-      "publishedAt": "2026-12-24T20:33:00+09:00",
-      "link": "https://www.khan.co.kr/article/202612242033005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
-      "summary": "반도체 호황으로 확보한 현금 출자AI 생태계 확대해 미래 동력 확보SK하이닉스가 내년 인공지능(AI)·반도체 펀드에 100억달러(약 13조4000억원)를 출자한다. 메모리 슈퍼사이클로 확보한 막대한 현금으로 AI 분야 미래 성장동력을 발굴하려는 행보로 풀이된다.SK하이닉스는 AI 산업의 장기 성장 참여 및 투자 수익 제고를 위해 AI·반도체 펀드에 100억"
     },
     {
       "id": "e0602fc92915",

@@ -425,7 +425,7 @@ function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.q
    row.append(c);
   }
   box.append(row);
-  box.append(el('p','기준: 정부24 공공서비스 신청기한 + 소득세법 일반 일정 · 오늘('+kstDay()+') KST 기준','mp-live-note'));
+  box.append(el('p','기준: 정부24 신청기한 + 소득세법 · '+kstDay()+' KST 기준','mp-live-note'));
   live.append(box);
  }
  if(cat==='전체'&&TERMS.length){
@@ -441,7 +441,7 @@ function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.q
  if(cat==='저장한 뉴스')lh.append(el('small',pool.length+'건 저장됨 · 이 기기에 저장'));
  else if(newsUpdatedAt)lh.append(el('small','업데이트 '+fmtKst(newsUpdatedAt)));
  live.append(lh);
- if(cat!=='저장한 뉴스'&&newsSources.length)live.append(el('p','출처: '+newsSources.join(' · ')+' · 원문은 새 탭에서 열립니다','mp-live-src'));
+ if(cat!=='저장한 뉴스'&&newsSources.length)live.append(el('p','출처: '+newsSources.map(x=>x.replace(/ RSS$/,'')).join(' · ')+' · 원문 새 탭','mp-live-src'));
  if(pool.length){
   const list=el('div','','mp-live-list');list.id='mpLiveList';
   const shown=newsShowAll?pool:pool.slice(0,NEWS_LIMIT);
@@ -5958,7 +5958,7 @@ html body #mpNewsPage>.mp540-guide p::before,html body #mpNewsPage>.mp540-guide 
 #mpNewsPage .mp-filters button{flex:0 0 auto!important;white-space:nowrap!important;min-height:36px!important;padding:6px 13px!important;border-radius:999px!important;font-size:13px!important;font-weight:700!important;border:0!important;box-shadow:none!important;letter-spacing:-.01em}
 #mpNewsPage .mp-filters button[aria-pressed="true"]{background:#3182f6!important;color:#fff!important}
 /* 섹션 공통 */
-#mpLiveNews{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+#mpLiveNews{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 #mpLiveNews .mp-live-sec{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;background:transparent}
 .mp-live-sech{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
 .mp-live-sech strong{font-size:15px;font-weight:800;color:#172b4d;letter-spacing:-.02em}
@@ -5966,23 +5966,23 @@ html body #mpNewsPage>.mp540-guide p::before,html body #mpNewsPage>.mp540-guide 
 .mp-live-src,.mp-live-note{margin:0;font-size:11px;line-height:1.4;color:#94a3b8;word-break:keep-all}
 /* A. 오늘의 핵심 3선 */
 .mp-core3-list{display:flex;flex-direction:column;gap:2px}
-.mp-core3-item{display:flex;align-items:center;gap:7px;padding:7px 2px;text-decoration:none;color:#172b4d;background:#fff;border:0;border-radius:8px}
+.mp-core3-item{display:flex;align-items:center;gap:7px;padding:5px 2px;text-decoration:none;color:#172b4d;background:#fff;border:0;border-radius:8px}
 .mp-core3-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;color:#fff;background:var(--c,#3182f6)}
 .mp-core3-title{flex:1;min-width:0;font-size:13.5px;font-weight:650;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* B. D-Day 일정 */
 .mp-dl-row{display:flex;gap:6px;overflow-x:auto;padding:0 0 3px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .mp-dl-row::-webkit-scrollbar{display:none}
-.mp-dl-item{flex:0 0 148px;display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:11px;background:#F7FAF8;border:0;box-shadow:none;text-decoration:none;color:#172b4d;box-sizing:border-box;min-height:74px}
+.mp-dl-item{flex:0 0 140px;display:flex;flex-direction:column;gap:2px;padding:6px 9px;border-radius:11px;background:#F7FAF8;border:0;box-shadow:none;text-decoration:none;color:#172b4d;box-sizing:border-box;min-height:62px}
 .mp-dl-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .mp-dl-badge{display:inline-block;padding:1px 6px;border-radius:6px;background:#e8f3ff;color:#1768cf;font-size:11px;font-weight:800;letter-spacing:.01em}
 .mp-dl-badge.is-general{background:#fff3d6;color:#8a5a00}
 .mp-dl-date{font-size:10.5px;color:#94a3b8;font-weight:700}
-.mp-dl-label{font-size:12.5px;font-weight:750;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp-dl-label{font-size:12px;font-weight:750;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mp-dl-org{font-size:10.5px;color:#7b8a99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* C. 오늘의 용어 */
-.mp-live-terms1{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;background:#F7FAF8;margin:0}
+.mp-live-terms1{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:11px;background:#F7FAF8;margin:0}
 .mp-term-k{flex:0 0 auto;font-size:11px;font-weight:800;color:#0f766e;background:#E3F4EF;border-radius:6px;padding:2px 6px;white-space:nowrap}
-.mp-term-v{flex:1;min-width:0;font-size:12px;line-height:1.4;color:#334155;word-break:keep-all}
+.mp-term-v{flex:1;min-width:0;font-size:11.5px;line-height:1.4;color:#334155;word-break:keep-all}
 .mp-term-again{flex:0 0 auto;font-size:11px;font-weight:700;color:#1768cf!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px!important;min-height:0!important;white-space:nowrap}
 /* 최신 뉴스 목록 — 순백 무테두리 행 */
 .mp-live-list{display:flex;flex-direction:column;gap:4px}

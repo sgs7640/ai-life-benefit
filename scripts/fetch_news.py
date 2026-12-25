@@ -135,6 +135,7 @@ DIRECT_FEEDS = [
     ("연합뉴스", "건강", "https://www.yna.co.kr/rss/health.xml"),
     ("연합뉴스", "정치", "https://www.yna.co.kr/rss/politics.xml"),
     ("경향신문", "경제", "https://www.khan.co.kr/rss/rssdata/economy_news.xml"),
+    ("경향신문", "사회", "https://www.khan.co.kr/rss/rssdata/society_news.xml"),
 ]
 
 

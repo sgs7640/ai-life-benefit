@@ -369,29 +369,16 @@ const SHORTCUTS={
 '미래자산':['투자의 신+',()=>{home();const t=document.querySelector('#mp595MentorTile');if(t)t.click();window.scrollTo({top:0,behavior:'instant'})}]
 };
 const upcomingDeadlines=()=>deadlines.map(d=>{const n=dlLeft(d.deadline);return n==null||n<0?null:{d,n}}).filter(Boolean).sort((a,b)=>a.n-b.n).slice(0,5);
+const CAT_SHORT={'맞춤복지':'복지','생활비 절약':'절약','금융·저축':'저축','투자정보':'투자','생활 꿀팁':'꿀팁','미래자산':'미래'};
 function liveItem(n){
  const art=el('article','','mp-live-item');art.dataset.id=n.id;
  const a=el('a','','mp-live-link');a.href=n.link;a.target='_blank';a.rel='noopener noreferrer';
- const meta=el('div','','mp-live-meta');
- const badge=el('span',n.category,'mp-live-badge');badge.style.setProperty('--c',colors[n.category]||'#2563eb');
- meta.append(badge,el('small',n.publisher+' · '+fmtDay(n.publishedAt),'mp-live-date'));
- a.append(meta,el('strong',n.title,'mp-live-title'));
- if(n.summary)a.append(el('p',n.summary,'mp-live-sum'));
+ const badge=el('span',CAT_SHORT[n.category]||n.category,'mp-live-badge');badge.style.setProperty('--c',colors[n.category]||'#2563eb');
+ a.append(badge,el('strong',n.title,'mp-live-title'));
  art.append(a);
- const ts=termsIn(n);
- if(ts.length){
-  const tw=el('div','','mp-live-termwrap');
-  for(const t of ts){const on=termsOpen[n.id]===t;const chip=btn('💡 '+t+'란?',()=>{termsOpen[n.id]=on?'':t;render()});chip.className='mp-term-chip';chip.setAttribute('aria-expanded',String(on));tw.append(chip)}
-  art.append(tw);
-  const cur=termsOpen[n.id];const def=cur?TERMS.find(x=>x.t===cur):null;
-  if(def)art.append(el('p','💡 '+def.t+' — '+def.d,'mp-term-def'));
- }
- const foot=el('div','','mp-live-foot');
- const sc=SHORTCUTS[n.category];
- if(sc){const go=btn(sc[0]+' ›',()=>{try{sc[1]()}catch(e){console.error('shortcut',e)}});go.className='mp-live-go';foot.append(go)}
  const saved=isSaved(n.id);
- const bm=btn(saved?'★ 저장됨':'☆ 저장',()=>toggleSave(n));bm.className='mp-live-bm';bm.setAttribute('aria-pressed',String(saved));bm.setAttribute('aria-label',saved?'저장 해제':'기사 저장');
- foot.append(bm);art.append(foot);
+ const bm=btn(saved?'★':'☆',()=>toggleSave(n));bm.className='mp-live-bm';bm.setAttribute('aria-pressed',String(saved));bm.setAttribute('aria-label',saved?'저장 해제':'기사 저장');
+ art.append(bm);
  return art;
 }
 function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);show(page.id);tab('news');render()}function render(){page.replaceChildren();const head=el('div','','mp-head');const back=btn('처음화면',()=>{current=null;idx=0;cat='전체';newsShowAll=false;document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home();window.scrollTo({top:0,behavior:'instant'});});back.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>');head.append(el('h2',current?'카드뉴스 상세보기':'머플뉴스'));if(current)head.append(btn('소식 목록',()=>{newsShowAll=false;open()}));page.append(head);if(!current){
@@ -6096,4 +6083,42 @@ try{
 }catch(e){ console.error('mp831',e); }
 })();
 </script>
+<style id="mp832-news-plan1-css">
+/* 2026-12-26 (mp832): 머플뉴스 1안
+   ① '오늘의 핵심 3선'을 연민트(#F1F8F4) 카드 + 왼쪽 3px #165B3A 포인트 바로 크게 강조(제목 15.5px·2줄 허용·패딩 11~12px)
+   ② '최신 뉴스'는 분야 배지 + 헤드라인 1줄 + ☆ 저장만 남긴 초깔끔 1줄 압축 행(요약·용어 칩·바로가기는 목록에서 제외; 아래 '오늘의 용어' 카드·M+ 핵심 가이드·D-day 칩·필터는 그대로) */
+html body #mpNewsPage #mpCore3{
+  background:#F1F8F4!important;border-left:3px solid #165B3A!important;border-radius:4px 14px 14px 4px!important;
+  padding:12px 12px 12px 11px!important;gap:8px!important;margin:0 0 2px!important;
+}
+html body #mpNewsPage #mpCore3 .mp-live-sech{padding:0 2px}
+html body #mpNewsPage #mpCore3 .mp-live-sech strong{font-size:15px;color:#0B3D2B;letter-spacing:-.03em}
+html body #mpNewsPage #mpCore3 .mp-live-sech small{color:#5B7A6E;font-size:11px}
+html body #mpNewsPage #mpCore3 .mp-core3-list{gap:6px}
+html body #mpNewsPage #mpCore3 .mp-core3-item{
+  align-items:flex-start;gap:8px;padding:11px 12px;border-radius:10px;background:#FFFFFF;border:0;box-shadow:none;
+}
+html body #mpNewsPage #mpCore3 .mp-core3-badge{min-width:42px;padding:3px 7px;font-size:11px;line-height:1.25;margin-top:1px}
+html body #mpNewsPage #mpCore3 .mp-core3-title{
+  font-size:15.5px;font-weight:750;line-height:1.38;letter-spacing:-.025em;color:#172b4d;
+  white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+html body #mpNewsPage .mp-live-head{margin-top:6px}
+html body #mpNewsPage .mp-live-list{gap:3px}
+html body #mpNewsPage .mp-live-item{flex-direction:row;align-items:center;gap:2px;padding:0 2px 0 0;background:#F7FAF8;border:0;border-radius:10px;box-shadow:none}
+html body #mpNewsPage .mp-live-link{flex:1 1 auto;flex-direction:row;align-items:center;gap:8px;min-width:0;padding:10px 4px 10px 10px;background:transparent}
+html body #mpNewsPage .mp-live-badge{min-width:38px;text-align:center;padding:3px 6px;font-size:11px;line-height:1.25;border-radius:6px;letter-spacing:-.01em}
+html body #mpNewsPage .mp-live-title{
+  flex:1 1 auto;min-width:0;display:block;-webkit-line-clamp:unset;font-size:14px;font-weight:700;line-height:1.35;
+  letter-spacing:-.02em;color:#172b4d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal;
+}
+html body #mpNewsPage .mp-live-bm{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+  padding:0!important;min-height:0!important;font-size:18px!important;line-height:1;border-radius:9px!important;
+  background:transparent!important;color:#9AA8B4!important;border:0!important;box-shadow:none!important;
+}
+html body #mpNewsPage .mp-live-bm[aria-pressed="true"]{color:#b45309!important;background:#fff7e6!important}
+html body #mpNewsPage .mp-live-bm:active{background:#EAF1ED!important}
+</style>
 </body></html>

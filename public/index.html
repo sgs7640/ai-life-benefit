@@ -2174,7 +2174,7 @@ $('mp619AIForm').onsubmit=e=>{e.preventDefault();generate()};
 $('mp619AIForm').addEventListener('input',()=>{$('mp619Prompt').value='';$('mp619Status').textContent=''});
 $('mp619Copy').onclick=()=>{if(!$('mp619Prompt').value&&!generate())return;return window.mp636Request.copy($('mp619Prompt').value,$('mp619Prompt'),$('mp619Status'));};
 const HOT_ACCENTS=['#2563eb','#047857','#7c3aed','#b45309','#7c3aed','#d97706','#956519','#1768cf','#1768cf'],HOT_TINTS=['#EDF4FF','#E9F6F0','#F2EEFF','#FCF2E6','#F2EEFF','#FEF4E4','#F7F1E4','#EBF3FE','#EBF3FE'],HOT_RIMS=['#C9DBFB','#BFE3D3','#D8CCFA','#EDD3AE','#D8CCFA','#F2D9A8','#E3D2AF','#C2DAF7','#C2DAF7'];
-const pager=document.createElement('div');pager.id='mp619BuildPager';pager.hidden=true;pager.innerHTML='<button type="button" class="mp690-brandbar mp721-bar" aria-label="머니플러스 · 홈으로 이동"><span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span></button><div class="mp721-head"><span class="mp721-mark" aria-hidden="true"></span><div class="mp721-copy"><h2 tabindex="0" id="mp619Title"></h2><p><span id="mp619Desc"></span><span id="mp619Count"></span></p></div><button id="mp619Back" type="button">‹ 모으다</button></div>';sub.before(pager);
+const pager=document.createElement('div');pager.id='mp619BuildPager';pager.hidden=true;pager.innerHTML='<button type="button" class="mp690-brandbar mp721-bar" aria-label="머니플러스 · 홈으로 이동"><img class="mp690-badge mp816-logo" src="assets/mplus-brand.png?v=816" alt="" width="24" height="24"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span></button><div class="mp721-head"><span class="mp721-mark" aria-hidden="true"></span><div class="mp721-copy"><h2 tabindex="0" id="mp619Title"></h2><p><span id="mp619Desc"></span><span id="mp619Count"></span></p></div><button id="mp619Back" type="button">‹ 모으다</button></div>';sub.before(pager);
 pager.querySelector('.mp721-bar').addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
 function current(){if(!body.classList.contains('mp619-build-detail'))return -1;return groups.findIndex(g=>g.ids.some(id=>$(id)&&!$(id).hidden))}
 function sync(){
@@ -2934,7 +2934,7 @@ body.detail-page:has(#mp617Talk:not([hidden])) main>.mp-brand-header,body.detail
   const b=document.createElement('button');
   b.type='button';b.className='mp690-brandbar';
   b.setAttribute('aria-label','머니플러스 · 홈으로 이동');
-  b.innerHTML='<span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span>';
+  b.innerHTML='<img class="mp690-badge mp816-logo" src="assets/mplus-brand.png?v=816" alt="" width="24" height="24"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span>';
   b.addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
   panel.prepend(b);
  }
@@ -3038,7 +3038,7 @@ main>.mp720-head p{margin:2px 0 0!important;font-size:13px!important;line-height
 (()=>{
  const main=document.querySelector('main');if(!main)return;
  const bar=document.createElement('div');bar.className='mp720-bar';bar.hidden=true;
- bar.innerHTML='<span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span><button type="button" class="mp720-intro" aria-label="브랜드 소개">소개</button>';
+ bar.innerHTML='<img class="mp690-badge mp816-logo" src="assets/mplus-brand.png?v=816" alt="" width="24" height="24"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span><button type="button" class="mp720-intro" aria-label="브랜드 소개">소개</button>';
  const head=document.createElement('div');head.className='mp720-head';head.hidden=true;
  head.innerHTML='<span class="mp720-mark"><img src="logo-dark.svg?v=591" alt="머니플러스"></span><div class="mp720-copy"><h2></h2><p></p></div>';
  let last='';
@@ -3178,7 +3178,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
   {panel:'mp552Panel',tab:4,title:'복리마법',desc:'시간이 만드는 자산의 기적',icon:'mp618compound',mc:'#7c3aed',mt:'#F2EEFF',mb:'#D8CCFA'}
  ];
  const pager=document.createElement('div');pager.id='mp722GrowPager';pager.hidden=true;
- pager.innerHTML='<button type="button" class="mp690-brandbar mp722-bar" aria-label="머니플러스 · 홈으로 이동"><span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span></button><div class="mp722-head"><span class="mp722-mark" aria-hidden="true"></span><div class="mp722-copy"><h2 tabindex="0" id="mp722Title"></h2><p><span id="mp722Desc"></span><span id="mp722Count"></span></p></div></div>';
+ pager.innerHTML='<button type="button" class="mp690-brandbar mp722-bar" aria-label="머니플러스 · 홈으로 이동"><img class="mp690-badge mp816-logo" src="assets/mplus-brand.png?v=816" alt="" width="24" height="24"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span></button><div class="mp722-head"><span class="mp722-mark" aria-hidden="true"></span><div class="mp722-copy"><h2 tabindex="0" id="mp722Title"></h2><p><span id="mp722Desc"></span><span id="mp722Count"></span></p></div></div>';
  subnav.before(pager);
  pager.querySelector('.mp722-bar').addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
  const originals=items.map(it=>it[3]),TOTAL=META.length;
@@ -4529,12 +4529,7 @@ try{
  const swap=()=>{
   const bar=document.querySelector('#mp619BuildPager .mp721-bar');
   if(!bar||bar.dataset.mp813)return;
-  const b=bar.querySelector('.mp690-badge');
-  if(!b)return;
-  const sp=document.createElement('span');
-  sp.className='mp690-badge mp606Mark mp816-mini';sp.setAttribute('aria-hidden','true');
-  sp.innerHTML='<span class="mp606Glyph">M<sup>+</sup></span>';
-  b.replaceWith(sp);bar.dataset.mp813='1';
+  bar.dataset.mp813='1';
  };
  if(typeof MutationObserver!=='undefined')new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});
  swap();
@@ -4920,7 +4915,7 @@ try{
 </script>
 
 <style id="mp816-brandbar-css">
-/* 2026-12-25: 전 서브화면 상단 머니플러스 브랜드 바 통일 — 순백 바탕 · 통일 M+ 아웃라인 배지 · 슬로건 '으로' 제거 */
+/* 2026-12-25: 전 서브화면 상단 머니플러스 브랜드 바 통일 — 순백 바탕 · 모달 머니플러스 로고(흰 바탕 금색 모래시계 M+) · 슬로건 '으로' 제거 */
 html body main>.mp720-bar,
 html body #mp619BuildPager>.mp721-bar,
 html body #mp722GrowPager>.mp722-bar,
@@ -4939,38 +4934,16 @@ html body #mp622Easy>.mp690-brandbar:active,
 html body #mp594Mentor>.mp690-brandbar:active,
 html body #mp592Income>.mp690-brandbar:active,
 html body #mp617Talk>.mp690-brandbar:active{background:#F7FAF8!important}
-html body main>.mp720-bar .mp690-badge.mp816-mini,
-html body #mp619BuildPager>.mp721-bar .mp690-badge.mp816-mini,
-html body #mp722GrowPager>.mp722-bar .mp690-badge.mp816-mini,
-html body #mp622Easy>.mp690-brandbar .mp690-badge.mp816-mini,
-html body #mp594Mentor>.mp690-brandbar .mp690-badge.mp816-mini,
-html body #mp592Income>.mp690-brandbar .mp690-badge.mp816-mini,
-html body #mp617Talk>.mp690-brandbar .mp690-badge.mp816-mini{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 20px!important;width:20px!important;height:20px!important;min-width:20px!important;max-width:20px!important;
-  border-radius:5px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
-  background:#FFFFFF!important;background-image:none!important;color:#064637!important;
-  border:1.5px solid #064637!important;box-shadow:none!important;overflow:hidden!important;--mp606-size:22px!important;
-}
-html body main>.mp720-bar .mp690-badge.mp816-mini .mp606Glyph,
-html body #mp619BuildPager>.mp721-bar .mp690-badge.mp816-mini .mp606Glyph,
-html body #mp722GrowPager>.mp722-bar .mp690-badge.mp816-mini .mp606Glyph,
-html body #mp622Easy>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph,
-html body #mp594Mentor>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph,
-html body #mp592Income>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph,
-html body #mp617Talk>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph{
-  font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;font-weight:900!important;
-  line-height:1!important;letter-spacing:-.03em!important;color:#064637!important;
-}
-html body main>.mp720-bar .mp690-badge.mp816-mini .mp606Glyph sup,
-html body #mp619BuildPager>.mp721-bar .mp690-badge.mp816-mini .mp606Glyph sup,
-html body #mp722GrowPager>.mp722-bar .mp690-badge.mp816-mini .mp606Glyph sup,
-html body #mp622Easy>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup,
-html body #mp594Mentor>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup,
-html body #mp592Income>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup,
-html body #mp617Talk>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup{
-  position:relative!important;top:-.42em!important;font-size:.62em!important;font-weight:900!important;
-  line-height:1!important;color:#064637!important;margin:0 0 0 .02em!important;
+html body main>.mp720-bar .mp690-badge.mp816-logo,
+html body #mp619BuildPager>.mp721-bar .mp690-badge.mp816-logo,
+html body #mp722GrowPager>.mp722-bar .mp690-badge.mp816-logo,
+html body #mp622Easy>.mp690-brandbar .mp690-badge.mp816-logo,
+html body #mp594Mentor>.mp690-brandbar .mp690-badge.mp816-logo,
+html body #mp592Income>.mp690-brandbar .mp690-badge.mp816-logo,
+html body #mp617Talk>.mp690-brandbar .mp690-badge.mp816-logo{
+  display:block!important;flex:0 0 24px!important;width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;
+  border-radius:6px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border:0!important;background:#FFFFFF!important;object-fit:contain!important;box-shadow:none!important;overflow:hidden!important;
 }
 
 /* 불리다 메인 5개 메뉴 리스트 구분선(1px #EEF2F0) 제거 */

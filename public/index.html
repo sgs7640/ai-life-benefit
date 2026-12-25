@@ -5408,4 +5408,95 @@ html body #panels > #mp592Income table.mp592cashTable{border:0!important;margin:
 html body #panels > #mp592Income table.mp592cashTable th,
 html body #panels > #mp592Income table.mp592cashTable td{border-bottom:0!important}
 </style>
+<style id="mp825-talk-borderless-css">
+/* 2026-12-25: 머니톡톡 — 외곽선·그림자 최소화 + 여백 압축 (f9cdeed 상세 화면과 같은 순백·무테두리 톤)
+   - 기능·문구·DOM·moneytalk.json·localStorage 로직은 건드리지 않고 스타일만 덮어쓴다.
+   - 상단 M+ 브랜드 바(y=10)·머니톡톡 제목 헤드 규격은 유지하고, 좌우 여백만 14→6px로 줄인다. */
+
+/* 1. 좌우 여백 최소화: 패널 안쪽 좌우 14→6px (390: 콘텐츠 x=16 w=358 / 360: x=16 w=328) */
+html body #mp617Talk{padding-left:6px!important;padding-right:6px!important;padding-bottom:6px!important}
+html body #mp617Talk>.mp690-brandbar{margin-left:-6px!important;margin-right:-6px!important;width:calc(100% + 12px)!important}
+html body #mp617Talk .mp617-talk-head{margin-left:-6px!important;margin-right:-6px!important;margin-bottom:2px!important}
+
+/* 2. 오늘 거장의 한 마디(시돈시 안내): 연녹색 테두리 박스 → 아주 연한 flat 바탕, 내부 필은 무테두리 */
+html body #mp617Talk>.mp540-guide{
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  margin:0 0 3px!important;padding:1px 8px!important;gap:5px!important;
+  background:#F7FAF8!important;border:0!important;border-radius:11px!important;box-shadow:none!important;
+}
+html body #mp617Talk>.mp540-guide img{width:28px!important;height:32px!important;min-width:28px!important}
+html body #mp617Talk>.mp540-guide p{
+  margin-left:4px!important;padding:4px 10px!important;
+  background:#EEF5F1!important;border:0!important;color:#07543F!important;
+  font-size:12.5px!important;font-weight:750!important;
+}
+html body #mp617Talk>.mp540-guide p::before,
+html body #mp617Talk>.mp540-guide p::after{content:none!important;border:0!important}
+
+/* 3. 비전문가 3주 앱 제작기 카드: 테두리·그림자 제거, 여백 축소 */
+html body #mp617Talk #mp814TalkFeature{
+  margin:0!important;padding:3px 2px!important;
+  border:0!important;border-radius:10px!important;box-shadow:none!important;background:#FFFFFF!important;
+}
+
+/* 4. 이달의 호기심 · 추천 영상 섹션 머리: 간격 축소 */
+html body #mp617Talk .mp811-block{margin:4px 0 0!important;gap:5px!important}
+html body #mp617Talk .mp811-sec-head{margin:0 0 3px!important}
+html body #mp617Talk .mp811-sec-head h3{line-height:1.2!important}
+
+/* 5. 이달의 호기심 아코디언: 바깥 래퍼·항목 테두리 삭제, 순백 바탕, 항목 간 2px */
+html body #panels #mp617Talk .mp811-curi{border:0!important;border-radius:0!important;box-shadow:none!important;gap:2px!important}
+html body #panels #mp617Talk .mp811-curi details{border:0!important;border-radius:10px!important;box-shadow:none!important;background:#FFFFFF!important}
+html body #panels #mp617Talk .mp811-curi summary{padding:4px 8px!important;min-height:40px!important}
+html body #panels #mp617Talk .mp811-curi .mp811-curi-body{padding:0 8px 6px 36px!important}
+
+/* 6. 밸런스 질문 박스 + A/B 버튼: 테두리·그림자 삭제, 미선택 #F7F9F8 flat / 선택 #EEF6F1 */
+html body #mp617Talk .mp811-bal{
+  border:0!important;border-radius:12px!important;box-shadow:none!important;
+  background:#FFFFFF!important;padding:2px 0 0!important;
+}
+html body #mp617Talk .mp811-bal-q{margin:0 0 4px!important}
+html body #mp617Talk .mp811-bal-opts{gap:3px!important}
+html body #mp617Talk .mp811-bal-opts button{
+  border:0!important;box-shadow:none!important;border-radius:10px!important;
+  background:#F7F9F8!important;padding:5px 10px!important;min-height:42px!important;
+}
+html body #mp617Talk .mp811-bal-opts button[aria-pressed="true"]{
+  border:0!important;box-shadow:none!important;background:#EEF6F1!important;
+}
+html body #mp617Talk .mp811-bal-res{margin:4px 0 0!important}
+html body #mp617Talk .mp811-bal-note{margin:1px 0 0!important}
+
+/* 7. 추천 짧은 영상: 테두리·그림자 삭제, 풀폭에 가까운 여백 */
+html body #mp617Talk .mp811-vids{gap:4px!important}
+html body #panels #mp617Talk a.mp811-vid{
+  border:0!important;border-radius:10px!important;box-shadow:none!important;
+  background:#FFFFFF!important;padding:4px 2px!important;min-height:56px!important;
+}
+html body #mp617Talk .mp811-note{margin:4px 0 0!important}
+
+/* 8. 아래쪽 오늘의 투신철학·경제학습도 같은 무테두리 톤 + 간격 축소 (구분선 삭제) */
+html body #panels #mp617Talk .mp617-philosophy{
+  margin-top:4px!important;padding:7px 8px!important;
+  border:0!important;border-radius:12px!important;box-shadow:none!important;background:#F8FBF8!important;
+}
+html body #mp617Talk .mp617-quote-top{margin:5px 0!important}
+html body #mp617Talk .mp617-quote-top button{height:32px!important}
+html body #mp617Talk #mp617Source{margin-top:4px!important}
+html body #mp617Talk #mp617QuoteBody>div,
+html body #mp617Talk .mp617More>div{border-top:0!important;padding-top:3px!important}
+html body #mp617Talk .mp617-learn{margin-top:6px!important}
+html body #mp617Talk .mp617-learn h3{font-size:16px!important;font-weight:900!important;color:#084d3c!important;letter-spacing:-.02em!important;line-height:1.2!important}
+html body #mp617Talk #mp617EduMenu{gap:4px!important;margin:4px 0!important}
+html body #mp617Talk #mp617EduMenu button{min-height:48px!important;padding:7px 12px!important;border:0!important;border-radius:10px!important;box-shadow:none!important}
+html body #mp617Talk .mp617-learn-actions{margin-top:4px!important;gap:4px!important}
+html body #mp617Talk .mp617-learn-actions button{border:0!important;box-shadow:none!important;padding:6px!important}
+
+/* 9. 하단 ‹ 쉬운 AI+ 페이저(머니톡톡일 때만): 테두리·그림자 제거, 연한 flat 바탕 */
+html body.detail-page:has(#mp617Talk:not([hidden])) #mp819MainPager.mp819pager{
+  border:0!important;box-shadow:none!important;background:#F7FAF8!important;padding:4px!important;min-height:40px!important;
+}
+html body.detail-page:has(#mp617Talk:not([hidden])) #mp819MainPager.mp819pager>button{border:0!important;background:#EEF5F1!important;box-shadow:none!important}
+html body.detail-page:has(#mp617Talk:not([hidden])) #mp819MainPager.mp819pager>button[data-nav="next"]{background:#E7F3EC!important}
+</style>
 </body></html>

@@ -60,3 +60,17 @@ output.write_text(
 )
 
 print(f"SUCCESS: {len(all_data)} benefits saved")
+
+# 머플뉴스 최신 뉴스 RSS 갱신 — public/news.json(articles 보존 + items/updatedAt/sources/deadlines)
+# 별도 워크플로 수정 없이 이 빌드 단계에서 함께 실행된다. 뉴스 수집이 실패해도 배포는 계속한다.
+try:
+    import pathlib
+    import subprocess
+    import sys
+
+    news_script = pathlib.Path(__file__).resolve().parent / "fetch_news.py"
+    result = subprocess.run([sys.executable, str(news_script)], timeout=420)
+    if result.returncode != 0:
+        print(f"WARN: fetch_news.py exited with {result.returncode}; keeping existing news.json")
+except Exception as exc:  # noqa: BLE001
+    print(f"WARN: news fetch skipped: {exc}")

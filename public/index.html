@@ -324,8 +324,142 @@ async function search(){const token=++seq,q=$('usQuery').value;const publicData=
 for(const c of cats){const b=button(c,()=>{category=c;for(const x of $('usCats').children)x.setAttribute('aria-pressed',String(x===b));search()});b.setAttribute('aria-pressed',String(c===category));$('usCats').append(b)}for(const q of ['청년 월세','장애인','고금리 예금','주유비','연금 절세','ETF'])$('usHints').append(button(q,()=>{$('usQuery').value=q;category='전체';for(const x of $('usCats').children)x.setAttribute('aria-pressed',String(x.textContent==='전체'));search()}));$('usForm').onsubmit=e=>{e.preventDefault();search()};$('usMore').onclick=draw;const b=document.querySelector('.bottom [data-tab="search"]');b.onclick=()=>{document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);sub.hidden=true;show('unifiedSearch');tab('search');search();$('usQuery').focus({preventScroll:true})};
 })();</script><script>
 (()=>{const a=document.getElementById('asset'),b=document.getElementById('goalEdit');if(!a||!b)return;b.setAttribute('aria-controls','asset');const sync=()=>{b.setAttribute('aria-expanded',String(!a.hidden));b.setAttribute('aria-label',a.hidden?'미래자산 설계: 상세 분석 펼치기':'미래자산 설계: 상세 분석 접기')};new MutationObserver(sync).observe(a,{attributes:true,attributeFilter:['hidden']});a.hidden=true;sync()})();
-</script><script>(()=>{const seed={"schemaVersion": 1, "articles": [{"id": "benefits-start", "category": "맞춤복지", "title": "놓치기 쉬운 정부지원 혜택 찾기", "summary": "지원 대상부터 신청까지 확인하는 방법", "sources": [["정부24", "https://www.gov.kr/"], ["복지로", "https://www.bokjiro.go.kr/"]], "slides": [["나에게 맞는 혜택", "지원금은 신청해야 받을 수 있는 경우가 많습니다."], ["내 조건 정리", "나이, 거주지, 가구원, 소득과 재산을 확인하세요."], ["공식 서비스 검색", "정부24와 복지로에서 지원사업을 검색하세요."], ["신청 조건 확인", "모집 기간, 소득 기준, 필요 서류를 해당 공고에서 확인하세요."], ["오늘 할 일", "관심 사업을 저장하고 신청 기한을 기록하세요. 자동 지급이나 수급 자격을 보장하지 않습니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}, {"id": "saving-20", "category": "미래자산", "title": "매월 20만원이 만드는 미래자산", "summary": "20년 동안 꾸준히 모으면 얼마나 될까요?", "sources": [], "slides": [["작은 절약의 시작", "매월 20만원을 20년간 모으는 가상의 사례입니다."], ["원금은 4,800만원", "20만원 × 12개월 × 20년 = 4,800만원"], ["연 3% 가정", "월말 납입, 월복리 가정 시 약 6,566만원입니다."], ["연 5% 가정", "같은 조건에서 약 8,221만원입니다. 수익률은 보장되지 않습니다."], ["나의 목표 설정", "머니플러스에서 금액과 기간을 바꿔 보세요. 세금·수수료 제외, 연이율을 12로 나눈 월복리 예시입니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}, {"id": "etf-compare", "category": "투자정보", "title": "S&P500과 QQQ 무엇이 다를까?", "summary": "대표 지수와 ETF의 차이를 이해하기", "sources": [["S&P Dow Jones Indices", "https://www.spglobal.com/spdji/"], ["Invesco QQQ", "https://www.invesco.com/qqq-etf/en/home.html"]], "slides": [["지수와 ETF", "S&P500은 지수이며 QQQ는 나스닥100 지수를 추종하는 ETF입니다."], ["S&P500", "미국 대형 기업 중심의 지수로 여러 업종에 분산됩니다."], ["QQQ", "나스닥 상장 대형 비금융 기업 중심이며 기술·성장주 비중이 높을 수 있습니다."], ["중복과 위험", "두 상품군에는 같은 기업이 포함될 수 있습니다. 주가 하락과 환율 위험을 고려하세요."], ["비교할 항목", "추종 지수, 비용, 구성 종목, 계좌별 투자 가능 여부를 확인하세요. 특정 상품 매수 권유가 아닙니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}]};let data=seed.articles,cat='전체',current=null,idx=0;const colors={'맞춤복지':'#2563eb','생활비 절약':'#047857','금융·저축':'#92400e','투자정보':'#6d28d9','생활 꿀팁':'#0e7490','미래자산':'#047857'};const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=fn;return b};const old=document.querySelector('.money-news');const hub=el('div');hub.id='mpNewsHome';old.replaceWith(hub);const page=el('section');page.id='mpNewsPage';page.hidden=true;document.querySelector('#panels').append(page);const sorted=()=>data.filter(a=>a.status==='published'&&a.date<=new Date(Date.now()+32400000).toISOString().slice(0,10)).sort((a,b)=>b.date.localeCompare(a.date));function item(a){const b=btn('',()=>open(a));b.className='mp-item';const thumb=el('div','','mp-thumb');thumb.style.background=colors[a.category]||'#2563eb';thumb.append(el('b','M+'),el('span',a.category));const copy=el('div','','mp-copy');copy.append(el('strong',a.title),el('small',a.summary),el('small',a.date+' · '+a.slides.length+'장'));b.append(thumb,copy,el('span','›'));return b}function homeNews(){hub.replaceChildren();hub.hidden=true;let tile=document.getElementById('latestMpNews');if(!tile){tile=btn('',()=>open());tile.id='latestMpNews';const cta=document.getElementById('goalEdit'),row=el('div','','mp-cta-pair');cta.before(row);row.append(cta,tile)}const a=sorted()[0],group=a?.category==='투자정보'?'불리다':['금융·저축','미래자산'].includes(a?.category)?'모으다':'아끼다';tile.style.background={'아끼다':'#2563eb','모으다':'#047857','불리다':'#7c3aed'}[group];tile.replaceChildren(el('small','▤ 머플뉴스 · '+group),el('strong',((a?.id==='benefits-start'||a?.title==='놓치기 쉬운 정부지원 혜택 찾기')?'정부지원혜택 찾기':(a?.title||'머니플러스 소식'))+' ›'));if(a?.date){const age=(Date.parse(new Date(Date.now()+32400000).toISOString().slice(0,10))-Date.parse(a.date))/86400000;if(age>=0&&age<7){const badge=el('span','NEW','mp541-new');tile.firstChild.append(badge)}}tile.onclick=()=>open(a);}
-function open(a){current=a||null;idx=0;cat='전체';document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);show(page.id);tab('news');render()}function render(){page.replaceChildren();const head=el('div','','mp-head');const back=btn('처음화면',()=>{current=null;idx=0;cat='전체';document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home();window.scrollTo({top:0,behavior:'instant'});});back.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>');head.append(el('h2',current?'카드뉴스 상세보기':'머플뉴스'));if(current)head.append(btn('소식 목록',()=>open()));page.append(head);if(!current){const filters=el('div','','mp-filters');for(const c of ['전체',...Object.keys(colors)]){const b=btn(c,()=>{cat=c;render()});b.setAttribute('aria-pressed',String(cat===c));filters.append(b)}page.append(filters);const list=el('div','','mp-list');const rows=sorted().filter(a=>cat==='전체'||a.category===cat);rows.forEach(a=>list.append(item(a)));if(!rows.length)list.append(el('p','아직 게시된 소식이 없습니다.'));page.append(list);return}const a=current,slide=el('article','','mp-slide');slide.style.background=colors[a.category]||'#2563eb';slide.append(el('strong','M+  AI MONEY PLUS · '+a.category),el('h3',idx===0?a.title:a.slides[idx][0]),el('p',a.slides[idx][1]),el('footer','오늘의 절약, 내일의 자산 · '+(idx+1)+' / '+a.slides.length));const mascot=document.createElement('img');mascot.className='mp540-slide-mascot';mascot.alt='시돈시';mascot.src=window.mp540Poses?.[idx===0?'wave':idx===a.slides.length-1?'goodbye':'news']||'';slide.insertBefore(mascot,slide.lastElementChild);const controls=el('div','','mp-controls');const prev=btn('‹ 이전',()=>{idx--;render()}),next=btn('다음 ›',()=>{idx++;render()});prev.disabled=idx===0;next.disabled=idx===a.slides.length-1;controls.append(prev,el('strong',(idx+1)+' / '+a.slides.length),next);let start=0;slide.addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});slide.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45){idx=Math.max(0,Math.min(a.slides.length-1,idx+(d<0?1:-1)));render()}},{passive:true});page.append(slide,controls,el('p',a.date+' · '+a.type));const sources=el('div','','mp-sources');sources.append(el('strong',a.sources.length?'공식 참고 사이트':'계산 가정 및 안내'));for(const [name,url] of a.sources){try{const u=new URL(url);if(u.protocol!=='https:')continue;const link=el('a',name+' ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}catch{}}if(!a.sources.length)sources.append(el('p','월말 납입, 월복리, 세금 및 비용 제외. 실제 수익률은 달라질 수 있습니다.'));page.append(sources)}document.querySelector('.bottom [data-tab="news"]').onclick=()=>open();homeNews();fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(d.schemaVersion!==1||!Array.isArray(d.articles))return;const valid=d.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.date==='string'&&typeof a.category==='string'&&Array.isArray(a.sources)&&Array.isArray(a.slides)&&a.slides.length&&a.slides.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string')));if(valid.length!==d.articles.length)return;data=valid;homeNews();if(!page.hidden&&!current)render()}).catch(()=>{});})();</script><script>
+</script><script>(()=>{const seed={"schemaVersion": 1, "articles": [{"id": "benefits-start", "category": "맞춤복지", "title": "놓치기 쉬운 정부지원 혜택 찾기", "summary": "지원 대상부터 신청까지 확인하는 방법", "sources": [["정부24", "https://www.gov.kr/"], ["복지로", "https://www.bokjiro.go.kr/"]], "slides": [["나에게 맞는 혜택", "지원금은 신청해야 받을 수 있는 경우가 많습니다."], ["내 조건 정리", "나이, 거주지, 가구원, 소득과 재산을 확인하세요."], ["공식 서비스 검색", "정부24와 복지로에서 지원사업을 검색하세요."], ["신청 조건 확인", "모집 기간, 소득 기준, 필요 서류를 해당 공고에서 확인하세요."], ["오늘 할 일", "관심 사업을 저장하고 신청 기한을 기록하세요. 자동 지급이나 수급 자격을 보장하지 않습니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}, {"id": "saving-20", "category": "미래자산", "title": "매월 20만원이 만드는 미래자산", "summary": "20년 동안 꾸준히 모으면 얼마나 될까요?", "sources": [], "slides": [["작은 절약의 시작", "매월 20만원을 20년간 모으는 가상의 사례입니다."], ["원금은 4,800만원", "20만원 × 12개월 × 20년 = 4,800만원"], ["연 3% 가정", "월말 납입, 월복리 가정 시 약 6,566만원입니다."], ["연 5% 가정", "같은 조건에서 약 8,221만원입니다. 수익률은 보장되지 않습니다."], ["나의 목표 설정", "머니플러스에서 금액과 기간을 바꿔 보세요. 세금·수수료 제외, 연이율을 12로 나눈 월복리 예시입니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}, {"id": "etf-compare", "category": "투자정보", "title": "S&P500과 QQQ 무엇이 다를까?", "summary": "대표 지수와 ETF의 차이를 이해하기", "sources": [["S&P Dow Jones Indices", "https://www.spglobal.com/spdji/"], ["Invesco QQQ", "https://www.invesco.com/qqq-etf/en/home.html"]], "slides": [["지수와 ETF", "S&P500은 지수이며 QQQ는 나스닥100 지수를 추종하는 ETF입니다."], ["S&P500", "미국 대형 기업 중심의 지수로 여러 업종에 분산됩니다."], ["QQQ", "나스닥 상장 대형 비금융 기업 중심이며 기술·성장주 비중이 높을 수 있습니다."], ["중복과 위험", "두 상품군에는 같은 기업이 포함될 수 있습니다. 주가 하락과 환율 위험을 고려하세요."], ["비교할 항목", "추종 지수, 비용, 구성 종목, 계좌별 투자 가능 여부를 확인하세요. 특정 상품 매수 권유가 아닙니다."]], "date": "2026-12-10", "status": "published", "type": "교육 콘텐츠"}]};let data=seed.articles,cat='전체',current=null,idx=0;const NEWS_LIMIT=9;let newsItems=[],newsUpdatedAt='',newsSources=[],deadlines=[],newsShowAll=false,termsOpen={},termIndex=new Date(Date.now()+32400000).getUTCDate()-1,bookmarks=[];const BM_KEY='mpNewsBookmarksV1';try{const b=JSON.parse(localStorage.getItem(BM_KEY)||'[]');if(Array.isArray(b))bookmarks=b.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.link==='string'&&/^https?:\/\//.test(x.link)&&typeof x.category==='string').slice(0,100)}catch(e){}const colors={'맞춤복지':'#2563eb','생활비 절약':'#047857','금융·저축':'#92400e','투자정보':'#6d28d9','생활 꿀팁':'#0e7490','미래자산':'#047857'};const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=fn;return b};const old=document.querySelector('.money-news');const hub=el('div');hub.id='mpNewsHome';old.replaceWith(hub);const page=el('section');page.id='mpNewsPage';page.hidden=true;document.querySelector('#panels').append(page);const sorted=()=>data.filter(a=>a.status==='published'&&a.date<=new Date(Date.now()+32400000).toISOString().slice(0,10)).sort((a,b)=>b.date.localeCompare(a.date));function item(a){const b=btn('',()=>open(a));b.className='mp-item';const thumb=el('div','','mp-thumb');thumb.style.background=colors[a.category]||'#2563eb';thumb.append(el('b','M+'),el('span',a.category));const copy=el('div','','mp-copy');copy.append(el('strong',a.title),el('small',a.summary),el('small',a.date+' · '+a.slides.length+'장'));b.append(thumb,copy,el('span','›'));return b}function homeNews(){hub.replaceChildren();hub.hidden=true;let tile=document.getElementById('latestMpNews');if(!tile){tile=btn('',()=>open());tile.id='latestMpNews';const cta=document.getElementById('goalEdit'),row=el('div','','mp-cta-pair');cta.before(row);row.append(cta,tile)}const a=sorted()[0],group=a?.category==='투자정보'?'불리다':['금융·저축','미래자산'].includes(a?.category)?'모으다':'아끼다';tile.style.background={'아끼다':'#2563eb','모으다':'#047857','불리다':'#7c3aed'}[group];tile.replaceChildren(el('small','▤ 머플뉴스 · '+group),el('strong',((a?.id==='benefits-start'||a?.title==='놓치기 쉬운 정부지원 혜택 찾기')?'정부지원혜택 찾기':(a?.title||'머니플러스 소식'))+' ›'));if(a?.date){const age=(Date.parse(new Date(Date.now()+32400000).toISOString().slice(0,10))-Date.parse(a.date))/86400000;if(age>=0&&age<7){const badge=el('span','NEW','mp541-new');tile.firstChild.append(badge)}}tile.onclick=()=>open(a);}
+const TERMS=[
+{t:'금리',k:'금리',d:'돈을 맡기거나 빌릴 때 붙는 이자의 비율이에요.'},
+{t:'기준금리',k:'기준금리',d:'한국은행이 정하는 대표 금리로, 예·적금·대출 금리의 바탕이 돼요.'},
+{t:'ETF',k:'etf',d:'주식처럼 사고팔 수 있는, 여러 종목을 한 바구니에 담은 펀드예요.'},
+{t:'CPI',k:'cpi',d:'소비자물가지수. 장바구니 물가가 얼마나 올랐는지 보여줘요.'},
+{t:'ISA',k:'isa',d:'세금 혜택을 주는 개인 종합자산관리계좌예요.'},
+{t:'IRP',k:'irp',d:'퇴직금과 여윳돈을 넣어 노후까지 굴리는 개인형 퇴직연금이에요.'},
+{t:'연말정산',k:'연말정산',d:'1년간 낸 세금과 낼 세금을 정산해 돌려받거나 더 내는 절차예요.'},
+{t:'세액공제',k:'세액공제',d:'내야 할 세금에서 정해진 금액을 바로 빼주는 혜택이에요.'},
+{t:'S&P500',k:'s&p500',d:'미국 대표 대형기업 500곳의 주가를 담은 지수예요.'},
+{t:'QQQ',k:'qqq',d:'미국 나스닥100 지수를 따라가는 ETF예요.'},
+{t:'배당',k:'배당',d:'회사가 번 이익의 일부를 주주에게 나눠 주는 돈이에요.'},
+{t:'청약',k:'청약',d:'아파트 분양 등에 신청할 수 있는 자격을 미리 넣어두는 제도예요.'},
+{t:'지역화폐',k:'지역화폐',d:'그 지역에서만 쓰는 상품권·카드로, 할인 혜택이 있는 경우가 많아요.'},
+{t:'환율',k:'환율',d:'우리 돈과 외국 돈을 바꾸는 비율이에요.'},
+{t:'인플레이션',k:'인플레이션',d:'물가가 계속 올라 같은 돈으로 살 수 있는 것이 줄어드는 현상이에요.'},
+{t:'복리',k:'복리',d:'이자에 이자가 다시 붙어 불어나는 계산 방식이에요.'},
+{t:'DSR',k:'dsr',d:'소득 대비 1년간 갚아야 할 대출 원리금 비율이에요.'},
+{t:'LTV',k:'ltv',d:'집값 대비 빌릴 수 있는 대출 한도 비율이에요.'},
+{t:'국채',k:'국채',d:'정부가 돈을 빌리며 발행하는 채권이에요.'},
+{t:'예금자보호',k:'예금자보호',d:'은행이 망해도 1인당 5천만 원까지 돌려받을 수 있는 제도예요.'},
+{t:'퇴직연금',k:'퇴직연금',d:'회사가 퇴직금을 맡겨 굴리고, 퇴직할 때 받는 연금이에요.'},
+{t:'공모주',k:'공모주',d:'새로 상장하는 회사가 처음 일반에 파는 주식이에요.'},
+{t:'레버리지',k:'레버리지',d:'빌린 돈이나 파생상품으로 수익과 손실을 함께 키우는 방식이에요.'}
+];
+const TERMS_SORTED=[...TERMS].sort((a,b)=>b.k.length-a.k.length);
+const p2=n=>String(n).padStart(2,'0');
+const kstDay=()=>{const k=new Date(Date.now()+32400000);return k.getUTCFullYear()+'-'+p2(k.getUTCMonth()+1)+'-'+p2(k.getUTCDate())};
+const fmtKst=iso=>{const d=new Date(iso);if(isNaN(d.getTime()))return '';const k=new Date(d.getTime()+32400000);return k.getUTCFullYear()+'-'+p2(k.getUTCMonth()+1)+'-'+p2(k.getUTCDate())+' '+p2(k.getUTCHours())+':'+p2(k.getUTCMinutes())};
+const fmtDay=iso=>{const d=new Date(iso);if(isNaN(d.getTime()))return '';const k=new Date(d.getTime()+32400000);return k.getUTCFullYear()+'-'+p2(k.getUTCMonth()+1)+'-'+p2(k.getUTCDate())};
+const dlLeft=dl=>{const a=Date.parse(kstDay()+'T00:00:00Z'),b=Date.parse(String(dl).slice(0,10)+'T00:00:00Z');if(isNaN(b))return null;return Math.round((b-a)/86400000)};
+const isSaved=id=>bookmarks.some(b=>b.id===id);
+const saveBookmarks=()=>{try{localStorage.setItem(BM_KEY,JSON.stringify(bookmarks.slice(0,100)))}catch(e){}};
+const toggleSave=n=>{if(isSaved(n.id))bookmarks=bookmarks.filter(b=>b.id!==n.id);else bookmarks.push({id:n.id,category:n.category,title:n.title,publisher:n.publisher,publishedAt:n.publishedAt,link:n.link,summary:n.summary||''});saveBookmarks();render()};
+const termsIn=n=>{const txt=(n.title+' '+(n.summary||'')).toLowerCase();const hits=[],used=[];for(const tm of TERMS_SORTED){const k=tm.k.toLowerCase();let s0=-1,e0=-1;if(/^[a-z0-9&]+$/.test(k)){const m=new RegExp('(^|[^a-z0-9])'+k.replace(/&/g,'\\&')+'(?![a-z0-9])').exec(txt);if(m){s0=m.index+m[1].length;e0=s0+k.length}}else{s0=txt.indexOf(k);if(s0>=0)e0=s0+k.length}if(s0<0)continue;if(used.some(u=>s0<u[1]&&e0>u[0]))continue;used.push([s0,e0]);hits.push(tm.t);if(hits.length>=2)break}return hits};
+const SHORTCUTS={
+'맞춤복지':['AI 맞춤 혜택',()=>{home();document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);show('mp619AI',false);tab('home');window.scrollTo({top:0,behavior:'instant'})}],
+'생활비 절약':['생활물가정보',()=>{home();document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);show('goods',false);tab('home');window.scrollTo({top:0,behavior:'instant'})}],
+'금융·저축':['모으다',()=>{home();const t=document.querySelector('#nav [data-core="build"]');if(t)t.click();window.scrollTo({top:0,behavior:'instant'})}],
+'투자정보':['불리다',()=>{home();const t=document.querySelector('#nav [data-core="grow"]');if(t)t.click();window.scrollTo({top:0,behavior:'instant'})}],
+'생활 꿀팁':['머니톡톡',()=>{if(typeof window.mp617OpenTalk==='function')window.mp617OpenTalk();else{const b=document.querySelector('.bottom button[data-tab="talk"]');if(b)b.click()}}],
+'미래자산':['투자의 신+',()=>{home();const t=document.querySelector('#mp595MentorTile');if(t)t.click();window.scrollTo({top:0,behavior:'instant'})}]
+};
+const upcomingDeadlines=()=>deadlines.map(d=>{const n=dlLeft(d.deadline);return n==null||n<0?null:{d,n}}).filter(Boolean).sort((a,b)=>a.n-b.n).slice(0,5);
+function liveItem(n){
+ const art=el('article','','mp-live-item');art.dataset.id=n.id;
+ const a=el('a','','mp-live-link');a.href=n.link;a.target='_blank';a.rel='noopener noreferrer';
+ const meta=el('div','','mp-live-meta');
+ const badge=el('span',n.category,'mp-live-badge');badge.style.setProperty('--c',colors[n.category]||'#2563eb');
+ meta.append(badge,el('small',n.publisher+' · '+fmtDay(n.publishedAt),'mp-live-date'));
+ a.append(meta,el('strong',n.title,'mp-live-title'));
+ if(n.summary)a.append(el('p',n.summary,'mp-live-sum'));
+ art.append(a);
+ const ts=termsIn(n);
+ if(ts.length){
+  const tw=el('div','','mp-live-termwrap');
+  for(const t of ts){const on=termsOpen[n.id]===t;const chip=btn('💡 '+t+'란?',()=>{termsOpen[n.id]=on?'':t;render()});chip.className='mp-term-chip';chip.setAttribute('aria-expanded',String(on));tw.append(chip)}
+  art.append(tw);
+  const cur=termsOpen[n.id];const def=cur?TERMS.find(x=>x.t===cur):null;
+  if(def)art.append(el('p','💡 '+def.t+' — '+def.d,'mp-term-def'));
+ }
+ const foot=el('div','','mp-live-foot');
+ const sc=SHORTCUTS[n.category];
+ if(sc){const go=btn(sc[0]+' ›',()=>{try{sc[1]()}catch(e){console.error('shortcut',e)}});go.className='mp-live-go';foot.append(go)}
+ const saved=isSaved(n.id);
+ const bm=btn(saved?'★ 저장됨':'☆ 저장',()=>toggleSave(n));bm.className='mp-live-bm';bm.setAttribute('aria-pressed',String(saved));bm.setAttribute('aria-label',saved?'저장 해제':'기사 저장');
+ foot.append(bm);art.append(foot);
+ return art;
+}
+function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);show(page.id);tab('news');render()}function render(){page.replaceChildren();const head=el('div','','mp-head');const back=btn('처음화면',()=>{current=null;idx=0;cat='전체';newsShowAll=false;document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home();window.scrollTo({top:0,behavior:'instant'});});back.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>');head.append(el('h2',current?'카드뉴스 상세보기':'머플뉴스'));if(current)head.append(btn('소식 목록',()=>{newsShowAll=false;open()}));page.append(head);if(!current){
+ const filters=el('div','','mp-filters');filters.id='mpNewsFilters';
+ for(const c of ['전체','저장한 뉴스',...Object.keys(colors)]){const label=c==='저장한 뉴스'&&bookmarks.length?c+' '+bookmarks.length:c;const b=btn(label,()=>{cat=c;newsShowAll=false;render()});b.setAttribute('aria-pressed',String(cat===c));b.dataset.cat=c;filters.append(b)}
+ page.append(filters);
+ const live=el('div','','mp-live');live.id='mpLiveNews';
+ if(cat==='전체'&&newsItems.length){
+  const picks=[['맞춤복지','복지'],['생활비 절약','생활비'],['투자정보','투자']].map(([c,badge])=>{const n=newsItems.find(x=>x.category===c);return n?{n,badge}:null}).filter(Boolean);
+  if(picks.length===3){
+   const box=el('section','','mp-live-sec');box.id='mpCore3';
+   const h=el('div','','mp-live-sech');h.append(el('strong','오늘의 핵심 3선'),el('small','최신 기사 자동 선정'));
+   box.append(h);
+   const list3=el('div','','mp-core3-list');
+   for(const {n,badge} of picks){const a=el('a','','mp-core3-item');a.href=n.link;a.target='_blank';a.rel='noopener noreferrer';const bg=el('span',badge,'mp-core3-badge');bg.style.setProperty('--c',colors[n.category]||'#2563eb');a.append(bg,el('span',n.title,'mp-core3-title'));list3.append(a)}
+   box.append(list3);live.append(box);
+  }
+ }
+ const dl=upcomingDeadlines();
+ if(cat==='전체'&&dl.length){
+  const box=el('section','','mp-live-sec');box.id='mpDeadlines';
+  const h=el('div','','mp-live-sech');h.append(el('strong','이번 주 놓치면 안 될 일정'),el('small','마감 D-Day 자동 계산'));
+  box.append(h);
+  const row=el('div','','mp-dl-row');row.id='mpDlRow';
+  for(const {d,n} of dl){
+   const isA=!!d.link;const c=el(isA?'a':'div','','mp-dl-item');
+   if(isA){c.href=d.link;c.target='_blank';c.rel='noopener noreferrer'}
+   const badge=el('span',n===0?'D-DAY':'D-'+n,'mp-dl-badge');if(d.kind==='general')badge.classList.add('is-general');
+   const top=el('div','','mp-dl-top');top.append(badge,el('small',String(d.deadline).slice(5).replace('-','.'),'mp-dl-date'));
+   c.append(top,el('strong',d.label,'mp-dl-label'),el('small',d.org||'','mp-dl-org'));
+   row.append(c);
+  }
+  box.append(row);
+  box.append(el('p','기준: 정부24 공공서비스 신청기한 + 소득세법 일반 일정 · 오늘('+kstDay()+') KST 기준','mp-live-note'));
+  live.append(box);
+ }
+ if(cat==='전체'&&TERMS.length){
+  const ti=((termIndex%TERMS.length)+TERMS.length)%TERMS.length;const term=TERMS[ti];
+  const box=el('div','','mp-live-terms1');box.id='mpTermOfDay';
+  box.append(el('span','오늘의 용어','mp-term-k'),el('span',term.t+' — '+term.d,'mp-term-v'));
+  const again=btn('다시 보기 ↻',()=>{termIndex=ti+1;render()});again.className='mp-term-again';again.setAttribute('aria-label','다른 용어 보기');again.id='mpTermAgain';
+  box.append(again);live.append(box);
+ }
+ const pool=cat==='저장한 뉴스'?bookmarks:(cat==='전체'?newsItems:newsItems.filter(n=>n.category===cat));
+ const lh=el('div','','mp-live-sech mp-live-head');
+ lh.append(el('strong','최신 뉴스'));
+ if(cat==='저장한 뉴스')lh.append(el('small',pool.length+'건 저장됨 · 이 기기에 저장'));
+ else if(newsUpdatedAt)lh.append(el('small','업데이트 '+fmtKst(newsUpdatedAt)));
+ live.append(lh);
+ if(cat!=='저장한 뉴스'&&newsSources.length)live.append(el('p','출처: '+newsSources.join(' · ')+' · 원문은 새 탭에서 열립니다','mp-live-src'));
+ if(pool.length){
+  const list=el('div','','mp-live-list');list.id='mpLiveList';
+  const shown=newsShowAll?pool:pool.slice(0,NEWS_LIMIT);
+  for(const n of shown)list.append(liveItem(n));
+  live.append(list);
+  if(pool.length>NEWS_LIMIT){const more=btn(newsShowAll?'접기':('더 보기 · '+(pool.length-shown.length)+'건 더'),()=>{newsShowAll=!newsShowAll;render()});more.className='mp-live-more';more.id='mpLiveMore';live.append(more)}
+ }else{
+  live.append(el('p',cat==='저장한 뉴스'?'저장한 뉴스가 없습니다. 기사 아래 ☆ 저장을 눌러 모아 보세요.':(newsItems.length?'이 카테고리의 최신 뉴스가 아직 없습니다.':'최신 뉴스를 불러오는 중입니다.'),'mp-live-empty'));
+ }
+ page.append(live);
+ const rows=sorted().filter(a=>cat==='전체'||a.category===cat);
+ if(rows.length){
+  const gh=el('div','','mp-live-sech mp-guide-head');gh.id='mpGuideHead';gh.append(el('strong','핵심 가이드'),el('small',rows[0].date+' · M+ 카드뉴스'));
+  page.append(gh);
+  const list=el('div','','mp-list');rows.forEach(a=>list.append(item(a)));page.append(list);
+ }
+ return}
+const a=current,slide=el('article','','mp-slide');slide.style.background=colors[a.category]||'#2563eb';slide.append(el('strong','M+  AI MONEY PLUS · '+a.category),el('h3',idx===0?a.title:a.slides[idx][0]),el('p',a.slides[idx][1]),el('footer','오늘의 절약, 내일의 자산 · '+(idx+1)+' / '+a.slides.length));const mascot=document.createElement('img');mascot.className='mp540-slide-mascot';mascot.alt='시돈시';mascot.src=window.mp540Poses?.[idx===0?'wave':idx===a.slides.length-1?'goodbye':'news']||'';slide.insertBefore(mascot,slide.lastElementChild);const controls=el('div','','mp-controls');const prev=btn('‹ 이전',()=>{idx--;render()}),next=btn('다음 ›',()=>{idx++;render()});prev.disabled=idx===0;next.disabled=idx===a.slides.length-1;controls.append(prev,el('strong',(idx+1)+' / '+a.slides.length),next);let start=0;slide.addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});slide.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45){idx=Math.max(0,Math.min(a.slides.length-1,idx+(d<0?1:-1)));render()}},{passive:true});page.append(slide,controls,el('p',a.date+' · '+a.type));const sources=el('div','','mp-sources');sources.append(el('strong',a.sources.length?'공식 참고 사이트':'계산 가정 및 안내'));for(const [name,url] of a.sources){try{const u=new URL(url);if(u.protocol!=='https:')continue;const link=el('a',name+' ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}catch{}}if(!a.sources.length)sources.append(el('p','월말 납입, 월복리, 세금 및 비용 제외. 실제 수익률은 달라질 수 있습니다.'));page.append(sources)}document.querySelector('.bottom [data-tab="news"]').onclick=()=>open();homeNews();fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(d.schemaVersion!==1||!Array.isArray(d.articles))return;const valid=d.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.date==='string'&&typeof a.category==='string'&&Array.isArray(a.sources)&&Array.isArray(a.slides)&&a.slides.length&&a.slides.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string')));if(valid.length!==d.articles.length)return;data=valid;if(typeof d.updatedAt==='string')newsUpdatedAt=d.updatedAt;newsSources=Array.isArray(d.sources)?d.sources.filter(x=>typeof x==='string').slice(0,6):[];deadlines=Array.isArray(d.deadlines)?d.deadlines.map(x=>x&&typeof x.label==='string'&&typeof x.deadline==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.deadline)?{label:x.label.slice(0,60),org:typeof x.org==='string'?x.org.slice(0,40):'',deadline:x.deadline,link:typeof x.link==='string'&&/^https?:\/\//.test(x.link)?x.link:'',kind:x.kind==='general'?'general':'benefit'}:null).filter(Boolean).slice(0,6):[];if(Array.isArray(d.items))newsItems=d.items.map(n=>n&&typeof n.title==='string'&&typeof n.link==='string'&&/^https?:\/\//.test(n.link)&&typeof n.publishedAt==='string'&&typeof n.publisher==='string'&&typeof n.category==='string'&&Object.prototype.hasOwnProperty.call(colors,n.category)?{id:String(n.id||n.link).slice(0,24),category:n.category,title:n.title.slice(0,180),publisher:n.publisher.slice(0,30),publishedAt:n.publishedAt,link:n.link,summary:typeof n.summary==='string'?n.summary.slice(0,220):''}:null).filter(Boolean).slice(0,60);homeNews();if(!page.hidden&&!current)render()}).catch(()=>{});})();</script><script>
 (()=>{const sel=document.getElementById('portfolioAccount');const wrap=document.createElement('div');wrap.className='account-buttons';const names=['일반계좌','ISA','연금저축','IRP','CMA'],colors=['#2563eb','#047857','#7c3aed','#b45309','#0e7490'];function sync(){[...wrap.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===sel.value)))};[...sel.options].forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.dataset.value=o.value;b.textContent=names[i];b.style.setProperty('--ac',colors[i]);b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));sync()};wrap.append(b)});sel.parentElement.hidden=true;sel.parentElement.after(wrap);sync();sel.addEventListener('change',sync);document.getElementById('assetYears').hidden=true;document.getElementById('applyWeights').hidden=true;
 for(const section of document.querySelectorAll('#panels > section')){if(section.id==='mpNewsPage')continue;let b=section.querySelector('#assetBack');if(!b){b=document.createElement('button');b.type='button';section.prepend(b)}b.classList.add('page-home');b.textContent='⌂ 처음화면';b.onclick=()=>{document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home()}}
 })();
@@ -5811,6 +5945,71 @@ html body #mp622Easy>.mp540-guide p::after{content:none!important;display:none!i
 html body #mp622Easy .mp624-datestamp{
   border:0!important;box-shadow:none!important;
 }
+</style>
+
+<style id="mp830-news-live-css">
+/* 머플뉴스 최신뉴스(RSS) · 오늘의 핵심 3선 · D-Day 일정 · 용어 풀이 · 북마크 · 앱 바로가기 — 순백·무테두리 */
+html body #mpNewsPage>.mp540-guide{border:0!important;box-shadow:none!important;background:#ecfdf5!important}
+html body #mpNewsPage>.mp540-guide p{background:#EEF5F1!important;border:0!important;box-shadow:none!important;margin-left:4px!important}
+html body #mpNewsPage>.mp540-guide p::before,html body #mpNewsPage>.mp540-guide p::after{content:none!important;display:none!important;border:0!important}
+/* 카테고리 필터: 1줄 가로 스크롤 */
+#mpNewsPage .mp-filters{flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;margin:8px 0 2px!important;padding:0 0 3px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+#mpNewsPage .mp-filters::-webkit-scrollbar{display:none}
+#mpNewsPage .mp-filters button{flex:0 0 auto!important;white-space:nowrap!important;min-height:36px!important;padding:6px 13px!important;border-radius:999px!important;font-size:13px!important;font-weight:700!important;border:0!important;box-shadow:none!important;letter-spacing:-.01em}
+#mpNewsPage .mp-filters button[aria-pressed="true"]{background:#3182f6!important;color:#fff!important}
+/* 섹션 공통 */
+#mpLiveNews{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+#mpLiveNews .mp-live-sec{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;background:transparent}
+.mp-live-sech{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+.mp-live-sech strong{font-size:15px;font-weight:800;color:#172b4d;letter-spacing:-.02em}
+.mp-live-sech small{font-size:11px;color:#8a97a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-live-src,.mp-live-note{margin:0;font-size:11px;line-height:1.4;color:#94a3b8;word-break:keep-all}
+/* A. 오늘의 핵심 3선 */
+.mp-core3-list{display:flex;flex-direction:column;gap:2px}
+.mp-core3-item{display:flex;align-items:center;gap:7px;padding:7px 2px;text-decoration:none;color:#172b4d;background:#fff;border:0;border-radius:8px}
+.mp-core3-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;color:#fff;background:var(--c,#3182f6)}
+.mp-core3-title{flex:1;min-width:0;font-size:13.5px;font-weight:650;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* B. D-Day 일정 */
+.mp-dl-row{display:flex;gap:6px;overflow-x:auto;padding:0 0 3px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.mp-dl-row::-webkit-scrollbar{display:none}
+.mp-dl-item{flex:0 0 148px;display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:11px;background:#F7FAF8;border:0;box-shadow:none;text-decoration:none;color:#172b4d;box-sizing:border-box;min-height:74px}
+.mp-dl-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.mp-dl-badge{display:inline-block;padding:1px 6px;border-radius:6px;background:#e8f3ff;color:#1768cf;font-size:11px;font-weight:800;letter-spacing:.01em}
+.mp-dl-badge.is-general{background:#fff3d6;color:#8a5a00}
+.mp-dl-date{font-size:10.5px;color:#94a3b8;font-weight:700}
+.mp-dl-label{font-size:12.5px;font-weight:750;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp-dl-org{font-size:10.5px;color:#7b8a99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* C. 오늘의 용어 */
+.mp-live-terms1{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;background:#F7FAF8;margin:0}
+.mp-term-k{flex:0 0 auto;font-size:11px;font-weight:800;color:#0f766e;background:#E3F4EF;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.mp-term-v{flex:1;min-width:0;font-size:12px;line-height:1.4;color:#334155;word-break:keep-all}
+.mp-term-again{flex:0 0 auto;font-size:11px;font-weight:700;color:#1768cf!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px!important;min-height:0!important;white-space:nowrap}
+/* 최신 뉴스 목록 — 순백 무테두리 행 */
+.mp-live-list{display:flex;flex-direction:column;gap:4px}
+.mp-live-item{display:flex;flex-direction:column;gap:5px;background:#fff;border:0;border-radius:0;box-shadow:none;padding:9px 2px 10px}
+.mp-live-link{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:#172b4d;background:transparent}
+.mp-live-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.mp-live-badge{flex:0 0 auto;display:inline-block;padding:1px 6px;border-radius:6px;font-size:10.5px;font-weight:800;color:var(--c,#2563eb);background:color-mix(in srgb,var(--c,#2563eb) 11%,#ffffff)}
+.mp-live-date{font-size:11.5px;color:#7b8a99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-live-title{display:block;font-size:15.5px;font-weight:750;line-height:1.36;letter-spacing:-.02em;color:#172b4d;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp-live-sum{margin:1px 0 0;font-size:12.5px;line-height:1.42;color:#64748b;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.mp-live-termwrap{display:flex;flex-wrap:wrap;gap:5px}
+.mp-term-chip{font-size:11.5px;font-weight:700;padding:3px 8px!important;min-height:0!important;border-radius:999px!important;background:#EEF5F1!important;color:#0f5e4b!important;border:0!important;box-shadow:none!important}
+.mp-term-chip[aria-expanded="true"]{background:#d9f0e7!important;color:#07543f!important}
+.mp-term-def{margin:0;padding:6px 9px;border-radius:9px;background:#F7FAF8;font-size:12px;line-height:1.45;color:#334155;word-break:keep-all}
+.mp-live-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:1px}
+.mp-live-go{font-size:12px;font-weight:750;padding:4px 9px!important;min-height:0!important;border-radius:8px!important;background:#eef4ff!important;color:#1768cf!important;border:0!important;box-shadow:none!important}
+.mp-live-bm{font-size:12px;font-weight:700;padding:4px 8px!important;min-height:0!important;border-radius:8px!important;background:transparent!important;color:#7b8a99!important;border:0!important;box-shadow:none!important}
+.mp-live-bm[aria-pressed="true"]{color:#b45309!important;background:#fff7e6!important}
+.mp-live-more{align-self:center;margin:2px auto 0;font-size:12.5px;font-weight:750;padding:8px 16px!important;min-height:0!important;border-radius:999px!important;background:#F7FAF8!important;color:#1768cf!important;border:0!important;box-shadow:none!important}
+.mp-live-empty{margin:4px 0;font-size:12.5px;color:#94a3b8}
+/* 핵심 가이드(기존 M+ 카드) 순백 무테두리 */
+.mp-guide-head{margin-top:2px!important;padding-top:10px}
+#mpNewsPage .mp-list{gap:8px!important}
+#mpNewsPage .mp-item{background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:9px 2px!important;gap:12px!important}
+#mpNewsPage .mp-item .mp-thumb{border-radius:10px}
+#mpNewsPage .mp-item .mp-copy strong{font-size:15.5px;line-height:1.35;word-break:keep-all}
+#mpNewsPage .mp-item .mp-copy small{color:#7b8a99}
 </style>
 
 </body></html>

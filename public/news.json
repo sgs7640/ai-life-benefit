@@ -115,5 +115,398 @@
       "status": "published",
       "type": "교육 콘텐츠"
     }
+  ],
+  "updatedAt": "2026-12-26T05:56:55+09:00",
+  "sources": [
+    "연합뉴스 RSS",
+    "경향신문 RSS",
+    "Google 뉴스 검색"
+  ],
+  "publishers": [
+    "MBC 뉴스",
+    "강릉뉴스",
+    "경남신문",
+    "경향신문",
+    "네이버페이 머니스토리",
+    "뉴시스",
+    "매일경제",
+    "머니앤로",
+    "비즈워치",
+    "연합뉴스",
+    "위키트리",
+    "재경일보",
+    "전라매일",
+    "전자신문",
+    "중앙일보",
+    "컨슈머타임스",
+    "톱스타뉴스"
+  ],
+  "items": [
+    {
+      "id": "acfbfb17cb77",
+      "category": "투자정보",
+      "title": "[2026 증시결산·2027 전망] 9,000에서 5,000대로 추락한 코스피, 2027년 어디로 갈까?",
+      "publisher": "강릉뉴스",
+      "publishedAt": "2026-12-26T01:56:52+09:00",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE16VHFOeW1ZeW12RGFuWkhDNlhTbzFjMmVxN2g0MVg1Tl9IRzc4T2J5eXJ2eUNfYWdzQnF5djNxSmYxVGZwX2lvTXpvUnZvTllHd0I4cmpJX0xWTlB6Mjh2WnhjWkMwYUx1OVhaYXFCcw?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "f39198db3eb0",
+      "category": "투자정보",
+      "title": "칩피크설·금리…주가는 앞당겨 반영했다",
+      "publisher": "중앙일보",
+      "publishedAt": "2026-12-26T01:13:23+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RdGpsbEM2MVBYWmdHamNRanVubTl3ejhqMHM0Q2daTU50eTZXWkdqNXZDNHQzMkVYUUpCZzNoelVLVkRfS194bWduaHNzdnJ5eWtnT3JB?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "ad0873c1ee67",
+      "category": "생활 꿀팁",
+      "title": "달걀 껍데기에 물을 담았더니...겨울에 이런 쓰임이 있다니 신기하네요 [위키꿀팁]",
+      "publisher": "위키트리",
+      "publishedAt": "2026-12-25T21:00:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ZOXNSb3ZJRDBMbTV3OTBwX1QtcklianJzWi0yY3NoWWV2U0dZc2M3VDdDR0o1LU5Pc09sY0RhVU5SWVEwTmM4NFhtZ3F1SldQRGdKaU9n?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "dce4700af83a",
+      "category": "미래자산",
+      "title": "월급 200만원 간호사 27억 자산 형성…부토리, 아파트 4채 매수한 재테크 비결은",
+      "publisher": "톱스타뉴스",
+      "publishedAt": "2026-12-25T20:37:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE85QUZrSGlmSFlQM0hyZnpVY2s1SENrbDNIUDhrSTQ0WVZrZHhlRW5yQ20tYzlQSl9XS1RGa0NnTlJmMVlNM0Y3YlVMalpHVmFfQnl2WUFHaXc0TWcxM1dsWnNMTTRubWQ2SFFGTkV2Q0xyUQ?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "6f58487491d9",
+      "category": "맞춤복지",
+      "title": "“최대 70만원 지원해드립니다”…신청 마감까지 6일 남은 에너지바우처",
+      "publisher": "매일경제",
+      "publishedAt": "2026-12-25T20:18:17+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ScUxQMXh1WnRXUzZyWFdobnktTGxPbmVYamp2QTItWFBlRmZ0d3YwYmNmc0djV01LVVgyLWt1UFZTZnk2RFdGb2NNODVLREJzb3V3Zg?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "9d8bbe1d56c5",
+      "category": "미래자산",
+      "title": "공무원연금 수령나이 개편 총정리 퇴직연도별 시기와 공백기 대비법",
+      "publisher": "재경일보",
+      "publishedAt": "2026-12-25T18:39:19+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Tc2p6V25ZaGdkWFNnR245a1o3aDU3Sy1LcXQ0WkdKcXNqNzFBTkpZTHlCaHJMUV9LaFBacTBua2dwcDNnRXVCaXNicw?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "9402782f4c35",
+      "category": "맞춤복지",
+      "title": "강추위 속 난방비 지원‥에너지바우처 신청 31일 마감",
+      "publisher": "MBC 뉴스",
+      "publishedAt": "2026-12-25T18:27:31+09:00",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5IV2YxdHRHNHFjUVFBdnpUb1NZZ1d0eGhCTkpPcFZsLTRNcGtlQUVBLVhpOWR6Qkl0MjgweG1vSkxkdmF4aUZHbzJuRG1sR2JKQjNWbmdtS25qY0tyRmx5OEgtSndWNl9DTkdxMjc3NWhGVkxucU9watIBeEFVX3lxTE1sbXoyLXZSRjItbGRqOG94LXlkU1JKSFhrcTJJRVBiZWFBSmdBejlocnJCeDY0NTJPemFhUXFqMm1acTduTlJXTThjdmF1TmgwN3JZTV9BRlBLSnhmMjJhNnlQcURXWkU5R2M1a04tTExKd3g0X18wNw?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "0c3ec44e0883",
+      "category": "투자정보",
+      "title": "[외환] 원/달러 환율 1,334.1원 보합(15:30 기준가)",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-25T15:44:45+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261225043000002",
+      "summary": ""
+    },
+    {
+      "id": "723be9fb1eec",
+      "category": "생활 꿀팁",
+      "title": "성탄절 전날 목에 음식 걸린 두 살배기, 119 영상통화로 구조",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-25T14:07:58+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261225035500054",
+      "summary": "전남광주 영암군에서 음식물이 목에 걸려 절체절명 위기에 빠졌던 두 살배기 아기가 119종합상황실의 영상통화 지..."
+    },
+    {
+      "id": "98b658b51712",
+      "category": "생활비 절약",
+      "title": "남해 ‘화전’ 할인율 14%에 월 70만원까지 구매",
+      "publisher": "경남신문",
+      "publishedAt": "2026-12-25T13:21:53+09:00",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9xMTUyMTV6b2ZIeXppSkFDYTNiNlBHZFRfdTlPMm5kbDJPcnpZYWN1X0V2clhTQkpmWjZHVnhGY3JTUUQwNzVCd0o5SmlIaWVkLXFzNmQ0TGwzSVQwSmM3QThCUG1IbXZCSWQw?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "a6c92f522678",
+      "category": "생활비 절약",
+      "title": "무주사랑상품권 할인율 내년부터 15%",
+      "publisher": "전라매일",
+      "publishedAt": "2026-12-25T12:31:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5oSXRfRFcyWTBaYlM4bktJc3ZpVExJaUEyek1GZ2FwcVZpYzF4bi00TVEzX2kxOW5uM3lBcVZtNW0tM3RzNTRGbTB2bHdXd2taTnc?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "043b00ce3c1c",
+      "category": "생활비 절약",
+      "title": "도시가스 캐시백 신청 방법 대상 확인 및 난방비 환급 가이드",
+      "publisher": "재경일보",
+      "publishedAt": "2026-12-25T12:17:47+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9hazVRRTFXV3VEa3lYR0M3aUxxWlo4LWdOQTYyZ0JxaWgxaWI5RFMtNmRhck1hdXhYejF3RUwxc0d4RVlzRmVSbzRHRQ?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "23e57891a6c7",
+      "category": "금융·저축",
+      "title": "[미리 보는 2027]금융지주, 이자이익에 '축포'…순익 증가폭은 둔화",
+      "publisher": "비즈워치",
+      "publishedAt": "2026-12-25T12:00:02+09:00",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5UVVlzeGZDZFFydDZRV0pveXlmdlZhYXdTWVlQRkpiQXFQS1R0MTJORGpEWmhrTC04YllRRVB0TzByZGhtcVU2bUxncUlLUTNxSkV3cGYyc0JUekhoMUxDSTdPU0QzOWtQWnNJ?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "dde82c968954",
+      "category": "맞춤복지",
+      "title": "서울시, 올해 장애학생 등 5천902명에 박물관·미술관 관람 지원",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-25T11:15:01+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261225023800004",
+      "summary": "서울시는 올해 장애학생의 박물관·미술관 관람을 지원하는 '서울시와 함께하는 특별한 동행' 사업에 서울 지역 특..."
+    },
+    {
+      "id": "106d4134ff72",
+      "category": "맞춤복지",
+      "title": "서울시복지재단, 고독사 위험 은둔·거부가구 지원지침서 발간",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-25T11:15:01+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261225024100004",
+      "summary": "서울시복지재단은 고독사 위험이 큰 은둔·거부가구를 지원하는 현장 실무자를 위해 '은둔·거부가구 맞춤형 지원 업..."
+    },
+    {
+      "id": "d485f4b29630",
+      "category": "투자정보",
+      "title": "AI 에이전트 주식투자는 내 계좌 불릴까, 증권사 지갑 불릴까",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-25T10:50:00+09:00",
+      "link": "https://www.khan.co.kr/article/202612251050001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+      "summary": "블룸버그통신, 해외 온라인 증권사 분석AI 활용한 투자자, 일반 투자자보다 거래 빈도 50배 높아온라인 증권사만 배불려월가 트레이더. AP연합뉴스해외 증권사들이 개인 투자자의 주식 매매를 돕는 인공지능(AI) 도구를 잇달아 도입하는 가운데 일부 증권사의 AI 이용자 거래 빈도가 비이용자의 최대 50배에 달하는 것으로 나타났다.AI를 활용해 투자자의 거래가 "
+    },
+    {
+      "id": "608c26853348",
+      "category": "생활 꿀팁",
+      "title": "‘이 정도는 돼야 짠테크’, 취업 전에 2천만원 모은 꿀팁 공개",
+      "publisher": "네이버페이 머니스토리",
+      "publishedAt": "2026-12-25T08:49:25+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1JelZnYUR3VjAwZlFDQ2xaMlZhanFqMkdhQmVhWmVpemFFVi1VOEpISmJBZFRDN1NNcE9mb1FnSWVJZ0hLeDNHdmdwSnAxWWRaRlRUSlZPcmE?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "0b71d8f82d2b",
+      "category": "금융·저축",
+      "title": "\"아직 늦지 않았다\"…최대 198만원 돌려받는 연말정산 꿀팁[연말 절세 막차①]",
+      "publisher": "뉴시스",
+      "publishedAt": "2026-12-25T08:00:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBQLW1xZXBuT1BucVFEYU52TVA2RERpcnNleUNnWVpXZGZKYk1EeWx0dTlGMVhyUnRQYmZHSml6THF1Ql9IM1NDVWVSeGExVXR4VmdKREhLTnVYSjd5bnZ1c9IBeEFVX3lxTE01YUl5QkVQVHdkZjhBaG9ockJ1dlVENW9nbmpWUEdXa2JrOTFMTkotRWhEeU5qWjBEdDVnQXM5TmQ1YlNqZ1NoOEV4N05ISVNzTHVVRmpyOWxfRmNIVWRwMTJSUVNpYVVvNFBSRlQwLXR2LTc0Q2taLQ?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "7a683ebec802",
+      "category": "금융·저축",
+      "title": "영세 개인사업자 비은행 대출, 은행 추월…잔액 연체율 8배",
+      "publisher": "머니앤로",
+      "publishedAt": "2026-12-25T06:31:56+09:00",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2d2lxbXhmNXFITEZPMndKYm1Fb0x5RVVRM2ZWTHd5MlVPOHFqTm41NGFTejFIZnhsTV9HeG9QeUVwRXowUlRfTDc2NHc2OU1IOGVpYkdsbktXSHFVM0JNUEZOdjJ4RkY1YW5abA?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "89fb402f7498",
+      "category": "맞춤복지",
+      "title": "공부 잘하는 아이가 AI도 더 쓴다···취약계층과 AI 이용 격차도 커져",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-25T06:00:03+09:00",
+      "link": "https://www.khan.co.kr/article/202612250600031/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+      "summary": "정부의 대국민 인공지능(AI) 서비스 ‘모두의 AI’ 정식 출시 첫날인 지난 15일 서울 종로구 KT플라자 광화문온맞이점에서 시연되는 KT ‘이음큐브’. 연합뉴스학업 성적이 좋은 청소년일수록 챗GPT나 제미나이 같은 생성형 인공지능(AI)을 사용한 비율이 높은 것으로 나타났다. 특히 가정의 경제적 수준보다 학업 성적에 따른 차이가 더 컸다. 사회 전체적으로"
+    },
+    {
+      "id": "f48d2c685ee0",
+      "category": "생활 꿀팁",
+      "title": "“엄마 아빠가 올린 내 사진 지워주세요”…정부, 아동·청소년 개인정보 삭제 지원",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-24T20:36:00+09:00",
+      "link": "https://www.khan.co.kr/article/202612242036005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+      "summary": "‘디지털 잊힐 권리’ 명문화·확대앞으로 부모가 SNS에 올린 자녀의 사진이나 영상 등 개인정보 게시물도 정부의 온라인 게시물 삭제 지원 대상이 된다. 아동·청소년이 온라인에 올린 개인정보 포함 게시물의 삭제를 요청하는 ‘디지털 잊힐 권리’가 법에 명문화된다.개인정보보호위원회는 24일 ‘아동·청소년 개인정보 보호 제도개선 방안’을 발표하고, 부모가 자녀의 사"
+    },
+    {
+      "id": "800f6fafd413",
+      "category": "투자정보",
+      "title": "AI 펀드에 100억달러 SK하닉 ‘통 큰 베팅’",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-24T20:33:00+09:00",
+      "link": "https://www.khan.co.kr/article/202612242033005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+      "summary": "반도체 호황으로 확보한 현금 출자AI 생태계 확대해 미래 동력 확보SK하이닉스가 내년 인공지능(AI)·반도체 펀드에 100억달러(약 13조4000억원)를 출자한다. 메모리 슈퍼사이클로 확보한 막대한 현금으로 AI 분야 미래 성장동력을 발굴하려는 행보로 풀이된다.SK하이닉스는 AI 산업의 장기 성장 참여 및 투자 수익 제고를 위해 AI·반도체 펀드에 100억"
+    },
+    {
+      "id": "e0602fc92915",
+      "category": "투자정보",
+      "title": "내년 1월 국고채 15조5천억원 발행…재정증권은 미발행",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-24T17:29:28+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261224153100002",
+      "summary": "재정경제부는 내년 1월 15조5천억원 규모 국고채를 전문딜러(PD)가 참여하는 경쟁입찰 방식으로 발행한다고 2..."
+    },
+    {
+      "id": "77e7739baee6",
+      "category": "금융·저축",
+      "title": "국고채 금리 대체로 하락…\"미래기금 수급 기대\"(종합)",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-24T17:00:35+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261224142451008",
+      "summary": "24일 국고채 금리가 대체로 하락했다."
+    },
+    {
+      "id": "1b9299377fe7",
+      "category": "생활 꿀팁",
+      "title": "대학생 최다 스크랩 글 10개 중 7개는 '취업 꿀팁'…에브리타임 연말결산",
+      "publisher": "전자신문",
+      "publishedAt": "2026-12-24T16:15:09+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5zSndxUzJNMVNBZ0xZd0RFd0xwZHpReFd2eVR1UklweVg4aGlpWlNqS3c1M1I0TlpjdjVVS3Rsc3pXQjY2Um5Vei1QekE5Zw?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "f97eafa02485",
+      "category": "생활 꿀팁",
+      "title": "농협중앙회, 겨울철 재해 복구에 6천435억원 추가 투입(종합)",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-24T16:01:34+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261224108251030",
+      "summary": "(서울=연합뉴스) 홍국기 김수연 기자 = 농협중앙회는 겨울철 각종 재해로 피해를 본 농업인의 경영 안정과 조속한 영농 정상화를 위해 전국 263..."
+    },
+    {
+      "id": "bc3830fe5746",
+      "category": "미래자산",
+      "title": "'베테랑' 은퇴 연구자 기업에 투입하니…자금 유치하고 매출↑",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-24T15:26:53+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261224114000017",
+      "summary": "정년퇴직한 연구자의 도움을 받은 기업들이 개발자금을 유치하거나 매출을 큰 폭으로 늘리는 등 성과를 거둔 것으로..."
+    },
+    {
+      "id": "24a854b099b2",
+      "category": "생활비 절약",
+      "title": "연천군, 지역사랑상품권 발행 우수 지방정부 선정",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-24T14:38:05+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261224106200060",
+      "summary": "경기 연천군은 행정안전부가 주관한 '2026년 지역사랑상품권 발행 및 운영 우수 지방정부 평가'에서 우수 지방..."
+    },
+    {
+      "id": "82947da4bca9",
+      "category": "생활비 절약",
+      "title": "[게시판] 롯데백화점 대전점, 성탄 연휴 선물·한파 상품 할인",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-24T14:09:37+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261224098400063",
+      "summary": "▲ 롯데백화점 대전점은 성탄절 연휴와 추운 주말을 맞아 선물 상품과 방한용품 등을 할인 판매한다고 24일 밝혔다."
+    },
+    {
+      "id": "e826016c1c95",
+      "category": "금융·저축",
+      "title": "토스증권 \"연금저축 가입자 20∼40대 집중…미국 지수투자 선호\"",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-24T14:00:09+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261224079600008",
+      "summary": "토스증권이 24일 자사 연금저축계좌 이용자가 20∼40대 젊은 세대에 집중됐고 매수 종목으로는 미국 대표 지수..."
+    },
+    {
+      "id": "044875c3f992",
+      "category": "미래자산",
+      "title": "AI가 굴리는 노후자금…은행권, 퇴직연금 수익률 시험대",
+      "publisher": "컨슈머타임스",
+      "publishedAt": "2026-12-24T08:05:52+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Zdk5NZDc3WWVDbmU3YlJQdE5uQUxZbUFPRUItNENHSmc4TnZlaTBKSW85QlFNWWpISU00V1ozaEdPbGF6YWNOQWV6Ymk1aW0xRDJkN0l6WldHT01URi1XV3pZWXZxeUZ4aGc?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "2601fc86e2fc",
+      "category": "미래자산",
+      "title": "괴산군 \"내년부터 '걷다보니 통장부자' 인센티브 확대\"",
+      "publisher": "연합뉴스",
+      "publishedAt": "2026-12-23T10:34:32+09:00",
+      "link": "https://www.yna.co.kr/view/AKR20261223058600064",
+      "summary": "충북 괴산군은 내년부터 군민 건강증진 프로젝트인 '걷다보니 통장부자' 사업의 인센티브를 두 배 늘린다고 23일..."
+    },
+    {
+      "id": "c65bb2288ca0",
+      "category": "맞춤복지",
+      "title": "‘내가 받을 수 있는 혜택’ 정부24 AI국민비서가 알려준다",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-22T16:00:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1VTDBPSTd5MU9HMjJRS0ZRb2dWcW92NmZNX0xROFptVElhSHU3RXV5QUNwN0tXbTUzMFc4TTZlcDA4WWRHc1ZKM0ZWN1NIbHh1QnVubXY2MDJ6d9IBX0FVX3lxTE9jdHVqOU50YjJueEdCV1BwbjVnR1RzMzdxQWtYZ1k2YlBKdDdEd3B3VmRCNDVsTTAzbDBhTzAtYVU1S3VUQkV3ejdsbDVWYml4UnIyQlpxSUxvemJHLTVz?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "60b2f3f6baf7",
+      "category": "생활비 절약",
+      "title": "인제군, 2027년에도 지역 화폐인 인제사랑상품권 15% 할인 유지",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-22T09:58:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9OaVZRWnJITTVNaGc4ZmtEaU93N0xJX1pBUmdPM005UlVUalFOMXNfdmFnSlI2TXlZa2VPOHZBaU11N2hsS2Ziek8yUWE1VlVqWEFOS28wajdSUdIBX0FVX3lxTFBQb0RvbFAwZGs3UjU5dEVWTnVXc2RWTmFJMFp2V21ybVc5YjY5cC1xODB0NVFUdF84WFNUR0xtTnQ0YnRvWHR3Wm5FaS0yRlY5dWNOeHJpSGVzUGx2aU1R?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "cb00333cc0cc",
+      "category": "미래자산",
+      "title": "미래에셋자산운용, AI 알고리즘 활용 퇴직연금 문화 선도",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-21T20:31:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE02R29ickNmTEI1dkZ6ZExoUmFuS0dJNjY5N1BhMEJQQ3FZc095OWI2bVVxNTVDY2RIUE54ejNBNkhqSWQyVDFTSXJYR3R6LTZ0WjZ1SVFCTFd1UdIBX0FVX3lxTE1YbWNLc0RPcG4xMHh3d2N5OWN2emNhTDB2cy1tYlM0bzZ3QXgzSklLUjlOekZWODg2SS16Uk9MMzZtR2ZhNVJBN3FSZkl2NzI5VlVyVmFpd3EtS1hMZThN?oc=5",
+      "summary": ""
+    },
+    {
+      "id": "3e9bfe9cd677",
+      "category": "금융·저축",
+      "title": "정기적금 이자가 ‘최고 연 7%’?…‘최고금리’에 혹하지 마세요",
+      "publisher": "경향신문",
+      "publishedAt": "2026-12-21T06:00:00+09:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TcWtKcGlqdm14b2JuRDN2N3BrclNTa1BvSDVQd2U3eFFtZUdvSlQyQkZ5VThrX2RITDlTdzRBa2xrUGp2TzVQU0xYX2R6SWpMNnRGMm51c3kwQdIBX0FVX3lxTFBTT181Zk1ocEd5a0pJbElmUUNiX2JQTVVXa0pERzlMQ0xjOVo3eV9lbzR0UXMwaWVra1hWYTJ3QWJlUHdxbTlwNXNxcVVTLUs2MVBjZGVMSEFrLXU3R3Vv?oc=5",
+      "summary": ""
+    }
+  ],
+  "deadlines": [
+    {
+      "label": "부산형 산후조리비 지원",
+      "org": "부산광역시",
+      "deadline": "2026-12-30",
+      "period": "2026. 1. 1. ~ 2026. 12. 30.",
+      "link": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2130824&bnefType=all&svcId=626000000622",
+      "kind": "benefit"
+    },
+    {
+      "label": "연금저축·IRP 세액공제 납입 마감",
+      "org": "소득세법 · 매년 12월 31일까지",
+      "deadline": "2026-12-31",
+      "period": "2026.1.1.~2026.12.31.",
+      "link": "",
+      "kind": "general"
+    },
+    {
+      "label": "복지할인 고효율가전 구매비용 지원사업",
+      "org": "한국전력공사",
+      "deadline": "2026-12-31",
+      "period": "2026.02.09~2026.12.31",
+      "link": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2123525&bnefType=all&svcId=B41000200041",
+      "kind": "benefit"
+    },
+    {
+      "label": "소상공인·자영업자 새출발기금 채무조정 프로그램",
+      "org": "한국자산관리공사",
+      "deadline": "2026-12-31",
+      "period": "2022.10.04~2026.12.31",
+      "link": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2105847&bnefType=all&svcId=B01000300013",
+      "kind": "benefit"
+    },
+    {
+      "label": "에너지바우처",
+      "org": "기후에너지환경부",
+      "deadline": "2026-12-31",
+      "period": "2026. 6. 15.(월) ~ 2026. 12. 31.(목)",
+      "link": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999178&bnefType=all&svcId=B55353000001",
+      "kind": "benefit"
+    }
   ]
 }

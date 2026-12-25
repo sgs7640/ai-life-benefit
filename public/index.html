@@ -5297,5 +5297,39 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .m
 html body .bottom{border-top:0!important;border:0!important;box-shadow:none!important;background:#FFFFFF!important}
 html body .bottom::before,html body .bottom::after{border:0!important;box-shadow:none!important}
 </style>
+<style id="mp823-submenus-fullheight-css">
+/* 2026-12-25: 모으다·불리다 목록 — 하단 목표 박스 숨김 + 내부 구분선 전면 제거(순백 한 면) + 하단 내비게이션 바 바로 위까지 꽉 채움 */
+/* ① 목록 화면에서만 main을 화면 높이 flex 컬럼으로: 하단 바 높이(--mp586-bottom)만 비워 두고 core-sub가 남는 높이를 1fr로 채운다 */
+html body.mp554-core:has(.core-sub:not([hidden])) main{
+  display:flex!important;flex-direction:column!important;
+  height:100dvh!important;min-height:0!important;box-sizing:border-box!important;
+  padding-top:10px!important;padding-bottom:var(--mp586-bottom,76px)!important;overflow:hidden!important;
+}
+html body.mp554-core:has(.core-sub:not([hidden])) main>.mp720-bar,
+html body.mp554-core:has(.core-sub:not([hidden])) main>.mp720-head,
+html body.mp554-core:has(.core-sub:not([hidden])) main>.mp540-guide{flex:0 0 auto!important}
+html body.mp554-core:has(.core-sub:not([hidden])) main>#panels{flex:0 0 auto!important;height:0!important;margin:0!important;padding:0!important}
+html body.mp554-core .core-sub:not([hidden]){
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  margin:0!important;grid-auto-rows:minmax(0,1fr)!important;
+}
+/* ② 하단 목표 박스(월 정기 투자금·월 총 자산형성 목표·투자설정 바로가기) 숨김 — DOM·input·localStorage 연동은 그대로 유지 */
+html body.mp554-core .core-sub.mp637Savings:not([hidden])>.mp567-card,
+html body.mp554-core .core-sub.grow-five:not(.mp637Savings):not([hidden])>.mp567-card{display:none!important}
+/* ③ 모으다 9개 타일: 5줄 균등(1fr) + 희미한 구분선 전부 0px + 순백 #FFFFFF 한 면 */
+html body.mp554-core .core-sub.mp637Savings:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+html body.mp554-core .core-sub.mp637Savings:not([hidden])>button.mp637Tile.mp618Card.mp619Corner,
+html body.mp554-core .core-sub.mp637Savings:not([hidden])>button.mp637Tile.mp618Card.mp619Corner:nth-child(n+3),
+html body.mp554-core .core-sub.mp637Savings:not([hidden])>button.mp637Tile.mp618Card.mp619Corner:nth-child(even){
+  height:auto!important;min-height:0!important;max-height:none!important;
+  border:0!important;border-top:0!important;border-left:0!important;box-shadow:none!important;
+  background:#FFFFFF!important;background-image:none!important;
+}
+/* ④ 불리다 5개 타일: 5줄 균등(1fr) + 구분선 0px + 순백 #FFFFFF 한 면 */
+html body.mp554-core .core-sub.grow-five:not(.mp637Savings):not([hidden]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+html body.mp554-core .core-sub.grow-five:not(.mp637Savings):not([hidden])>button.mp618Card{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  border:0!important;border-top:0!important;box-shadow:none!important;background:#FFFFFF!important;background-image:none!important;
+}
+</style>
 </body></html>
-

@@ -4789,5 +4789,134 @@ window.mp814={state,paintHome,paintTalk};
 })();
 </script>
 
+
+<style id="mp815-home-swap-css">
+/* 2026-12-25 홈 재배치: ① 영상 썸네일 +35% ② 영상 카드 ↔ 머니톡톡 위치 교환 ③ 시돈시 오른쪽 + 길게 휘는 곡선 꼬리 ④ 불리다 5메뉴 가운데 정렬 ⑤ 투자의 신+·쉬운 AI+ 불리다 크기·분위기 통일 */
+
+/* ① 홈 영상 카드: nav 바로 아래(row 1) · 썸네일 16:9 · 390 124×70 / 360 108×61 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{
+  grid-row:1!important;grid-column:1/-1!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  padding:7px 12px!important;column-gap:13px!important;
+  border-top:1px solid #EEF2F0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:clamp(108px,calc(53.333vw - 84px),124px)!important;
+  height:auto!important;aspect-ratio:16/9;border-radius:10px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{
+  width:25px!important;height:25px!important;font-size:10.5px!important;
+}
+
+/* ②③ 머니톡톡: 영상 카드 아래(row 2) · 말풍선 왼쪽 + 시돈시(45.5px + 머니톡톡 라벨) 오른쪽 · 길고 부드러운 곡선 꼬리 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide{
+  grid-row:2!important;grid-column:1/-1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;align-content:center!important;column-gap:26px!important;row-gap:0!important;
+  padding:7px 8px!important;height:auto!important;min-height:0!important;
+  border-top:1px solid #EEF2F0!important;border-radius:0!important;overflow:visible!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{
+  grid-column:2!important;grid-row:1!important;align-self:center!important;justify-self:end!important;
+  min-width:48px!important;gap:1px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack :is(#mpMascotOpen,#mpMascot){
+  width:45.5px!important;height:45.5px!important;min-width:45.5px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{
+  font-size:clamp(12.5px,3.5vw,15px)!important;color:#08795b!important;font-weight:900!important;line-height:1.05!important;white-space:nowrap!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mpBubble{
+  grid-column:1!important;grid-row:1!important;align-self:center!important;justify-content:center!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;height:auto!important;overflow:visible!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp604Speech{
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:2px 5px!important;
+  align-content:center!important;width:100%!important;box-sizing:border-box!important;
+  padding:8px 10px!important;min-height:0!important;
+  background:#FFFFFF!important;border:1px solid #E5EBE8!important;border-radius:14px!important;
+  box-shadow:0 1px 3px rgba(20,60,50,.06)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp604Speech::before{display:none!important;content:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp604Speech::after{
+  content:"";position:absolute;right:-24px;top:50%;transform:translateY(-50%);width:26px;height:38px;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'><path d='M1 2 C11 2 18.5 5 25.6 13 C19.5 13.6 11 17 1 34 Z' fill='%23fff'/><path d='M2 2 C11.4 2 18.6 5.2 25.6 13 C19.6 13.7 11 17.2 2 34' fill='none' stroke='%23E5EBE8' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/100% 100% no-repeat;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp604Speech #mpEduMessage{
+  grid-column:1/-1;text-align:left!important;font-size:clamp(13.5px,3.7vw,14.8px)!important;line-height:1.38!important;
+  letter-spacing:-.03em!important;color:#084D3C!important;margin:0!important;white-space:normal!important;
+  word-break:keep-all!important;overflow-wrap:anywhere!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp604Speech #mp618Attribution{
+  grid-column:1/-1!important;margin:2px 0 0!important;text-align:right!important;justify-self:end!important;line-height:1.2!important;
+}
+
+/* ② 마지막 줄(한우플러스·행복플러스)을 머니톡톡 아래(row 3)로 · 경계선 1px #EEF2F0 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile{grid-row:3!important;grid-column:1!important;box-shadow:inset 0 1px 0 0 #EEF2F0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile{grid-row:3!important;grid-column:2!important;box-shadow:inset 0 1px 0 0 #EEF2F0!important}
+
+/* ④ 불리다 5메뉴: 아이콘+제목/부제 묶음을 수평 중앙으로 (고정 너비 190px 내부 좌측 정렬) */
+html body.mp554-core .core-sub.grow-five:not(.mp637Savings)>button.mp618Card:not(.mp568-save),
+html body.mp554-core .core-sub.grow-five:not(.mp637Savings)>button.mp618Card.mp600CompoundLink{
+  grid-template-columns:26px 190px!important;
+  justify-content:center!important;
+  column-gap:12px!important;
+}
+
+/* ⑤ 투자의 신+ (6행) · 쉬운 AI+ (4행): 불리다와 같은 행 높이(--mp810-row)·패딩·제목 크기·아이콘·라운드·구분선 */
+#mp594Mentor #mp594Tabs,#mp622Easy #mp622Tabs{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;row-gap:0!important;column-gap:0!important;
+  padding:0!important;border-radius:14px!important;overflow:hidden!important;background:#FFFFFF!important;
+}
+#mp594Mentor #mp594Tabs button,#mp622Easy #mp622Tabs button{
+  display:grid!important;grid-template-columns:26px 190px!important;grid-template-rows:auto!important;
+  align-items:center!important;align-content:center!important;justify-items:start!important;justify-content:center!important;
+  column-gap:12px!important;row-gap:0!important;
+  width:100%!important;height:var(--mp810-row)!important;min-height:var(--mp810-row)!important;max-height:var(--mp810-row)!important;
+  margin:0!important;padding:8px 18px!important;border:0!important;border-radius:0!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
+  color:#172B2A!important;font-size:clamp(17px,4.7vw,20px)!important;font-weight:800!important;
+  letter-spacing:-.03em!important;line-height:1.2!important;white-space:nowrap!important;text-align:left!important;
+  overflow:hidden!important;
+}
+#mp594Mentor #mp594Tabs button:nth-child(n+2),#mp622Easy #mp622Tabs button:nth-child(n+2){border-top:1px solid #EEF2F0!important}
+#mp594Mentor #mp594Tabs button:nth-child(n):not([aria-pressed="true"]),#mp622Easy #mp622Tabs button:nth-child(n):not([aria-pressed="true"]){box-shadow:none!important}
+#mp594Mentor #mp594Tabs button[aria-pressed="true"],#mp622Easy #mp622Tabs button[aria-pressed="true"]{
+  background:#F2FAF6!important;color:#064E3B!important;font-weight:850!important;box-shadow:inset 0 0 0 1.5px #059669!important;
+}
+#mp594Mentor #mp594Tabs button[data-tab594="analysis"],#mp594Mentor #mp594Tabs button[data-tab594="portfolio"]{
+  height:var(--mp810-row)!important;min-height:var(--mp810-row)!important;max-height:var(--mp810-row)!important;
+  font-size:clamp(17px,4.7vw,20px)!important;font-weight:800!important;color:#8A6717!important;background:#FFFFFF!important;box-shadow:none!important;text-align:left!important;
+}
+#mp594Mentor #mp594Tabs button[data-tab594="analysis"][aria-pressed="true"],#mp594Mentor #mp594Tabs button[data-tab594="portfolio"][aria-pressed="true"]{
+  background:#FDF9EE!important;color:#6B4A0E!important;font-weight:850!important;box-shadow:inset 0 0 0 1.5px #B38B2C!important;
+}
+#mp594Tabs .mp814Ico,#mp622Tabs .mp814Ico{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;justify-self:center!important;
+  width:26px!important;height:26px!important;
+}
+#mp594Tabs .mp814Ico svg,#mp622Tabs .mp814Ico svg{width:22px!important;height:22px!important;stroke-width:1.5!important}
+</style>
+
+
+<script id="mp815-home-swap-js">
+(()=>{
+'use strict';
+try{
+ const row=document.getElementById('mp595QuickRow'),msg=document.getElementById('mpEduMessage'),guide=document.getElementById('mp553Guide');
+ let q=false;
+ const fit=()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false; try{ if(typeof window.mp811FitHome==='function') window.mp811FitHome(); }catch(e){} }); };
+ if(typeof ResizeObserver!=='undefined'&&row){ new ResizeObserver(fit).observe(row); }
+ if(typeof MutationObserver!=='undefined'){
+  if(msg) new MutationObserver(fit).observe(msg,{childList:true,characterData:true,subtree:true});
+  if(guide) new MutationObserver(fit).observe(guide,{childList:true,subtree:true,characterData:true});
+ }
+ setTimeout(fit,60); setTimeout(fit,700); setTimeout(fit,1700);
+}catch(e){ console.error('mp815',e); }
+})();
+</script>
 </body></html>
 

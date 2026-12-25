@@ -4062,6 +4062,7 @@ function buildAiCard(card,cfg){
     let node=null;
     if(f.type==='select') node=makeSelect(f.id,f.options,f.value);
     else if(f.type==='keep'){ node=kept[f.id]||makeSelect(f.id,f.options||[''],''); }
+    else if(f.type==='keepnode'){ node=kept[f.id]||null; }
     if(!node) return;
     if(f.placeholder&&!node.getAttribute('placeholder')) node.setAttribute('placeholder',f.placeholder);
     node.removeAttribute('style');
@@ -4465,6 +4466,48 @@ if(dep){
       }
     });
   }
+}
+
+/* 10) AI 맞춤 혜택⁺ — 생활물가정보와 같은 AI 질문 카드로 개편 (기존 입력값 그대로 연계) */
+const aiSec=$('mp619AI');
+if(aiSec&&!aiSec.querySelector('.mp812-ai')){
+  const aiCard=mk('div','mp730-card mp812-ai'); aiCard.id='mp619AiCard';
+  const aiH2=aiSec.querySelector(':scope > h2');
+  const aiGuide=aiSec.querySelector(':scope > .mp540-guide');
+  aiSec.insertBefore(aiCard,aiGuide||null);
+  buildAiCard(aiCard,{
+    id:'mp619AiCard', keep:['mp619Purpose','mp619Duration','mp619Amount','mp619Priority'], aria:'AI 맞춤 혜택 AI 상담',
+    head:'AI에게 먼저 물어보기', lead:'① 조건 선택 › ② 요청서 복사 › ③ AI에 붙여넣기',
+    fields:[
+      {type:'keep',id:'mp619Purpose',label:'나의 목표',wide:true},
+      {type:'keepnode',id:'mp619Amount',label:'매월 여유 자금 (만원)'},
+      {type:'keep',id:'mp619Duration',label:'검토 기간'},
+      {type:'keep',id:'mp619Priority',label:'관심 분야',wide:true}
+    ],
+    examples:[
+      {label:'사회초년생 목돈',apply:{selects:{mp619Purpose:'목돈 마련',mp619Duration:'1~3년',mp619Priority:'예·적금 금리'},values:{mp619Amount:'30'},topics:['파킹·예적금 비교','비상금 배분','단기 vs 장기']}},
+      {label:'절세·연말정산',apply:{selects:{mp619Purpose:'노후·연금 준비',mp619Duration:'1년 이내',mp619Priority:'ISA·연금·IRP'},values:{mp619Amount:'50'},topics:['ISA·IRP 활용','세액공제 전략']}},
+      {label:'은퇴·노후 준비',apply:{selects:{mp619Purpose:'노후·연금 준비',mp619Duration:'5년 이상',mp619Priority:'종합 추천'},values:{mp619Amount:'50'},topics:['ISA·IRP 활용','단기 vs 장기']}}
+    ],
+    chips:['ISA·IRP 활용','파킹·예적금 비교','고정지출 절약','정부지원금·바우처','카드·지역화폐 혜택','비상금 배분','세액공제 전략','단기 vs 장기'],
+    memo:{id:'mp811AiBenefitMemo',placeholder:'월 소득·지출·가입 중인 계좌 등 (개인정보 제외)'},
+    prompt:c=>{
+      const purpose=c.val('mp619Purpose'),dur=c.val('mp619Duration'),amt=c.val('mp619Amount'),pri=c.val('mp619Priority'),x=c.extra(),m=c.val('mp811AiBenefitMemo');
+      const amtTxt=(amt?(isFinite(Number(amt))?Number(amt).toLocaleString('ko-KR'):amt)+'만원':'미입력');
+      return ['머니플러스 모으다 · AI 맞춤 혜택⁺ AI 상담 요청',
+        '나의 목표: '+purpose,'검토 기간: '+dur,'매월 여유 자금: '+amtTxt,'관심 분야: '+pri,
+        '추가 주제: '+(x.length?x.join(', '):'선택 없음'),'상담 내용: '+(m||'없음'),
+        '1. 위 목표와 조건에 맞게 예·적금·파킹통장, ISA·연금저축·IRP 같은 절세계좌, 생활비 절약(고정지출·카드·지역화폐·정부지원금·바우처) 대안을 우선순위로 비교해 주세요.',
+        '2. 위 추가 주제를 중심으로 가입 조건, 금리·세금·비용, 중도해지·유동성 위험을 구분하고, 최신 공개 공식 자료의 기준일과 링크를 함께 제시해 주세요.',
+        '3. 확인되지 않은 수치와 혜택은 추정하지 말고, 최종 선택 전 확인할 사항과 실행 순서 3가지를 표로 요약해 주세요. 수익·지원금 수급을 보장하지 마세요. '+CURLINE].join('\n');
+    }
+  });
+  [...aiSec.children].forEach(ch=>{ if(ch!==aiCard&&ch!==aiH2&&ch!==aiGuide) ch.remove(); });
+  if(aiGuide) aiSec.append(aiGuide);
+  /* 시돈시 안내는 생활물가정보처럼 카드 아래에 둔다 (안내 스크립트가 화면을 열 때 카드 앞에 끼워 넣음) */
+  const placeGuide=()=>{ const g=aiSec.querySelector(':scope > .mp540-guide'); if(g&&g.previousElementSibling!==aiCard) aiSec.append(g); };
+  placeGuide();
+  if(typeof MutationObserver!=='undefined') new MutationObserver(placeGuide).observe(aiSec,{childList:true});
 }
 }catch(e){ console.error('mp812',e); }
 })();
@@ -4964,7 +5007,7 @@ try{
  const body=document.body,doc=document.documentElement,pager=document.getElementById('mp722GrowPager');
  function fullHead(){
   if(!pager||!body.classList.contains('mp722-grow-detail')||pager.hidden||!pager.getClientRects().length) return 0;
-  return Math.max(0,Math.round(pager.getBoundingClientRect().height));
+  return Math.max(0,pager.getBoundingClientRect().height);
  }
  const orig=window.mp811StickyHead;
  window.mp811StickyHead=function(){const v=fullHead();return v||(orig?orig.apply(this,arguments):0)};
@@ -5004,6 +5047,16 @@ html body #mp592Income #mp599IncomeTitle{background:#FFFFFF!important;margin:0 -
 html body #mp594Mentor .mp594head{background:#FFFFFF!important;margin:0 -13px 10px!important;padding:11px 15px!important;box-shadow:0 0 0 10px #FFFFFF!important}
 html body #mp622Easy .mp622-head{background:#FFFFFF!important;margin:0 -12px 0!important;padding:4px 12px 10px!important;box-shadow:0 0 0 10px #FFFFFF!important}
 html body #mp617Talk .mp617-talk-head{background:#FFFFFF!important;margin:0 -12px 10px!important;padding:0 12px 9px!important;box-shadow:0 0 0 10px #FFFFFF!important}
+</style>
+<style id="mp818-grow-top-gap">
+/* 2026-12-25: 불리다 상세 5화면(투자설정·포트폴리오·투자상품·자산전망·복리마법) 상단 공백 1px 통일
+   브랜드 바 하단(42px) → 첫 콘텐츠(5단축키 탭) 시작을 스크롤 고정 상태와 같은 값으로 맞춘다.
+   (페이지 상단 margin·섹션 padding-top·헤더 margin-bottom을 0으로 정리) */
+html body.mp722-grow-detail #mp722GrowPager:not([hidden]){margin-bottom:0!important}
+html body.mp722-grow-detail #panels > #asset:not([hidden]){margin-top:0!important;padding-top:0!important}
+html body.mp722-grow-detail #panels > #mp552Panel:not([hidden]){margin-top:0!important;padding-top:0!important;border-top:0!important}
+html body.mp722-grow-detail #asset > .mp560tabs{margin-top:0!important}
+html body.mp722-grow-detail #mp552Panel > .mp560tabs.mp810-tabs{margin-top:0!important}
 </style>
 </body></html>
 

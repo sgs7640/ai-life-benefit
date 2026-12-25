@@ -4953,7 +4953,7 @@ html body.mp554-core .core-sub.grow-five:not(.mp637Savings)>button.mp618Card.mp6
 html body #mp594Mentor #mp594Tabs>button:nth-child(n+2){border-top:0!important}
 
 /* 불리다 하위(투자상품·자산전망 포함) 고정 헤더: 브랜드 바 + 메뉴 제목을 함께 고정해 브랜드 바가 가려지지 않게 */
-html body.mp722-grow-detail #mp722GrowPager:not([hidden]){top:4px!important}
+html body.mp722-grow-detail #mp722GrowPager:not([hidden]){top:0!important}
 </style>
 <script id="mp816-brandbar-js">
 (()=>{
@@ -4964,7 +4964,7 @@ try{
  const body=document.body,doc=document.documentElement,pager=document.getElementById('mp722GrowPager');
  function fullHead(){
   if(!pager||!body.classList.contains('mp722-grow-detail')||pager.hidden||!pager.getClientRects().length) return 0;
-  return Math.max(0,Math.round(pager.getBoundingClientRect().height+4));
+  return Math.max(0,Math.round(pager.getBoundingClientRect().height));
  }
  const orig=window.mp811StickyHead;
  window.mp811StickyHead=function(){const v=fullHead();return v||(orig?orig.apply(this,arguments):0)};
@@ -4980,5 +4980,30 @@ try{
 }catch(e){console.error('mp816',e)}
 })();
 </script>
+<style id="mp817-unified-head">
+/* 2026-12-25: 전 서브화면 상단 헤드(브랜드 바 + 메뉴 제목 헤더) 순백·여백·높이 1px 통일
+   - 흰 배경이 화면 맨 위(0px)와 좌우 끝까지 빈틈없이 이어짐
+   - 브랜드 바: x=10, y=10, w=370(360:340), h=32, margin-bottom 8, 하단선 1px #EEF2F0 로 모든 화면 동일
+   - 불리다 상세(투자설정~복리마법)는 스크롤 시에도 top:0 고정 + 안쪽 10px 여백으로 바 y=10 유지 */
+html body.mp554-core main>.mp720-bar{margin:0 0 8px!important;box-shadow:0 0 0 10px #FFFFFF!important}
+html body.mp554-core main>.mp720-head{background:#FFFFFF!important;margin:0 -10px!important;padding:4px 14px 8px!important}
+
+html body.mp722-grow-detail #mp722GrowPager:not([hidden]){margin:-10px -10px 9px!important;padding:10px 10px 4px!important;border:0!important;border-radius:0!important;background:#FFFFFF!important;box-shadow:none!important;top:0!important}
+html body #mp722GrowPager>.mp722-bar{width:100%!important;margin:0 0 8px!important;border-bottom:1px solid #EEF2F0!important;border-radius:0!important;background:#FFFFFF!important}
+html body #mp722GrowPager .mp722-head{background:#FFFFFF!important;padding:2px 11px 10px!important;margin:0!important}
+
+html body.mp619-build-detail #mp619BuildPager:not([hidden]){margin:-10px -10px 9px!important;padding:10px 10px 4px!important;border:0!important;border-radius:0!important;background:#FFFFFF!important;box-shadow:none!important}
+html body #mp619BuildPager>.mp721-bar{width:100%!important;margin:0 0 8px!important;border-bottom:1px solid #EEF2F0!important;border-radius:0!important;background:#FFFFFF!important}
+html body #mp619BuildPager .mp721-head{background:#FFFFFF!important;padding:2px 11px 10px!important;margin:0!important}
+
+html body #mp592Income>.mp690-brandbar,
+html body #mp594Mentor>.mp690-brandbar,
+html body #mp622Easy>.mp690-brandbar,
+html body #mp617Talk>.mp690-brandbar{box-shadow:0 0 0 10px #FFFFFF!important}
+html body #mp592Income #mp599IncomeTitle{background:#FFFFFF!important;margin:0 -10px 8px!important;padding:8px 12px 10px!important;box-shadow:0 0 0 10px #FFFFFF!important}
+html body #mp594Mentor .mp594head{background:#FFFFFF!important;margin:0 -13px 10px!important;padding:11px 15px!important;box-shadow:0 0 0 10px #FFFFFF!important}
+html body #mp622Easy .mp622-head{background:#FFFFFF!important;margin:0 -12px 0!important;padding:4px 12px 10px!important;box-shadow:0 0 0 10px #FFFFFF!important}
+html body #mp617Talk .mp617-talk-head{background:#FFFFFF!important;margin:0 -12px 10px!important;padding:0 12px 9px!important;box-shadow:0 0 0 10px #FFFFFF!important}
+</style>
 </body></html>
 

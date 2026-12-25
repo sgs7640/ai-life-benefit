@@ -458,7 +458,7 @@ function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.q
   const list=el('div','','mp-list');rows.forEach(a=>list.append(item(a)));page.append(list);
  }
  return}
-const a=current,slide=el('article','','mp-slide');slide.style.background=colors[a.category]||'#2563eb';slide.append(el('strong','M+  AI MONEY PLUS · '+a.category),el('h3',idx===0?a.title:a.slides[idx][0]),el('p',a.slides[idx][1]),el('footer','오늘의 절약, 내일의 자산 · '+(idx+1)+' / '+a.slides.length));const mascot=document.createElement('img');mascot.className='mp540-slide-mascot';mascot.alt='시돈시';mascot.src=window.mp540Poses?.[idx===0?'wave':idx===a.slides.length-1?'goodbye':'news']||'';slide.insertBefore(mascot,slide.lastElementChild);const controls=el('div','','mp-controls');const prev=btn('‹ 이전',()=>{idx--;render()}),next=btn('다음 ›',()=>{idx++;render()});prev.disabled=idx===0;next.disabled=idx===a.slides.length-1;controls.append(prev,el('strong',(idx+1)+' / '+a.slides.length),next);let start=0;slide.addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});slide.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45){idx=Math.max(0,Math.min(a.slides.length-1,idx+(d<0?1:-1)));render()}},{passive:true});page.append(slide,controls,el('p',a.date+' · '+a.type));const sources=el('div','','mp-sources');sources.append(el('strong',a.sources.length?'공식 참고 사이트':'계산 가정 및 안내'));for(const [name,url] of a.sources){try{const u=new URL(url);if(u.protocol!=='https:')continue;const link=el('a',name+' ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}catch{}}if(!a.sources.length)sources.append(el('p','월말 납입, 월복리, 세금 및 비용 제외. 실제 수익률은 달라질 수 있습니다.'));page.append(sources)}document.querySelector('.bottom [data-tab="news"]').onclick=()=>open();homeNews();fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(d.schemaVersion!==1||!Array.isArray(d.articles))return;const valid=d.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.date==='string'&&typeof a.category==='string'&&Array.isArray(a.sources)&&Array.isArray(a.slides)&&a.slides.length&&a.slides.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string')));if(valid.length!==d.articles.length)return;data=valid;if(typeof d.updatedAt==='string')newsUpdatedAt=d.updatedAt;newsSources=Array.isArray(d.sources)?d.sources.filter(x=>typeof x==='string').slice(0,6):[];deadlines=Array.isArray(d.deadlines)?d.deadlines.map(x=>x&&typeof x.label==='string'&&typeof x.deadline==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.deadline)?{label:x.label.slice(0,60),org:typeof x.org==='string'?x.org.slice(0,40):'',deadline:x.deadline,link:typeof x.link==='string'&&/^https?:\/\//.test(x.link)?x.link:'',kind:x.kind==='general'?'general':'benefit'}:null).filter(Boolean).slice(0,6):[];if(Array.isArray(d.items))newsItems=d.items.map(n=>n&&typeof n.title==='string'&&typeof n.link==='string'&&/^https?:\/\//.test(n.link)&&typeof n.publishedAt==='string'&&typeof n.publisher==='string'&&typeof n.category==='string'&&Object.prototype.hasOwnProperty.call(colors,n.category)?{id:String(n.id||n.link).slice(0,24),category:n.category,title:n.title.slice(0,180),publisher:n.publisher.slice(0,30),publishedAt:n.publishedAt,link:n.link,summary:typeof n.summary==='string'?n.summary.slice(0,220):''}:null).filter(Boolean).slice(0,60);homeNews();if(!page.hidden&&!current)render()}).catch(()=>{});})();</script><script>
+const a=current,slide=el('article','','mp-slide');slide.style.background=colors[a.category]||'#2563eb';slide.append(el('strong','M+  AI MONEY PLUS · '+a.category),el('h3',idx===0?a.title:a.slides[idx][0]),el('p',a.slides[idx][1]),el('footer','오늘의 절약, 내일의 자산 · '+(idx+1)+' / '+a.slides.length));const mascot=document.createElement('img');mascot.className='mp540-slide-mascot';mascot.alt='시돈시';mascot.src=window.mp540Poses?.[idx===0?'wave':idx===a.slides.length-1?'goodbye':'news']||'';slide.insertBefore(mascot,slide.lastElementChild);const controls=el('div','','mp-controls');const prev=btn('‹ 이전',()=>{idx--;render()}),next=btn('다음 ›',()=>{idx++;render()});prev.disabled=idx===0;next.disabled=idx===a.slides.length-1;controls.append(prev,el('strong',(idx+1)+' / '+a.slides.length),next);let start=0;slide.addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});slide.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45){idx=Math.max(0,Math.min(a.slides.length-1,idx+(d<0?1:-1)));render()}},{passive:true});page.append(slide,controls,el('p',a.date+' · '+a.type));const sources=el('div','','mp-sources');sources.append(el('strong',a.sources.length?'공식 참고 사이트':'계산 가정 및 안내'));for(const [name,url] of a.sources){try{const u=new URL(url);if(u.protocol!=='https:')continue;const link=el('a',name+' ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}catch{}}if(!a.sources.length)sources.append(el('p','월말 납입, 월복리, 세금 및 비용 제외. 실제 수익률은 달라질 수 있습니다.'));page.append(sources)}document.querySelector('.bottom [data-tab="news"]').onclick=()=>open();homeNews();fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(d.schemaVersion!==1||!Array.isArray(d.articles))return;const valid=d.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.date==='string'&&typeof a.category==='string'&&Array.isArray(a.sources)&&Array.isArray(a.slides)&&a.slides.length&&a.slides.every(x=>Array.isArray(x)&&x.length===2&&x.every(y=>typeof y==='string')));if(valid.length!==d.articles.length)return;data=valid;if(typeof d.updatedAt==='string')newsUpdatedAt=d.updatedAt;newsSources=Array.isArray(d.sources)?d.sources.filter(x=>typeof x==='string').slice(0,6):[];deadlines=Array.isArray(d.deadlines)?d.deadlines.map(x=>x&&typeof x.label==='string'&&typeof x.deadline==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.deadline)?{label:x.label.slice(0,60),org:typeof x.org==='string'?x.org.slice(0,40):'',deadline:x.deadline,link:typeof x.link==='string'&&/^https?:\/\//.test(x.link)?x.link:'',kind:x.kind==='general'?'general':'benefit'}:null).filter(Boolean).slice(0,6):[];if(Array.isArray(d.items))newsItems=d.items.map(n=>n&&typeof n.title==='string'&&typeof n.link==='string'&&/^https?:\/\//.test(n.link)&&typeof n.publishedAt==='string'&&typeof n.publisher==='string'&&typeof n.category==='string'&&Object.prototype.hasOwnProperty.call(colors,n.category)?{id:String(n.id||n.link).slice(0,24),category:n.category,title:n.title.slice(0,180),publisher:n.publisher.slice(0,30),publishedAt:n.publishedAt,link:n.link,summary:typeof n.summary==='string'?n.summary.slice(0,220):''}:null).filter(Boolean).slice(0,60);homeNews();try{window.mp831NewsItems=newsItems;if(typeof window.mp831Ticker==='function')window.mp831Ticker(newsItems)}catch(e){}if(!page.hidden&&!current)render()}).catch(()=>{});})();</script><script>
 (()=>{const sel=document.getElementById('portfolioAccount');const wrap=document.createElement('div');wrap.className='account-buttons';const names=['일반계좌','ISA','연금저축','IRP','CMA'],colors=['#2563eb','#047857','#7c3aed','#b45309','#0e7490'];function sync(){[...wrap.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===sel.value)))};[...sel.options].forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.dataset.value=o.value;b.textContent=names[i];b.style.setProperty('--ac',colors[i]);b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));sync()};wrap.append(b)});sel.parentElement.hidden=true;sel.parentElement.after(wrap);sync();sel.addEventListener('change',sync);document.getElementById('assetYears').hidden=true;document.getElementById('applyWeights').hidden=true;
 for(const section of document.querySelectorAll('#panels > section')){if(section.id==='mpNewsPage')continue;let b=section.querySelector('#assetBack');if(!b){b=document.createElement('button');b.type='button';section.prepend(b)}b.classList.add('page-home');b.textContent='⌂ 처음화면';b.onclick=()=>{document.querySelectorAll('.core-sub').forEach(x=>x.hidden=true);home()}}
 })();
@@ -6014,4 +6014,86 @@ html body #mpNewsPage>.mp540-guide p::before,html body #mpNewsPage>.mp540-guide 
 #mpNewsPage .mp-item .mp-copy small{color:#7b8a99}
 </style>
 
+<style id="mp831-home-news-ticker-css">
+/* 2026-12-26 (mp831): 홈 5메뉴 바로 아래 1줄 머플뉴스 티커 — 순백·무테두리 #F4F8F6 pill(높이 38px) · 오늘의 핵심 3선(복지/생활비/투자) 1/3→2/3→3/3 자동 전환(4.5초)
+   기존 5메뉴·제작기 썸네일·시돈시 안내·한우플러스/행복플러스·하단 내비는 그대로 두고 그리드 행만 한 칸씩 내린다. 데이터가 없거나 3건이 안 되면 hidden 그대로라 원래 배치와 동일하다. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])){grid-template-rows:auto auto auto auto!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker{
+  grid-column:1/-1!important;grid-row:1!important;
+  display:flex!important;align-items:center!important;gap:7px!important;
+  width:100%!important;height:38px!important;min-height:0!important;max-height:38px!important;min-width:0!important;
+  box-sizing:border-box!important;margin:1px 0!important;padding:0 10px!important;
+  background:#F4F8F6!important;background-image:none!important;
+  border:0!important;border-radius:12px!important;box-shadow:none!important;
+  color:#172b4d!important;text-align:left!important;font:inherit!important;font-weight:700!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker[hidden]{display:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker:active{background:#E9F1ED!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker:focus-visible{outline:2px solid #07523c!important;outline-offset:-2px!important}
+#mp831Ticker .mp831-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#fff;background:var(--c,#2563eb);white-space:nowrap}
+#mp831Ticker .mp831-title{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:#172b4d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mp831Ticker .mp831-count{flex:0 0 auto;font-size:11px;font-weight:800;line-height:1;color:#64748b;white-space:nowrap;letter-spacing:.01em}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{grid-row:2!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp553Guide{grid-row:3!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile{grid-row:4!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile{grid-row:4!important}
+</style>
+<script id="mp831-home-news-ticker-js">
+/* 2026-12-26 (mp831): 홈 1줄 머플뉴스 티커 — news.json items에서 맞춤복지·생활비 절약·투자정보 각 1건(머플뉴스 '오늘의 핵심 3선'과 같은 선정 로직).
+   네트워크 지연·오류·3건 미만이면 표시하지 않는다(가짜 문구 없음). 제목은 textContent로만 넣는다. */
+(()=>{
+'use strict';
+try{
+ const row=document.getElementById('mp595QuickRow');
+ if(!row||document.getElementById('mp831Ticker'))return;
+ const PICKS=[['맞춤복지','복지','#2563eb'],['생활비 절약','생활비','#047857'],['투자정보','투자','#6d28d9']];
+ const INTERVAL=4500;
+ const button=document.createElement('button');
+ button.type='button'; button.id='mp831Ticker'; button.className='mp831-ticker'; button.hidden=true;
+ const badge=document.createElement('span'); badge.className='mp831-badge';
+ const title=document.createElement('span'); title.className='mp831-title';
+ const count=document.createElement('span'); count.className='mp831-count';
+ button.append(badge,title,count);
+ row.insertBefore(button,row.firstChild);
+ let picks=[], index=0, timer=0, hovered=false, pressed=false;
+ const reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+ function paint(){
+  if(!picks.length)return;
+  const cur=picks[index];
+  badge.textContent=cur.label; badge.style.setProperty('--c',cur.color);
+  title.textContent=cur.n.title;
+  count.textContent=(index+1)+'/'+picks.length+' ›';
+  button.setAttribute('aria-label','오늘의 핵심 3선 '+(index+1)+'/'+picks.length+' · '+cur.n.title+' · 누르면 머플뉴스 열기');
+ }
+ function stop(){ if(timer){clearInterval(timer);timer=0} }
+ function canRun(){ return picks.length>1 && !hovered && !pressed && !document.hidden && !(reduce&&reduce.matches) }
+ function sync(){ stop(); if(canRun()) timer=setInterval(()=>{ index=(index+1)%picks.length; paint() }, INTERVAL); }
+ function refit(){ if(typeof window.mp811FitHome!=='function')return; requestAnimationFrame(()=>{ try{window.mp811FitHome()}catch(e){} }); }
+ function show(items){
+  const list=Array.isArray(items)?items:[];
+  const next=[];
+  for(const [cat,label,color] of PICKS){
+   const n=list.find(x=>x&&x.category===cat&&typeof x.title==='string'&&x.title.trim());
+   if(n) next.push({n,label,color});
+  }
+  if(next.length!==3){ picks=[]; index=0; stop(); button.hidden=true; refit(); return; }
+  picks=next; index=0; paint();
+  if(button.hidden){ button.hidden=false; refit(); }
+  sync();
+ }
+ window.mp831Ticker=show;
+ button.addEventListener('click',()=>{ const tabBtn=document.querySelector('.bottom button[data-tab="news"]'); if(tabBtn)tabBtn.click(); });
+ button.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch'){hovered=true;stop()} });
+ button.addEventListener('pointerleave',()=>{ hovered=false; pressed=false; sync() });
+ button.addEventListener('pointerdown',()=>{ pressed=true; stop() });
+ button.addEventListener('pointerup',()=>{ pressed=false; sync() });
+ button.addEventListener('pointercancel',()=>{ pressed=false; sync() });
+ document.addEventListener('visibilitychange',sync);
+ if(reduce&&reduce.addEventListener) reduce.addEventListener('change',sync);
+ window.addEventListener('resize',refit,{passive:true});
+ if(Array.isArray(window.mp831NewsItems)) show(window.mp831NewsItems);
+}catch(e){ console.error('mp831',e); }
+})();
+</script>
 </body></html>

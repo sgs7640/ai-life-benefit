@@ -5730,4 +5730,15 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 </script>
 
+<style id="mp827-home-soft-dark-thumb-css">
+/* 2026-12-25: 홈 '비전문가 3주 앱 제작기' 다크 썸네일을 홈 타일에서만 살짝 연하게 완화(2안) — 다크 네이비 톤·텍스트 가독성 유지, 밝기·채도·투명도만 부드럽게. 머니톡톡 탭 카드는 건드리지 않는다. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  background:#FFFFFF!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb img{
+  filter:brightness(1.08) saturate(.78) contrast(.92)!important;
+  opacity:.86!important;
+}
+</style>
+
 </body></html>

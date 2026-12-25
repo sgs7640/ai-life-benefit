@@ -5741,4 +5741,62 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .m
 }
 </style>
 
+<style id="mp828-guru-easy-menu-borderless-css">
+/* 2026-12-25 (mp828): 투자의 신+(G+) · 쉬운 AI+(A+) 메뉴 리스트 — 활성 초록 테두리·바깥 테두리·희미한 행 구분선 전면 제거
+   ① 활성 메뉴: 진초록 inset 테두리(box-shadow 1.5px #059669)·border 삭제 → 연민트 #EEF6F1 flat 배경만
+   ② 메뉴 묶음: 바깥 1px #d7e6dd 테두리·그림자·14px 둥근 모서리 삭제 → 흰 바탕 위 완전히 평탄한 행
+   ③ 행 사이 1px #EEF2F0 선 삭제 (G+ 기존 제거분 유지 + A+ 4행 구분선 제거)
+   ④ 상단 시돈시 안내 바(.mp540-guide) 1px #bbf7d0 테두리 삭제, 안쪽 흰 말풍선 테두리·꼬리 삭제
+   ⑤ 쉬운 AI+ '자료 확인' 회색 바 테두리·그림자 없음 유지
+   클릭 영역·행 높이(--mp810-row 77.6px)·아이콘·타이포·정렬·기능/스크립트는 그대로. */
+
+/* ② 메뉴 묶음: 무테두리·무그림자·무둥근모서리 */
+html body #mp594Mentor #mp594Tabs,
+html body #mp622Easy #mp622Tabs{
+  border:0!important;box-shadow:none!important;border-radius:0!important;
+  background:#FFFFFF!important;overflow:visible!important;
+}
+
+/* ③ 각 행: 선·그림자·모서리 둥글림 없음 */
+html body #mp594Mentor #mp594Tabs>button,
+html body #mp622Easy #mp622Tabs>button{
+  border:0!important;box-shadow:none!important;border-radius:0!important;
+}
+html body #mp594Mentor #mp594Tabs>button:nth-child(n+2),
+html body #mp622Easy #mp622Tabs>button:nth-child(n+2){border-top:0!important;box-shadow:none!important}
+html body #mp594Mentor #mp594Tabs>button:not([aria-pressed="true"]),
+html body #mp622Easy #mp622Tabs>button:not([aria-pressed="true"]){
+  background:#FFFFFF!important;border:0!important;box-shadow:none!important;
+}
+
+/* ① 활성 메뉴: 연민트 flat 배경만 */
+html body #mp594Mentor #mp594Tabs>button[aria-pressed="true"],
+html body #mp622Easy #mp622Tabs>button[aria-pressed="true"]{
+  background:#EEF6F1!important;color:#064E3B!important;border:0!important;box-shadow:none!important;
+}
+html body #mp594Mentor #mp594Tabs>button[data-tab594="analysis"][aria-pressed="true"],
+html body #mp594Mentor #mp594Tabs>button[data-tab594="portfolio"][aria-pressed="true"]{
+  background:#EEF6F1!important;color:#6B4A0E!important;border:0!important;box-shadow:none!important;
+}
+
+/* ④ 시돈시 안내 바: 바깥 테두리·그림자 삭제, 안쪽 말풍선 테두리·꼬리 삭제 */
+html body #mp594Mentor>.mp540-guide,
+html body #mp622Easy>.mp540-guide{
+  border:0!important;box-shadow:none!important;
+}
+html body #mp594Mentor>.mp540-guide p,
+html body #mp622Easy>.mp540-guide p{
+  border:0!important;box-shadow:none!important;background:#EEF5F1!important;
+}
+html body #mp594Mentor>.mp540-guide p::before,
+html body #mp594Mentor>.mp540-guide p::after,
+html body #mp622Easy>.mp540-guide p::before,
+html body #mp622Easy>.mp540-guide p::after{content:none!important;display:none!important;border:0!important}
+
+/* ⑤ 쉬운 AI+ '자료 확인' 회색 바: 테두리·그림자 없음 확정 */
+html body #mp622Easy .mp624-datestamp{
+  border:0!important;box-shadow:none!important;
+}
+</style>
+
 </body></html>

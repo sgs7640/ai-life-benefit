@@ -2174,7 +2174,7 @@ $('mp619AIForm').onsubmit=e=>{e.preventDefault();generate()};
 $('mp619AIForm').addEventListener('input',()=>{$('mp619Prompt').value='';$('mp619Status').textContent=''});
 $('mp619Copy').onclick=()=>{if(!$('mp619Prompt').value&&!generate())return;return window.mp636Request.copy($('mp619Prompt').value,$('mp619Prompt'),$('mp619Status'));};
 const HOT_ACCENTS=['#2563eb','#047857','#7c3aed','#b45309','#7c3aed','#d97706','#956519','#1768cf','#1768cf'],HOT_TINTS=['#EDF4FF','#E9F6F0','#F2EEFF','#FCF2E6','#F2EEFF','#FEF4E4','#F7F1E4','#EBF3FE','#EBF3FE'],HOT_RIMS=['#C9DBFB','#BFE3D3','#D8CCFA','#EDD3AE','#D8CCFA','#F2D9A8','#E3D2AF','#C2DAF7','#C2DAF7'];
-const pager=document.createElement('div');pager.id='mp619BuildPager';pager.hidden=true;pager.innerHTML='<button type="button" class="mp690-brandbar mp721-bar" aria-label="머니플러스 · 홈으로 이동"><img class="mp690-badge" src="logo-dark.svg?v=591" alt="" width="20" height="20"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶으로</span></button><div class="mp721-head"><span class="mp721-mark" aria-hidden="true"></span><div class="mp721-copy"><h2 tabindex="0" id="mp619Title"></h2><p><span id="mp619Desc"></span><span id="mp619Count"></span></p></div><button id="mp619Back" type="button">‹ 모으다</button></div>';sub.before(pager);
+const pager=document.createElement('div');pager.id='mp619BuildPager';pager.hidden=true;pager.innerHTML='<button type="button" class="mp690-brandbar mp721-bar" aria-label="머니플러스 · 홈으로 이동"><span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span></button><div class="mp721-head"><span class="mp721-mark" aria-hidden="true"></span><div class="mp721-copy"><h2 tabindex="0" id="mp619Title"></h2><p><span id="mp619Desc"></span><span id="mp619Count"></span></p></div><button id="mp619Back" type="button">‹ 모으다</button></div>';sub.before(pager);
 pager.querySelector('.mp721-bar').addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
 function current(){if(!body.classList.contains('mp619-build-detail'))return -1;return groups.findIndex(g=>g.ids.some(id=>$(id)&&!$(id).hidden))}
 function sync(){
@@ -2934,7 +2934,7 @@ body.detail-page:has(#mp617Talk:not([hidden])) main>.mp-brand-header,body.detail
   const b=document.createElement('button');
   b.type='button';b.className='mp690-brandbar';
   b.setAttribute('aria-label','머니플러스 · 홈으로 이동');
-  b.innerHTML='<img class="mp690-badge" src="logo-dark.svg?v=591" alt="" width="20" height="20"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶으로</span>';
+  b.innerHTML='<span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span>';
   b.addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
   panel.prepend(b);
  }
@@ -3038,7 +3038,7 @@ main>.mp720-head p{margin:2px 0 0!important;font-size:13px!important;line-height
 (()=>{
  const main=document.querySelector('main');if(!main)return;
  const bar=document.createElement('div');bar.className='mp720-bar';bar.hidden=true;
- bar.innerHTML='<img class="mp690-badge" src="logo-dark.svg?v=591" alt="" width="20" height="20"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶으로</span><button type="button" class="mp720-intro" aria-label="브랜드 소개">소개</button>';
+ bar.innerHTML='<span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span><button type="button" class="mp720-intro" aria-label="브랜드 소개">소개</button>';
  const head=document.createElement('div');head.className='mp720-head';head.hidden=true;
  head.innerHTML='<span class="mp720-mark"><img src="logo-dark.svg?v=591" alt="머니플러스"></span><div class="mp720-copy"><h2></h2><p></p></div>';
  let last='';
@@ -3048,7 +3048,7 @@ main>.mp720-head p{margin:2px 0 0!important;font-size:13px!important;line-height
   if(!sub){if(!bar.hidden)bar.hidden=true;if(!head.hidden)head.hidden=true;last='';return}
   const save=document.body.classList.contains('mp564-save')||sub.classList.contains('mp637Savings');
   const mode=save?'save':'grow';
-  if(mode!==last){last=mode;head.querySelector('h2').textContent=save?'모으다':'불리다';head.querySelector('p').textContent=save?'저축·금융·생활혜택':'투자·미래자산';const mark=head.querySelector('.mp720-mark'),badge=bar.querySelector('.mp690-badge');if(save){head.classList.remove('mp810-grow');head.classList.add('mp813-save');mark.innerHTML='<span class="mp606Mark mp813-mark" aria-hidden="true"><span class="mp606Glyph">S<sup>+</sup></span></span>';if(badge&&!badge.classList.contains('mp813-mini'))badge.outerHTML='<span class="mp690-badge mp606Mark mp813-mini" aria-hidden="true"><span class="mp606Glyph">S<sup>+</sup></span></span>'}else{head.classList.remove('mp813-save');head.classList.add('mp810-grow');mark.innerHTML='<span class="mp606Mark mp627I mp810-mark" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span>';if(badge&&!badge.classList.contains('mp810-mini'))badge.outerHTML='<span class="mp690-badge mp606Mark mp627I mp810-mini" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span>'}}
+  if(mode!==last){last=mode;head.querySelector('h2').textContent=save?'모으다':'불리다';head.querySelector('p').textContent=save?'저축·금융·생활혜택':'투자·미래자산';const mark=head.querySelector('.mp720-mark'),badge=bar.querySelector('.mp690-badge');if(save){head.classList.remove('mp810-grow');head.classList.add('mp813-save');mark.innerHTML='<span class="mp606Mark mp813-mark" aria-hidden="true"><span class="mp606Glyph">S<sup>+</sup></span></span>';}else{head.classList.remove('mp813-save');head.classList.add('mp810-grow');mark.innerHTML='<span class="mp606Mark mp627I mp810-mark" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span>';}}
   const sb=document.getElementById('mp770SaveBubble');
   const follow=(sb&&sb.parentNode===sub.parentNode&&sb.previousElementSibling===head)?sb:sub;
   if(bar.nextElementSibling!==head||head.nextElementSibling!==follow){sub.parentNode.insertBefore(bar,follow);bar.after(head)}
@@ -3178,7 +3178,7 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
   {panel:'mp552Panel',tab:4,title:'복리마법',desc:'시간이 만드는 자산의 기적',icon:'mp618compound',mc:'#7c3aed',mt:'#F2EEFF',mb:'#D8CCFA'}
  ];
  const pager=document.createElement('div');pager.id='mp722GrowPager';pager.hidden=true;
- pager.innerHTML='<button type="button" class="mp690-brandbar mp722-bar" aria-label="머니플러스 · 홈으로 이동"><span class="mp690-badge mp606Mark mp627I mp810-mini" aria-hidden="true"><span class="mp606Glyph">I<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶으로</span></button><div class="mp722-head"><span class="mp722-mark" aria-hidden="true"></span><div class="mp722-copy"><h2 tabindex="0" id="mp722Title"></h2><p><span id="mp722Desc"></span><span id="mp722Count"></span></p></div></div>';
+ pager.innerHTML='<button type="button" class="mp690-brandbar mp722-bar" aria-label="머니플러스 · 홈으로 이동"><span class="mp690-badge mp606Mark mp816-mini" aria-hidden="true"><span class="mp606Glyph">M<sup>+</sup></span></span><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span></button><div class="mp722-head"><span class="mp722-mark" aria-hidden="true"></span><div class="mp722-copy"><h2 tabindex="0" id="mp722Title"></h2><p><span id="mp722Desc"></span><span id="mp722Count"></span></p></div></div>';
  subnav.before(pager);
  pager.querySelector('.mp722-bar').addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
  const originals=items.map(it=>it[3]),TOTAL=META.length;
@@ -4532,8 +4532,8 @@ try{
   const b=bar.querySelector('.mp690-badge');
   if(!b)return;
   const sp=document.createElement('span');
-  sp.className='mp690-badge mp606Mark mp813-mini';sp.setAttribute('aria-hidden','true');
-  sp.innerHTML='<span class="mp606Glyph">S<sup>+</sup></span>';
+  sp.className='mp690-badge mp606Mark mp816-mini';sp.setAttribute('aria-hidden','true');
+  sp.innerHTML='<span class="mp606Glyph">M<sup>+</sup></span>';
   b.replaceWith(sp);bar.dataset.mp813='1';
  };
  if(typeof MutationObserver!=='undefined')new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});
@@ -4765,7 +4765,7 @@ function injectIcons(){
 
 /* ④-C 얇은 브랜드 바 미니 배지: mp690-brandbar의 로고 이미지를 G+ / A+ 아웃라인 배지로 교체 */
 function swapMini(){
-  const map={mp594Mentor:['g','G'],mp622Easy:['a','A']};
+  const map={};
   for(const id in map){
     const bar=document.querySelector('#'+id+'>.mp690-brandbar'); if(!bar) continue;
     const b=bar.querySelector('.mp690-badge'); if(!b||b.classList.contains('mp814-mini')) continue;
@@ -4916,6 +4916,95 @@ try{
  }
  setTimeout(fit,60); setTimeout(fit,700); setTimeout(fit,1700);
 }catch(e){ console.error('mp815',e); }
+})();
+</script>
+
+<style id="mp816-brandbar-css">
+/* 2026-12-25: 전 서브화면 상단 머니플러스 브랜드 바 통일 — 순백 바탕 · 통일 M+ 아웃라인 배지 · 슬로건 '으로' 제거 */
+html body main>.mp720-bar,
+html body #mp619BuildPager>.mp721-bar,
+html body #mp722GrowPager>.mp722-bar,
+html body #mp622Easy>.mp690-brandbar,
+html body #mp594Mentor>.mp690-brandbar,
+html body #mp592Income>.mp690-brandbar,
+html body #mp617Talk>.mp690-brandbar{
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  border:0!important;border-bottom:1px solid #EEF2F0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
+html body main>.mp720-bar:active,
+html body #mp619BuildPager>.mp721-bar:active,
+html body #mp722GrowPager>.mp722-bar:active,
+html body #mp622Easy>.mp690-brandbar:active,
+html body #mp594Mentor>.mp690-brandbar:active,
+html body #mp592Income>.mp690-brandbar:active,
+html body #mp617Talk>.mp690-brandbar:active{background:#F7FAF8!important}
+html body main>.mp720-bar .mp690-badge.mp816-mini,
+html body #mp619BuildPager>.mp721-bar .mp690-badge.mp816-mini,
+html body #mp722GrowPager>.mp722-bar .mp690-badge.mp816-mini,
+html body #mp622Easy>.mp690-brandbar .mp690-badge.mp816-mini,
+html body #mp594Mentor>.mp690-brandbar .mp690-badge.mp816-mini,
+html body #mp592Income>.mp690-brandbar .mp690-badge.mp816-mini,
+html body #mp617Talk>.mp690-brandbar .mp690-badge.mp816-mini{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 20px!important;width:20px!important;height:20px!important;min-width:20px!important;max-width:20px!important;
+  border-radius:5px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;color:#064637!important;
+  border:1.5px solid #064637!important;box-shadow:none!important;overflow:hidden!important;--mp606-size:22px!important;
+}
+html body main>.mp720-bar .mp690-badge.mp816-mini .mp606Glyph,
+html body #mp619BuildPager>.mp721-bar .mp690-badge.mp816-mini .mp606Glyph,
+html body #mp722GrowPager>.mp722-bar .mp690-badge.mp816-mini .mp606Glyph,
+html body #mp622Easy>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph,
+html body #mp594Mentor>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph,
+html body #mp592Income>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph,
+html body #mp617Talk>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph{
+  font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;font-weight:900!important;
+  line-height:1!important;letter-spacing:-.03em!important;color:#064637!important;
+}
+html body main>.mp720-bar .mp690-badge.mp816-mini .mp606Glyph sup,
+html body #mp619BuildPager>.mp721-bar .mp690-badge.mp816-mini .mp606Glyph sup,
+html body #mp722GrowPager>.mp722-bar .mp690-badge.mp816-mini .mp606Glyph sup,
+html body #mp622Easy>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup,
+html body #mp594Mentor>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup,
+html body #mp592Income>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup,
+html body #mp617Talk>.mp690-brandbar .mp690-badge.mp816-mini .mp606Glyph sup{
+  position:relative!important;top:-.42em!important;font-size:.62em!important;font-weight:900!important;
+  line-height:1!important;color:#064637!important;margin:0 0 0 .02em!important;
+}
+
+/* 불리다 메인 5개 메뉴 리스트 구분선(1px #EEF2F0) 제거 */
+html body.mp554-core .core-sub.grow-five:not(.mp637Savings)>button.mp618Card:not(.mp568-save),
+html body.mp554-core .core-sub.grow-five:not(.mp637Savings)>button.mp618Card.mp600CompoundLink{border-top:0!important;border-top-color:transparent!important}
+/* 투자의 신+ 6개 메뉴 리스트 구분선(1px #EEF2F0) 제거 (쉬운 AI+ 는 유지) */
+html body #mp594Mentor #mp594Tabs>button:nth-child(n+2){border-top:0!important}
+
+/* 불리다 하위(투자상품·자산전망 포함) 고정 헤더: 브랜드 바 + 메뉴 제목을 함께 고정해 브랜드 바가 가려지지 않게 */
+html body.mp722-grow-detail #mp722GrowPager:not([hidden]){top:4px!important}
+</style>
+<script id="mp816-brandbar-js">
+(()=>{
+'use strict';
+try{
+ /* 투자상품·자산전망은 페이지 중간 섹션까지 스크롤된 상태로 열려 브랜드 바가 위로 가려졌다.
+    고정 헤더 높이 계산에 브랜드 바 높이를 포함시켜 바 + 메뉴 제목이 함께 상단에 고정되게 한다. */
+ const body=document.body,doc=document.documentElement,pager=document.getElementById('mp722GrowPager');
+ function fullHead(){
+  if(!pager||!body.classList.contains('mp722-grow-detail')||pager.hidden||!pager.getClientRects().length) return 0;
+  return Math.max(0,Math.round(pager.getBoundingClientRect().height+4));
+ }
+ const orig=window.mp811StickyHead;
+ window.mp811StickyHead=function(){const v=fullHead();return v||(orig?orig.apply(this,arguments):0)};
+ function sync(){const v=fullHead();if(v)doc.style.setProperty('--mp811-sticky-h',v+'px')}
+ let q=0;function sched(){if(q)return;q=requestAnimationFrame(()=>{q=0;try{sync()}catch(e){}})}
+ if(typeof MutationObserver!=='undefined'){
+  new MutationObserver(sched).observe(body,{attributes:true,attributeFilter:['class']});
+  if(pager)new MutationObserver(sched).observe(pager,{attributes:true,attributeFilter:['hidden','style']});
+ }
+ window.addEventListener('resize',sched,{passive:true});
+ [0,120,400,900,1800].forEach(t=>setTimeout(sched,t));
+ sched();
+}catch(e){console.error('mp816',e)}
 })();
 </script>
 </body></html>

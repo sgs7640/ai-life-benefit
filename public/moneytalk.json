@@ -39,34 +39,52 @@
   },
   "videos": [
     {
+      "id": "yt-3week-2026",
+      "source": "시돈시",
+      "badge": "공개 예정",
+      "title": "비전문가 3주 앱 제작기",
+      "officialTitle": "",
+      "line": "",
+      "url": "https://www.youtube.com/@sidonshi",
+      "thumb": "assets/yt-3week-thumb-light.webp",
+      "kind": "youtube",
+      "art": ""
+    },
+    {
       "id": "ktv-etf",
       "source": "KTV 국민방송",
       "badge": "2분 6초",
-      "title": "ETF 분배금, 고정 수익으로 오해하면 안 되는 이유",
+      "title": "분배금, 진짜 공짜일까?",
+      "officialTitle": "ETF 분배금, 고정 수익으로 오해하면 안 되는 이유",
       "line": "분배금은 새로 생긴 돈이 아니라 자산을 꺼내 주는 것",
       "url": "https://www.youtube.com/watch?v=Ii7uH8z_YZg",
-      "thumb": "https://i.ytimg.com/vi/Ii7uH8z_YZg/hqdefault.jpg",
-      "kind": "youtube"
-    },
-    {
-      "id": "krx-ani",
-      "source": "KRX 아카데미 · 한국거래소",
-      "badge": "애니 6편",
-      "title": "애니메이션으로 보는 ETF 이야기",
-      "line": "ETF의 이해부터 레버리지·인버스 위험까지 짧게",
-      "url": "https://main.krxverse.co.kr/krx-academy/etf/ani-etf",
       "thumb": "",
-      "kind": "official"
+      "kind": "youtube",
+      "art": "mint"
     },
     {
       "id": "kcie-17",
       "source": "전국투자자교육협의회",
       "badge": "13분 31초",
-      "title": "[구해줘! ETF #17] 레버리지와 인버스 ETF",
+      "title": "레버리지 2배, 수익도 2배일까?",
+      "officialTitle": "[구해줘! ETF #17] 레버리지와 인버스 ETF",
       "line": "이익도 손해도 커지는 레버리지·인버스의 원리",
       "url": "https://kcie.or.kr/elearning/etf/102/",
       "thumb": "",
-      "kind": "official"
+      "kind": "official",
+      "art": "sky"
+    },
+    {
+      "id": "krx-ani",
+      "source": "KRX 아카데미",
+      "badge": "애니 6편",
+      "title": "ETF 6편으로 끝내기!",
+      "officialTitle": "애니메이션으로 보는 ETF 이야기",
+      "line": "ETF의 이해부터 레버리지·인버스 위험까지 짧게",
+      "url": "https://main.krxverse.co.kr/krx-academy/etf/ani-etf",
+      "thumb": "",
+      "kind": "official",
+      "art": "lilac"
     }
   ],
   "note": "영상은 공식·교육용 출처만 연결했습니다. 특정 종목 추천이나 매수 권유가 아닙니다.",

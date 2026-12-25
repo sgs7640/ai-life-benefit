@@ -4739,7 +4739,7 @@ if(row&&guide&&!$('mp814VideoTile')){
 function paintHome(){
   if(!home) return;
   const img=home.querySelector('img'), st=home.querySelector('strong'), sm=home.querySelector('small');
-  const thumb=state.thumb||'assets/yt-3week-thumb.webp';
+  const thumb='assets/yt-3week-thumb-light.webp'; /* mp829: 홈 타일은 밝은 v3 썸네일(머니톡톡과 동일 파일), 머니톡톡 탭의 state.thumb는 그대로 */
   if(img.getAttribute('src')!==thumb){ img.setAttribute('src',thumb); img.alt=state.title; }
   st.textContent=state.title;
   sm.replaceChildren();
@@ -5730,14 +5730,28 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 </script>
 
-<style id="mp827-home-soft-dark-thumb-css">
-/* 2026-12-25: 홈 '비전문가 3주 앱 제작기' 다크 썸네일을 홈 타일에서만 살짝 연하게 완화(2안) — 다크 네이비 톤·텍스트 가독성 유지, 밝기·채도·투명도만 부드럽게. 머니톡톡 탭 카드는 건드리지 않는다. */
+<style id="mp829-home-light-thumb-unified-css">
+/* 2026-12-25 (mp829): 홈 '비전문가 3주 앱 제작기' 썸네일을 밝은 흰색 v3(assets/yt-3week-thumb-light.webp — 머니톡톡에서 쓰는 것과 같은 파일)로 교체하고
+   한우플러스 최신 확정 스타일(hp607 / 12ff142)과 똑같은 밝은 톤 강조 적용 — 위 메뉴·한플·머니톡톡과 통일.
+   ① img: 대비·채도 살짝 올리고 밝기만 살짝 낮춰 흰 배경 위에서도 글자·화면이 또렷하게
+   ② 테두리: 1.5px 민트그린 #8dc4a5 안쪽 링 + 바깥 초록 그림자
+   ③ ▶ 재생 버튼: 진녹색 #125033 + 선명한 흰색 2px 링
+   타일 크기(390 158×88.9 / 360 140×78.8)·위치·텍스트·클릭 동작은 mp821/815 그대로, 머니톡톡 탭은 건드리지 않는다. */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
-  background:#FFFFFF!important;
+  position:relative!important;background:#FFFFFF!important;
+  box-shadow:0 5px 14px rgba(22,91,58,.22)!important;
 }
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb img{
-  filter:brightness(1.08) saturate(.78) contrast(.92)!important;
-  opacity:.86!important;
+  filter:contrast(1.08) saturate(1.18) brightness(.95)!important;
+  opacity:1!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb::after{
+  content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;
+  box-shadow:inset 0 0 0 1.5px #8dc4a5!important;pointer-events:none!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{
+  background:#125033!important;color:#fff!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 3px 10px rgba(22,91,58,.32)!important;
 }
 </style>
 

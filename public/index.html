@@ -6002,33 +6002,53 @@ html body #mpNewsPage>.mp540-guide p::before,html body #mpNewsPage>.mp540-guide 
 </style>
 
 <style id="mp831-home-news-ticker-css">
-/* 2026-12-26 (mp831): 홈 5메뉴 바로 아래 1줄 머플뉴스 티커 — 순백·무테두리 #F4F8F6 pill(높이 38px) · 오늘의 핵심 3선(복지/생활비/투자) 1/3→2/3→3/3 자동 전환(4.5초)
-   기존 5메뉴·제작기 썸네일·시돈시 안내·한우플러스/행복플러스·하단 내비는 그대로 두고 그리드 행만 한 칸씩 내린다. 데이터가 없거나 3건이 안 되면 hidden 그대로라 원래 배치와 동일하다. */
+/* 2026-12-26 (mp831 → mp833): 홈 5메뉴 바로 아래 머플뉴스 '오늘의 핵심 3선'을 2줄 강조 카드로 확대 — 뉴스가 홈의 중심이 된다.
+   ① 카드: 높이 78~82px · width 100% · padding 8px 12px 8px 14px · border-radius 14px · 테두리 0 · 순백 위 연민트 #F1F8F4 + 왼쪽 3px #165B3A 포인트 바
+   ② 상단 메타 1줄: 카테고리 배지(복지 #2563eb / 생활비 #047857 / 투자 #6d28d9) + 초록 점 + '실시간 핵심 뉴스' ｜ 우측 '1/3 ›'
+   ③ 하단 헤드라인: 14.5~15.5px · 750 · line-height 1.32 · 최대 2줄(-webkit-line-clamp:2) — 제목이 어중간하게 잘리지 않는다
+   ④ 전환 시 0.25s opacity/translateY 페이드 슬라이드(reduced-motion 이면 생략). 4.5초 자동 전환·호버/터치 일시정지·클릭 시 머플뉴스 이동은 그대로.
+   데이터가 없거나 3건이 안 되면 hidden → 원래 3행 배치 그대로. */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])){grid-template-rows:auto auto auto auto!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker{
   grid-column:1/-1!important;grid-row:1!important;
-  display:flex!important;align-items:center!important;gap:7px!important;
-  width:100%!important;height:38px!important;min-height:0!important;max-height:38px!important;min-width:0!important;
-  box-sizing:border-box!important;margin:1px 0!important;padding:0 10px!important;
-  background:#F4F8F6!important;background-image:none!important;
-  border:0!important;border-radius:12px!important;box-shadow:none!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:3px!important;
+  width:100%!important;height:clamp(78px,21.2vw,82px)!important;min-height:0!important;max-height:none!important;min-width:0!important;
+  box-sizing:border-box!important;margin:1px 0 3px!important;padding:8px 12px 8px 14px!important;
+  background:#F1F8F4!important;background-image:none!important;
+  border:0!important;border-radius:14px!important;box-shadow:inset 3px 0 0 0 #165B3A!important;
   color:#172b4d!important;text-align:left!important;font:inherit!important;font-weight:700!important;
   cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden!important;
 }
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker[hidden]{display:none!important}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker:active{background:#E9F1ED!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker:active{background:#E7F2EC!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker:focus-visible{outline:2px solid #07523c!important;outline-offset:-2px!important}
-#mp831Ticker .mp831-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#fff;background:var(--c,#2563eb);white-space:nowrap}
-#mp831Ticker .mp831-title{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:#172b4d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mp831Ticker .mp831-count{flex:0 0 auto;font-size:11px;font-weight:800;line-height:1;color:#64748b;white-space:nowrap;letter-spacing:.01em}
+#mp831Ticker .mp831-meta{display:flex!important;align-items:center!important;gap:6px!important;width:100%!important;min-width:0!important;flex:0 0 auto!important}
+#mp831Ticker .mp831-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#fff;background:var(--c,#2563eb);white-space:nowrap}
+#mp831Ticker .mp831-dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:#22c55e;margin-left:1px;box-shadow:0 0 0 3px rgba(34,197,94,.16);animation:mp831Pulse 1.8s ease-in-out infinite}
+#mp831Ticker .mp831-label{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#4b7a68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mp831Ticker .mp831-count{flex:0 0 auto;margin-left:auto;font-size:11px;font-weight:800;line-height:1;color:#165B3A;white-space:nowrap;letter-spacing:.01em}
+#mp831Ticker .mp831-title{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  flex:0 0 auto!important;min-width:0!important;min-height:2.64em!important;max-height:2.64em!important;
+  font-size:clamp(14.5px,3.97vw,15.5px)!important;font-weight:750!important;line-height:1.32!important;letter-spacing:-.025em!important;
+  color:#172b4d!important;word-break:keep-all!important;overflow-wrap:anywhere!important;overflow:hidden!important;white-space:normal!important;text-overflow:clip!important;
+}
+#mp831Ticker .mp831-title.mp831-anim{animation:mp831In .25s ease both}
+@keyframes mp831In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mp831Pulse{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(34,197,94,.16)}50%{opacity:.4;box-shadow:0 0 0 5px rgba(34,197,94,.06)}}
+@media (prefers-reduced-motion: reduce){
+ #mp831Ticker .mp831-title.mp831-anim{animation:none!important}
+ #mp831Ticker .mp831-dot{animation:none!important}
+}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{grid-row:2!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp553Guide{grid-row:3!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile{grid-row:4!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile{grid-row:4!important}
 </style>
 <script id="mp831-home-news-ticker-js">
-/* 2026-12-26 (mp831): 홈 1줄 머플뉴스 티커 — news.json items에서 맞춤복지·생활비 절약·투자정보 각 1건(머플뉴스 '오늘의 핵심 3선'과 같은 선정 로직).
-   네트워크 지연·오류·3건 미만이면 표시하지 않는다(가짜 문구 없음). 제목은 textContent로만 넣는다. */
+/* 2026-12-26 (mp831 → mp833): 홈 머플뉴스 강조 카드 — news.json items에서 맞춤복지·생활비 절약·투자정보 각 1건(머플뉴스 '오늘의 핵심 3선'과 같은 선정 로직).
+   네트워크 지연·오류·3건 미만이면 표시하지 않는다(가짜 문구 없음). 제목은 textContent로만 넣는다.
+   전환(paint(true)) 때 제목에 mp831-anim 클래스를 다시 붙여 0.25s 페이드 슬라이드(둘레 CSS)를 재생한다. */
 (()=>{
 'use strict';
 try{
@@ -6038,24 +6058,31 @@ try{
  const INTERVAL=4500;
  const button=document.createElement('button');
  button.type='button'; button.id='mp831Ticker'; button.className='mp831-ticker'; button.hidden=true;
+ const meta=document.createElement('span'); meta.className='mp831-meta';
  const badge=document.createElement('span'); badge.className='mp831-badge';
- const title=document.createElement('span'); title.className='mp831-title';
+ const dot=document.createElement('span'); dot.className='mp831-dot'; dot.setAttribute('aria-hidden','true');
+ const label=document.createElement('span'); label.className='mp831-label'; label.textContent='실시간 핵심 뉴스';
  const count=document.createElement('span'); count.className='mp831-count';
- button.append(badge,title,count);
+ meta.append(badge,dot,label,count);
+ const title=document.createElement('span'); title.className='mp831-title';
+ button.append(meta,title);
  row.insertBefore(button,row.firstChild);
  let picks=[], index=0, timer=0, hovered=false, pressed=false;
  const reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
- function paint(){
+ function paint(animate){
   if(!picks.length)return;
   const cur=picks[index];
   badge.textContent=cur.label; badge.style.setProperty('--c',cur.color);
-  title.textContent=cur.n.title;
+  if(title.textContent!==cur.n.title){
+   title.textContent=cur.n.title;
+   if(animate){ title.classList.remove('mp831-anim'); void title.offsetWidth; title.classList.add('mp831-anim'); }
+  }
   count.textContent=(index+1)+'/'+picks.length+' ›';
-  button.setAttribute('aria-label','오늘의 핵심 3선 '+(index+1)+'/'+picks.length+' · '+cur.n.title+' · 누르면 머플뉴스 열기');
+  button.setAttribute('aria-label','오늘의 핵심 3선 '+(index+1)+'/'+picks.length+' · '+cur.label+' · '+cur.n.title+' · 누르면 머플뉴스 열기');
  }
  function stop(){ if(timer){clearInterval(timer);timer=0} }
  function canRun(){ return picks.length>1 && !hovered && !pressed && !document.hidden && !(reduce&&reduce.matches) }
- function sync(){ stop(); if(canRun()) timer=setInterval(()=>{ index=(index+1)%picks.length; paint() }, INTERVAL); }
+ function sync(){ stop(); if(canRun()) timer=setInterval(()=>{ index=(index+1)%picks.length; paint(true) }, INTERVAL); }
  function refit(){ if(typeof window.mp811FitHome!=='function')return; requestAnimationFrame(()=>{ try{window.mp811FitHome()}catch(e){} }); }
  function show(items){
   const list=Array.isArray(items)?items:[];
@@ -6065,7 +6092,7 @@ try{
    if(n) next.push({n,label,color});
   }
   if(next.length!==3){ picks=[]; index=0; stop(); button.hidden=true; refit(); return; }
-  picks=next; index=0; paint();
+  picks=next; index=0; title.classList.remove('mp831-anim'); paint(false);
   if(button.hidden){ button.hidden=false; refit(); }
   sync();
  }
@@ -6120,5 +6147,76 @@ html body #mpNewsPage .mp-live-bm{
 }
 html body #mpNewsPage .mp-live-bm[aria-pressed="true"]{color:#b45309!important;background:#fff7e6!important}
 html body #mpNewsPage .mp-live-bm:active{background:#EAF1ED!important}
+</style>
+<style id="mp833-home-compact-video-css">
+/* 2026-12-26 (mp833): 홈 '비전문가 3주 앱 제작기' 카드를 52px 슬림 1줄 바(미니 썸네일 68×38 · 제목 13px 1줄 · 서브 11px 1줄 · ›)로 축소 — 뉴스 강조 카드와 무게중심을 바꾼다.
+   mp814/mp815/mp829 가 만든 DOM(#mp814VideoTile)·클래스(.mp814-thumb/img/play/copy/strong/small/badge/go)·클릭 핸들러·썸네일 URL 바인딩·coming_soon→URL 전환은 건드리지 않고 크기·여백·글자 크기만 덮어쓴다. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{
+  height:52px!important;min-height:52px!important;max-height:52px!important;
+  padding:5px 12px!important;column-gap:10px!important;
+  box-sizing:border-box!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:68px!important;height:38px!important;aspect-ratio:auto!important;border-radius:7px!important;
+  box-shadow:0 2px 6px rgba(22,91,58,.20)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb::after{
+  border-radius:7px!important;box-shadow:inset 0 0 0 1.25px #8dc4a5!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{
+  width:17px!important;height:17px!important;font-size:7px!important;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.92),0 2px 5px rgba(22,91,58,.30)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy{gap:1px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy strong{
+  font-size:13px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.03em!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy small{
+  font-size:11px!important;line-height:1.25!important;font-weight:650!important;gap:5px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-badge{
+  font-size:9.5px!important;padding:1px 5px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-go{
+  font-size:18px!important;color:#86AB9D!important;
+}
+@media (max-width:370px){
+ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{width:64px!important;height:36px!important}
+ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{width:16px!important;height:16px!important;font-size:6.5px!important}
+}
+</style>
+<style id="mp834-home-talk-mascot-left-css">
+/* 2026-12-26 (mp834): 홈 머니톡톡 줄 — ① 캐릭터를 말풍선 왼쪽으로(배치 반전) ② 캐릭터 45.5→36px(-21%)·라벨 13.65→11.5px·말풍선 안쪽 여백 8→6px 로 줄 높이를 슬림하게
+   ③ 말풍선 꼬리는 오른쪽 → 왼쪽(캐릭터 쪽)을 향하도록 반전(mp815 꼬리 SVG를 좌우 반전해 왼쪽에 붙임) ④ 클릭 동작·DOM(#mp553Guide/#mpMascotOpen/#mpEduMessage/#mp618Attribution)은 그대로. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide{
+  grid-template-columns:auto minmax(0,1fr)!important;
+  column-gap:24px!important;
+  padding:5px 8px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{
+  grid-column:1!important;grid-row:1!important;
+  justify-self:start!important;align-self:center!important;
+  min-width:0!important;width:auto!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack :is(#mpMascotOpen,#mpMascot){
+  width:36px!important;height:36px!important;min-width:36px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{
+  font-size:11.5px!important;line-height:1.1!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mpBubble{
+  grid-column:2!important;grid-row:1!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp604Speech{
+  padding:6px 10px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp604Speech::after{
+  right:auto!important;left:-24px!important;
+  transform:translateY(-50%) scaleX(-1)!important;
+}
+@media (max-width:370px){
+ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack :is(#mpMascotOpen,#mpMascot){width:34px!important;height:34px!important;min-width:34px!important}
+ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{font-size:11px!important}
+}
 </style>
 </body></html>

@@ -5269,5 +5269,28 @@ try{
 }catch(e){console.error('mp820',e)}
 })();
 </script>
+<style id="mp821-home-borderless-css">
+/* 2026-12-25: 메인 홈 내부 희미한 1px 구분선(#EEF2F0)·경계선 전면 삭제 → 순백 캔버스 + 유튜브 썸네일 25~30% 확대 */
+
+/* ① 구분선·경계선 전면 삭제 (메뉴 블록 하단 / 영상 카드 / 시돈시 영역 / 한우플러스·행복플러스) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{border:0!important;border-top:0!important;box-shadow:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide{border:0!important;border-top:0!important;box-shadow:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile{border:0!important;box-shadow:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile{border-left:0!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav:has(>.mp618Home:not([hidden])){box-shadow:none!important;border:0!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp595MentorTile,#mp592IncomeTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){border:0!important;box-shadow:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow{border:0!important;box-shadow:none!important}
+
+/* ② 유튜브 썸네일 16:9 확대: 390 158×88.9 / 360 140×78.75 (기존 124×69.7 / 108×60.75 대비 약 +27~30%) — 위아래 안쪽 패딩 최소화(7→4px) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{padding-top:4px!important;padding-bottom:4px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:clamp(124px,calc(60vw - 76px),158px)!important;
+  height:auto!important;aspect-ratio:16/9;border-radius:11px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{
+  width:30px!important;height:30px!important;font-size:12px!important;
+}
+</style>
 </body></html>
 

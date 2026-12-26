@@ -4052,19 +4052,17 @@ function renderTalk(data){
       if(timg){
         const img=document.createElement('img'); img.src=timg; img.alt=''; img.width=640; img.height=360; img.loading='lazy'; img.decoding='async'; img.referrerPolicy='no-referrer'; img.onerror=()=>img.remove(); th.append(img);
         th.classList.add('p1-light');
-        const pl=document.createElement('span'); pl.className='p1-play'; pl.setAttribute('aria-hidden','true'); pl.textContent='▶'; th.append(pl);
       } else if(v.art && VART[v.art]){
         const t=mk('span','p1-th '+VART[v.art].cls);
-        t.innerHTML='<span class="p1-th-word">'+VART[v.art].word+'</span><span class="p1-th-art">'+VART[v.art].art+'</span><span class="p1-play" aria-hidden="true">▶</span>';
+        t.innerHTML='<span class="p1-th-word">'+VART[v.art].word+'</span><span class="p1-th-art">'+VART[v.art].art+'</span>';
         th.append(t);
       } else th.textContent=v.kind==='youtube'?'▶':'🏛';
-      if(v.badge){
-        const dur=mk('i','mp-ytbadge'); /* mp840: 길이·편수 텍스트 없이 유튜브 마크만 표시 */
-        dur.innerHTML=YTSVG;
-        th.append(dur);
-      }
+      /* mp847: 썸네일 위 오버레이(▶·유튜브 마크 배지) 삭제 → 카드 하단 출처 줄 앞에 작은 연코랄 유튜브 아이콘 인라인 */
+      const meta=mk('small');
+      if(v.badge){ const ytm=mk('span','mp811-ytmini'); ytm.setAttribute('aria-hidden','true'); ytm.innerHTML=YTSVG; meta.append(ytm); }
+      meta.append(document.createTextNode(v.source||''));
       const copy=mk('span','mp811-vid-copy');
-      copy.append(mk('small',null,v.source||''),mk('strong',null,v.title||v.line||''));
+      copy.append(meta,mk('strong',null,v.title||v.line||''));
       a.append(th,copy);
       vl.append(a);
     });
@@ -4854,13 +4852,15 @@ const row=$('mp595QuickRow'), guide=$('mp553Guide');
 if(row&&guide&&!$('mp814VideoTile')){
   home=document.createElement('button');
   home.type='button'; home.id='mp814VideoTile'; home.className='mp814-home';
-  home.innerHTML='<span class="mp814-thumb"><img alt="" width="640" height="360" decoding="async"><span class="mp814-play" aria-hidden="true">▶</span><span class="mp814-dur" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E06C6C" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg></span></span>'+
+  /* mp847: 썸네일 위 오버레이(우상단 ▶·우하단 유튜브 마크 배지) 삭제 → 그림 가림 0% */
+  home.innerHTML='<span class="mp814-thumb"><img alt="" width="640" height="360" decoding="async"></span>'+
                  '<span class="mp814-copy"><strong></strong><small></small></span>'+
                  '<span class="mp814-go" aria-hidden="true">›</span>';
   home.addEventListener('click',()=>{ if(isLive()){ window.open(safeHttp(state.url),'_blank','noopener,noreferrer'); } else { openTalk(); } });
   guide.after(home);
   if(typeof window.mp811FitHome==='function') window.mp811FitHome();
 }
+const YT_MINI_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E06C6C" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>';
 function paintHome(){
   if(!home) return;
   const img=home.querySelector('img'), st=home.querySelector('strong'), sm=home.querySelector('small');
@@ -4868,7 +4868,10 @@ function paintHome(){
   if(img.getAttribute('src')!==thumb){ img.setAttribute('src',thumb); img.alt=state.title; }
   st.textContent=state.title;
   sm.replaceChildren();
-  const b=document.createElement('span'); b.className='mp814-badge'; b.textContent=isLive()?(state.badge||'유튜브'):'공개 예정';
+  const b=document.createElement('span'); b.className='mp814-badge';
+  /* mp847: '유튜브' 배지 안에 작은 연코랄 유튜브 아이콘 인라인 (썸네일 위 오버레이 제거분을 글씨 영역으로 이동) */
+  if(isLive()){ const ytm=document.createElement('span'); ytm.className='mp814-ytmini'; ytm.setAttribute('aria-hidden','true'); ytm.innerHTML=YT_MINI_SVG; b.append(ytm, document.createTextNode(state.badge||'유튜브')); }
+  else b.textContent='공개 예정';
   sm.append(b, document.createTextNode(isLive()?'지금 보기 ›':'머니톡톡에서 보기 ›'));
   home.setAttribute('aria-label',state.title+' · '+(isLive()?'유튜브에서 보기':'공개 예정 · 머니톡톡에서 보기'));
   /* mp840: 배지에는 길이 텍스트 없이 유튜브 마크만 표시 */
@@ -4883,7 +4886,7 @@ function buildTalkFeature(){
   el.id='mp814TalkFeature';
   if(live){ el.href=safeHttp(state.url); el.target='_blank'; el.rel='noopener noreferrer'; }
   else { el.setAttribute('role','note'); }
-  el.innerHTML='<span class="mp814-tf-thumb"><img alt="" width="640" height="360" decoding="async" loading="lazy"><span class="mp814-play" aria-hidden="true">▶</span></span>'+
+  el.innerHTML='<span class="mp814-tf-thumb"><img alt="" width="640" height="360" decoding="async" loading="lazy"></span>'+
                '<span class="mp814-tf-copy"><span class="mp814-tf-kicker"></span><strong></strong><small></small></span>'+
                '<span class="mp814-tf-go" aria-hidden="true"></span>';
   anchor.before(el);
@@ -6795,4 +6798,27 @@ open();
 }catch(e){}
 })();
 </script>
+<style id="mp847-thumb-clean-css">
+/* 2026-12-26 (mp847): 사용자 지시 "동영상 모두다" — 머니플러스의 모든 동영상 카드(홈 Row1 #mp814VideoTile 1장 + 톡톡 탭 추천 영상 4장 .mp811-vid)의
+   썸네일 위 오버레이(우상단 ▶ 버튼 · 우하단 유튜브 마크 배지)를 전부 삭제해 그림 가림 0%.
+   대신 글씨 영역에 작은 연코랄(#E06C6C) 유튜브 아이콘을 인라인으로 통일 배치:
+   - 홈: '유튜브' 배지(.mp814-badge) 안 아이콘 + 글자
+   - 톡톡: 카드 하단 출처 줄(.mp811-vid-copy small) 앞 아이콘 + 출처
+   레이아웃·높이·썸네일·제목·클릭/링크·뉴스라인·Row3·헤더·내비바는 그대로. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-badge{
+  display:inline-flex!important;align-items:center!important;gap:3px!important;
+}
+html body #mp595QuickRow > #mp814VideoTile .mp814-badge .mp814-ytmini,
+html body #mp617Talk .mp811-vids .mp811-vid-copy small .mp811-ytmini{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;
+  width:12px!important;height:12px!important;
+}
+html body #mp595QuickRow > #mp814VideoTile .mp814-badge .mp814-ytmini svg,
+html body #mp617Talk .mp811-vids .mp811-vid-copy small .mp811-ytmini svg{
+  display:block!important;width:12px!important;height:12px!important;
+}
+html body #mp617Talk .mp811-vids .mp811-vid-copy small{
+  display:flex!important;align-items:center!important;gap:3px!important;
+}
+</style>
 </body></html>

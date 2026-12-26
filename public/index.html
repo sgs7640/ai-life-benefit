@@ -7791,7 +7791,7 @@ html body .mp-srcchip .mp-srcchip-yt svg{width:13.2px!important;height:13.2px!im
 /* 2026-12-26 (mp864): 사용자 선택 "1안"(홈 메뉴↔하단 1줄) + "1️⃣ 추천: 상단 입력/탭 ↔ 결과 목록 경계에만 1px 연한 선(심플 유지)"
    — 최대한 약한 1px 구분선 rgba(22,91,58,.08) (순백 위 ≈ #ECF2EF, #EDF2F0과 같은 톤)을 경계에만 딱 1줄.
    개별 결과·리스트 항목 사이엔 새 선을 넣지 않는다. 레이아웃 높이·스크롤·클릭·스크립트는 건드리지 않는다(의사 요소 절대 배치).
-   ① 홈: 5대 메뉴(#nav) ↔ 하단 영상 타일(#mp814VideoTile) 위 — 좌우 16px 인셋 1줄.
+   ① 홈: 5대 메뉴(#nav) ↔ 하단 영상 타일(#mp814VideoTile) 위 1줄 → 2026-12-26 사용자 요청 "썸윗부분 구분선은 안보이게"로 숨김(서브 ②~⑦는 유지).
    ② 불리다 상세 5탭: sticky 탭바(.mp560tabs) 아래 1줄.
    ③ 투자의 신+ · 쉬운 AI+: 탭 목록 ↔ 아래 패널(.mp594pane / .mp622-pane) 위 1줄.
    ④ 돈돈삶: 상단 2탭(.mp593tabs) ↔ 결과 요약(#mp599IncomeResults) 사이 1줄.
@@ -7799,13 +7799,11 @@ html body .mp-srcchip .mp-srcchip-yt svg{width:13.2px!important;height:13.2px!im
    ⑥ 모으다 상세: AI 입력 폼 카드(.mp812-ai) ↔ 아래 콘텐츠(공식 확인·안내) 경계 1줄 + 금융·절세 3탭(#subnav) ↔ 본문 1줄.
    ⑦ 기존에 너무 진했던 헤드 하단선(#dce8e0)·구분선(#d6e5dc)은 같은 연한 톤으로 정리. */
 
-/* ① 홈 — 5메뉴 ↔ 영상·뉴스 영역 경계 */
+/* ① 홈 — 2026-12-26 사용자 요청 "썸윗부분 구분선은 안보이게": 홈 구분선만 완전히 숨김 (서브 화면 ②~⑦ 선은 유지) */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow{position:relative!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow::before{
-  content:""!important;display:block!important;position:absolute!important;
-  left:16px!important;right:16px!important;top:0!important;height:1px!important;
-  margin:0!important;padding:0!important;border:0!important;
-  background:rgba(22,91,58,.08)!important;pointer-events:none!important;z-index:4!important;
+  content:none!important;display:none!important;background:none!important;height:0!important;
+  border:0!important;left:auto!important;right:auto!important;top:auto!important;
 }
 
 /* ② 불리다 상세 5탭 — 탭바 아래 */
@@ -7866,34 +7864,49 @@ html body #mp617Talk .mp617-talk-head{border-bottom-color:rgba(22,91,58,.08)!imp
 html body .mp635legacy{border-top-color:rgba(22,91,58,.08)!important}
 </style>
 <style id="mp866-menu-whisper-grad-css">
-/* 2026-12-26 (mp866): 사용자 확정 "2️⃣ 더 연하게 (가운데 3~4% · 거의 흰색인데 눈에만 살짝 잡히는 정도)"
-   — 홈 5대 메뉴(모으다·불리다·돈돈삶·투자의 신+·쉬운 AI+) 가운데만 3.5~4% 감도는 타원형 방사 그라데이션.
+/* 2026-12-26 (mp866): 사용자 요청 "잘안보이네요 메뉴 하나건너서 하나에 약간 더 진하게"
+   — 홈 5대 메뉴 하나 건너 하나(1·3·5번 홀수: 모으다·돈돈삶·쉬운 AI+)만 가운데 8.5~9% 은은한 타원형 방사 그라데이션,
+   2·4번 짝수(불리다·투자의 신+)는 순백(#FFFFFF · background-image none).
    좌우·위아래 모두 transparent 로 부드럽게 빠져 경계선 0. 높이/패딩/레이아웃·border 0·box-shadow none·
-   mp864 1px 구분선·mp863 +10% 배지·mp862 로테이션·mp861 뉴스라인·mp856 텍스트/아이콘 색·mp854 Row3 무변경.
-   :hover·:active 의 기존 기본 배경색(#FAFCFB·#F4F7F5)은 그대로 두고 같은 그라데이션만 유지(눌러도 더 진해지지 않음). */
+   mp864 1px 구분선(서브 화면)·mp863 +10% 배지·mp862 로테이션·mp861 뉴스라인·mp856 텍스트/아이콘 색·mp854 Row3 무변경.
+   :hover·:active 의 기존 기본 배경색(#FAFCFB·#F4F7F5)은 그대로 두고 같은 그라데이션(홀수)/순백(짝수)만 유지. */
 
-/* 메뉴별 감도 색상(같은 계열 2단) */
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home[data-core="build"]{--mp866-g0:rgba(45,138,104,.038);--mp866-g1:rgba(45,138,104,.014)}
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home[data-core="grow"]{--mp866-g0:rgba(110,94,176,.038);--mp866-g1:rgba(110,94,176,.014)}
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile{--mp866-g0:rgba(56,105,88,.036);--mp866-g1:rgba(56,105,88,.013)}
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp595MentorTile{--mp866-g0:rgba(160,133,70,.040);--mp866-g1:rgba(160,133,70,.015)}
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp622EasyTile{--mp866-g0:rgba(47,93,80,.036);--mp866-g1:rgba(47,93,80,.013)}
+/* 1·3·5번 홀수 메뉴 색상(같은 계열 2단) — 가운데 8.5~9% → 56% 지점 3.2~3.5% → 100% 투명 */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home[data-core="build"]{--mp866-g0:rgba(45,138,104,.090);--mp866-g1:rgba(45,138,104,.035)}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile{--mp866-g0:rgba(56,105,88,.085);--mp866-g1:rgba(56,105,88,.032)}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp622EasyTile{--mp866-g0:rgba(47,93,80,.085);--mp866-g1:rgba(47,93,80,.032)}
 
-/* 기본 상태 — 가운데 3.5~4% → 58% 지점 1.3~1.5% → 100% 투명 (타원 72% × 84%, 중심 50%/50%) */
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){
+/* 홀수 3개 — 기본: 흰 바탕 + 타원 78% × 72% 방사 그라데이션 (중심 50%/50%) */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp622EasyTile,[data-core="build"]):not([hidden]){
   background-color:#FFFFFF!important;
-  background-image:radial-gradient(ellipse 72% 84% at 50% 50%,var(--mp866-g0) 0%,var(--mp866-g1) 58%,rgba(255,255,255,0) 100%)!important;
+  background-image:radial-gradient(ellipse 78% 72% at 50% 50%,var(--mp866-g0) 0%,var(--mp866-g1) 56%,rgba(255,255,255,0) 100%)!important;
 }
-/* 호버/터치 기본 반응 그대로 유지 + 같은 그라데이션 유지 (:active 시 살짝 진해지지 않음) */
+/* 홀수 — 호버/터치 기본 반응 그대로 유지 + 같은 그라데이션 유지 (:active 시 살짝 진해지지 않음) */
 @media (hover:hover){
-  html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):hover{
+  html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp622EasyTile,[data-core="build"]):not([hidden]):hover{
     background-color:#FAFCFB!important;
-    background-image:radial-gradient(ellipse 72% 84% at 50% 50%,var(--mp866-g0) 0%,var(--mp866-g1) 58%,rgba(255,255,255,0) 100%)!important;
+    background-image:radial-gradient(ellipse 78% 72% at 50% 50%,var(--mp866-g0) 0%,var(--mp866-g1) 56%,rgba(255,255,255,0) 100%)!important;
   }
 }
-html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):active{
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp622EasyTile,[data-core="build"]):not([hidden]):active{
   background-color:#F4F7F5!important;
-  background-image:radial-gradient(ellipse 72% 84% at 50% 50%,var(--mp866-g0) 0%,var(--mp866-g1) 58%,rgba(255,255,255,0) 100%)!important;
+  background-image:radial-gradient(ellipse 78% 72% at 50% 50%,var(--mp866-g0) 0%,var(--mp866-g1) 56%,rgba(255,255,255,0) 100%)!important;
+}
+
+/* 2·4번 짝수 2개 — 순백 (background-image: none) */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp595MentorTile,[data-core="grow"]):not([hidden]){
+  background-color:#FFFFFF!important;
+  background-image:none!important;
+}
+@media (hover:hover){
+  html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp595MentorTile,[data-core="grow"]):not([hidden]):hover{
+    background-color:#FAFCFB!important;
+    background-image:none!important;
+  }
+}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp595MentorTile,[data-core="grow"]):not([hidden]):active{
+  background-color:#F4F7F5!important;
+  background-image:none!important;
 }
 </style>
 </body></html>

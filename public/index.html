@@ -6428,4 +6428,111 @@ html body .bottom{padding-top:2px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{font-size:11px!important}
 }
 </style>
+<style id="mp838-home-final-balanced-css">
+/* 2026-12-26 (mp838): 홈 최종 확정 — [5개 대메뉴] → [Row 1 시돈시 영상 바 · 전체 폭 · 70px] → [Row 2 뉴스라인 · 전체 폭 · 70px = Row 1과 동일] → [Row 3 한우플러스 | 행복플러스 | 머니톡톡 3등분 · 70px · 하단 내비 바로 위]
+   - Row 1: 썸네일 16:9 (60px 높이 × 106.7px) 로 바 안쪽 높이에 맞춰 확대 · 제목 15px '비전문가 3주 앱 제작기' + '유튜브 · 지금 보기 ›' · 클릭은 유튜브 라이브(https://youtu.be/cu-guQte--M) 그대로.
+   - Row 2: 연민트 #F1F8F4 + 왼쪽 3px #165B3A 포인트 바 + 1·2줄 세로/가로 정가운데(text-wrap:balance · word-break:keep-all) 유지 · 제목 15px·줄간 1.25 · 2.5em 고정 박스.
+   - Row 3: 3등분(각 1/3) 한우플러스(왼쪽 아래 14px 라운드) | 행복플러스 | 머니톡톡(오른쪽 아래 14px 라운드 · 캐릭터가 포인트, 라벨 옆 배치).
+   - 남는 세로 공간은 fitHome()이 5개 대메뉴 높이로 자동 분배 → 390×844·360×780 모두 스크롤 0. */
+
+/* ① 그리드: 3등분 3행 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:auto auto auto!important;
+  column-gap:0!important;row-gap:0!important;
+  align-items:stretch!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto auto!important}
+
+/* ② Row 1: 시돈시 영상 바 — 전체 폭 · 70px · 썸네일 16:9 60px */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+  grid-column:1/-1!important;grid-row:1!important;justify-self:stretch!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:70px!important;min-height:70px!important;max-height:70px!important;
+  padding:5px 12px 5px 14px!important;column-gap:12px!important;
+  align-items:center!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:auto!important;height:60px!important;aspect-ratio:16/9!important;border-radius:10px!important;
+  box-shadow:0 3px 8px rgba(22,91,58,.22)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb::after{border-radius:10px!important;box-shadow:inset 0 0 0 1.5px #8dc4a5!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{
+  width:26px!important;height:26px!important;font-size:10px!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 2px 6px rgba(22,91,58,.32)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy{gap:2px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy strong{font-size:15px!important;font-weight:850!important;line-height:1.2!important;letter-spacing:-.03em!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy small{font-size:12px!important;line-height:1.25!important;font-weight:650!important;gap:5px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-badge{font-size:10.5px!important;padding:1px 6px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-go{font-size:22px!important;color:#86AB9D!important;margin-left:2px!important;margin-right:2px!important}
+
+/* ③ Row 2: 뉴스라인 강조 카드 — 전체 폭 · 70px (Row 1과 정확히 같은 높이) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker{
+  grid-column:1/-1!important;grid-row:2!important;
+  height:70px!important;min-height:70px!important;max-height:70px!important;
+  padding:6px 12px 6px 14px!important;gap:2px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title{
+  height:2.5em!important;min-height:2.5em!important;max-height:2.5em!important;
+  font-size:clamp(14px,3.85vw,15px)!important;line-height:1.25!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title > .mp831-title-in{max-height:2.5em!important}
+
+/* ④ Row 3: [한우플러스 | 행복플러스 | 머니톡톡] 3등분 — 하단 내비 바로 위 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp553Guide{
+  grid-row:3!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:70px!important;min-height:70px!important;max-height:70px!important;
+  margin:0!important;padding:0 2px!important;gap:6px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;justify-content:center!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile{grid-column:1!important;justify-self:stretch!important;border-radius:0 0 0 14px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile{grid-column:2!important;justify-self:stretch!important;border-radius:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide,html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp553Guide{grid-column:3!important;justify-self:stretch!important;border-radius:0 0 14px 0!important}
+
+/* Row 3 안쪽 비율: 아이콘·캐릭터 42/46px + 라벨 13~14px */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile .mp611HanMark,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile .mp612HappyMark{width:42px!important;height:42px!important;flex:0 0 42px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile strong,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile strong{font-size:14px!important;letter-spacing:-.03em!important;white-space:nowrap!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;width:auto!important;min-width:0!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascotOpen{
+  width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;flex:0 0 46px!important;
+  margin:0!important;padding:0!important;border-radius:12px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascot{width:46px!important;min-width:46px!important;height:46px!important;max-width:none!important;margin:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{
+  display:block!important;margin:0!important;
+  font-size:14px!important;line-height:1.1!important;font-weight:900!important;letter-spacing:-.04em!important;
+  color:#08795b!important;white-space:nowrap!important;
+}
+
+@media (max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{padding:5px 10px 5px 12px!important;column-gap:10px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy strong{font-size:14px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy small{font-size:11.2px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{width:24px!important;height:24px!important;font-size:9px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile .mp611HanMark,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile .mp612HappyMark{width:38px!important;height:38px!important;flex:0 0 38px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile strong,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile strong{font-size:13px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide{gap:5px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{gap:5px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascotOpen{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascot{width:40px!important;min-width:40px!important;height:40px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{font-size:13px!important}
+}
+</style>
 </body></html>

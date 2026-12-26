@@ -644,7 +644,7 @@ body.mp554-core .core-sub .mp567-body button.mp567-total,body.mp554-core .core-s
 const $=id=>document.getElementById(id),nav=$('nav'),panels=$('panels');
 const field=(id,label,val,max=100000000,min=0)=>`<label>${label}<input id="${id}" type="number" inputmode="decimal" min="${min}" max="${max}" step="any" value="${val}"></label>`;
 const income=document.createElement('section');income.id='mp592Income';income.className='card mp592';income.hidden=true;
-income.innerHTML=`<h2 id="mp599IncomeTitle"><span class="mp606Mark mp606MMM mp626MM" role="img" aria-label="MM 플러스 · 돈이 돈을 버는 삶"><svg class="mp626MMGlyph" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M10 79V45H16.5L23 56L29.5 45H36V79H28.5V59L23 68L17.5 59V79Z" style="fill:currentColor!important;stroke:none!important"/><path d="M40 79V27H49L58 44L67 27H76V79H67V45L58 60L49 45V79Z" style="fill:currentColor!important;stroke:none!important"/><path d="M82 12H89V20H97V27H89V35H82V27H74V20H82Z" style="fill:currentColor!important;stroke:none!important"/></svg></span><span class="mp603IncomeDetailCopy"><span class="mp603IncomeWord" aria-label="돈이 돈을 버는 삶 플러스"><span class="mp603Money">돈</span><span class="mp605GoldSmall">이&nbsp;</span><span class="mp603Money">돈</span><span class="mp605GreenSmall">을 버는&nbsp;</span><span class="mp605Life">삶</span><sup class="mp612LifePlus">+</sup></span><small class="mp603IncomeSub"><span class="mp603English"><b class="mp603Money">M</b>oney <b class="mp603Work mp611LowerM">m</b>akes <b class="mp603Money">M</b>oney</span><span class="mp603IncomeCaption">자산이 만드는 월소득</span></small></span></h2><div class="mp593tabs"><button id="mp593PlanTab" type="button" aria-pressed="true">자산 유지형 인출</button><button id="mp593CashTab" type="button" aria-pressed="false">배당·이자 월소득</button></div><div id="mp599IncomeResults"><div class="mp592result" id="mp593Summary" aria-live="polite"></div><div id="mp592Out" class="mp592result" aria-live="polite" hidden></div></div><div class="mp599IncomeBase"><label>보유·미래자산 <small class="mp592Aunit">(억원)</small><input id="mp592A" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="5.0"></label><button type="button" id="mp592Import">미래자산 불러오기 ›</button></div><div id="mp593Plan"><div class="mp592grid">${field('mp593R','연 총수익률 (%)',7,30,-100)}${field('mp593C','세금·비용 차감 (%p)',1,20)}${field('mp592I','연 물가상승률 (%)',2,20)}${field('mp593W','목표 연 인출률 (%)',4,30)}${field('mp593Y','인출기간 (년)',30,50,1)}<label>첫해 수익 시나리오<select id="mp593Stress"><option value="base">기본 수익률</option><option value="loss">첫해 -20% 총수익률</option></select></label></div><p class="mp592note">연말 복리 · 월 평균 인출(매월 지급 아님)</p><h3>인출 전략 비교</h3><div id="mp593Compare"></div><div class="mp599IncomeGraph"><h3>자산추이</h3><p class="mp593GraphCap">실질자산 (현재 구매력) 기준 · 단위 억원</p><div id="mp593Legend" class="mp593legend"></div><svg id="mp593Graph" viewBox="0 0 360 200" role="img" aria-label="인출 후 자산 비교 그래프"></svg></div><details><summary>연도별 실제 모의 인출액 및 자산</summary><div class="mp593tablewrap"><table><thead><tr><th>연도</th><th>고정 인출</th><th>명목 유지</th><th>실질 유지</th></tr></thead><tbody id="mp593Years"></tbody></table></div></details><p class="mp592note">손실 시 자산 감소 가능 · 가정치(보장 아님)</p><details class="mp592More"><summary>전략별 계산식</summary><p class="mp592note">고정 인출: 초기자산 × 설정 인출률. 명목 유지: 초기 원금 이상 남기는 범위에서만 인출. 실질 유지: 물가 누적 상승분까지 남기는 범위에서 인출. 손실이 나면 인출액을 줄이거나 0원으로 조정해도 자산이 감소할 수 있습니다. 수익률·세금·비용은 가정이며 원금이나 4% 인출의 안전성을 보장하지 않습니다.</p></details></div><div id="mp593Cash" hidden><div class="mp592grid">${field('mp592R','연 현금수익률 (%)',4,30)}${field('mp592T','유효세율 가정 (%)',15.4,100)}${field('mp592F','연 비용률 (%)',0,10)}</div><p class="mp592note">물가상승률 공통 적용</p><h3>자산 규모별 월소득</h3><table class="mp592cashTable"><thead><tr><th scope="col">자산</th><th scope="col">세후·비용 차감 월소득</th></tr></thead><tbody id="mp592Rows"></tbody></table><h3>수익 감소 시나리오</h3><p id="mp592Stress"></p><p class="mp592note">배당·이자는 총수익률과 별개 · 원금·세금은 계좌별</p><details class="mp592More"><summary>전체 가정 보기</summary><p class="mp592note">현금수익률은 배당·이자 등 현금 유입 가정이며 총수익률과 다릅니다. 원금 매도는 포함하지 않습니다. 실제 수익·원금은 보장되지 않으며 세금은 계좌별로 다릅니다. 물가 재투자액은 단순 추정입니다.</p></details></div>`;
+income.innerHTML=`<h2 id="mp599IncomeTitle"><span class="mp606Mark mp606MMM mp626MM" role="img" aria-label="MM 플러스 · 돈이 돈을 버는 삶"><svg class="mp626MMGlyph" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M10 79V45H16.5L23 56L29.5 45H36V79H28.5V59L23 68L17.5 59V79Z" style="fill:currentColor!important;stroke:none!important"/><path d="M40 79V27H49L58 44L67 27H76V79H67V45L58 60L49 45V79Z" style="fill:currentColor!important;stroke:none!important"/><path d="M82 12H89V20H97V27H89V35H82V27H74V20H82Z" style="fill:currentColor!important;stroke:none!important"/></svg></span><span class="mp603IncomeDetailCopy"><span class="mp603IncomeWord" aria-label="돈이 돈을 버는 삶 플러스"><span class="mp603Money">돈</span><span class="mp605GoldSmall">이&nbsp;</span><span class="mp603Money">돈</span><span class="mp605GreenSmall">을 버는&nbsp;</span><span class="mp605Life">삶</span><sup class="mp612LifePlus">+</sup></span><small class="mp603IncomeSub"><span class="mp603English"><b class="mp603Money">M</b>oney <b class="mp603Work mp611LowerM">m</b>akes <b class="mp603Money">M</b>oney</span><span class="mp603IncomeCaption">자산이 만드는 월소득</span></small></span></h2><div class="mp593tabs"><button id="mp593PlanTab" type="button" aria-pressed="true">자산 유지형 인출</button><button id="mp593CashTab" type="button" aria-pressed="false">배당·이자 월소득</button></div><div id="mp599IncomeResults"><div class="mp592result" id="mp593Summary" aria-live="polite"></div><div id="mp592Out" class="mp592result" aria-live="polite" hidden></div></div><div class="mp599IncomeBase"><label>보유·미래자산 <small class="mp592Aunit">(억원)</small><input id="mp592A" type="number" inputmode="decimal" min="0" max="10000" step="0.1" value="5.0"></label><button type="button" id="mp592Import">미래자산 불러오기 ›</button></div><div id="mp593Plan"><div class="mp592grid">${field('mp593R','수익률(%)',7,30,-100)}${field('mp593C','세금·비용(%p)',1,20)}${field('mp592I','물가(%)',2,20)}${field('mp593W','인출률(%)',4,30)}${field('mp593Y','기간(년)',30,50,1)}<label>시나리오<select id="mp593Stress"><option value="base">기본 수익률</option><option value="loss">첫해 -20% 총수익률</option></select></label></div><p class="mp592note">연말 복리 · 월 평균 인출(매월 지급 아님)</p><h3>인출 전략 비교</h3><div id="mp593Compare"></div><div class="mp599IncomeGraph"><h3>자산추이</h3><p class="mp593GraphCap">실질자산 (현재 구매력) 기준 · 단위 억원</p><div id="mp593Legend" class="mp593legend"></div><svg id="mp593Graph" viewBox="0 0 360 200" role="img" aria-label="인출 후 자산 비교 그래프"></svg></div><details><summary>연도별 실제 모의 인출액 및 자산</summary><div class="mp593tablewrap"><table><thead><tr><th>연도</th><th>고정 인출</th><th>명목 유지</th><th>실질 유지</th></tr></thead><tbody id="mp593Years"></tbody></table></div></details><p class="mp592note">손실 시 자산 감소 가능 · 가정치(보장 아님)</p><details class="mp592More"><summary>전략별 계산식</summary><p class="mp592note">고정 인출: 초기자산 × 설정 인출률. 명목 유지: 초기 원금 이상 남기는 범위에서만 인출. 실질 유지: 물가 누적 상승분까지 남기는 범위에서 인출. 손실이 나면 인출액을 줄이거나 0원으로 조정해도 자산이 감소할 수 있습니다. 수익률·세금·비용은 가정이며 원금이나 4% 인출의 안전성을 보장하지 않습니다.</p></details></div><div id="mp593Cash" hidden><div class="mp592grid">${field('mp592R','연 현금수익률 (%)',4,30)}${field('mp592T','유효세율 가정 (%)',15.4,100)}${field('mp592F','연 비용률 (%)',0,10)}</div><p class="mp592note">물가상승률 공통 적용</p><h3>자산 규모별 월소득</h3><table class="mp592cashTable"><thead><tr><th scope="col">자산</th><th scope="col">세후·비용 차감 월소득</th></tr></thead><tbody id="mp592Rows"></tbody></table><h3>수익 감소 시나리오</h3><p id="mp592Stress"></p><p class="mp592note">배당·이자는 총수익률과 별개 · 원금·세금은 계좌별</p><details class="mp592More"><summary>전체 가정 보기</summary><p class="mp592note">현금수익률은 배당·이자 등 현금 유입 가정이며 총수익률과 다릅니다. 원금 매도는 포함하지 않습니다. 실제 수익·원금은 보장되지 않으며 세금은 계좌별로 다릅니다. 물가 재투자액은 단순 추정입니다.</p></details></div>`;
 panels.append(income);
 const oldKey='mp592-income-v1',newKey='mp593-withdraw-v1',oldIds=['A','R','T','I','F'],newIds=['R','C','W','Y','Stress'];
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{return {}}};
@@ -655,10 +655,10 @@ oldIds.forEach(k=>{if(old[k]==null)return;if(k==='A'){const v=eokFromSaved(old[k
 newIds.forEach(k=>{if(next[k]!=null)$('mp593'+k).value=next[k]});
 const val=id=>{const e=$(id);return Math.min(+e.max,Math.max(+e.min,Number(e.value)||0))},num=k=>val('mp592'+k),n=k=>val('mp593'+k),fmt=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:1}),money=x=>fmt(x)+'만원',eok=x=>(x/10000).toFixed(1)+'억원',eokToMan=v=>v*10000,cash=(a,r,t,f)=>a*(r*(1-t/100)-f)/1200;
 function simulate(a,rate,cost,inf,w,years,stress){const targets=['fixed','nominal','real'];return targets.map(type=>{let balance=a,total=0;const rows=[{year:0,balance:a,real:a,withdraw:0,total:0}];for(let y=1;y<=years;y++){const ret=(y===1&&stress==='loss'?-20:rate)-cost;const before=balance*Math.max(0,1+ret/100),floor=type==='real'?a*(1+inf/100)**y:type==='nominal'?a:0;const cap=a*w/100,withdraw=Math.max(0,Math.min(before,type==='fixed'?cap:before-floor));balance=Math.max(0,before-withdraw);total+=withdraw;rows.push({year:y,balance,real:balance/(1+inf/100)**y,withdraw,total})}return rows})}
-const names=['고정 인출','명목 원금 유지','실질 구매력 유지'],colors=['#2563eb','#b18316','#08795b'];
+const names=['고정 인출','명목 원금 유지','실질 구매력 유지'],colors=['#386958','#9A8144','#4E8574'];
 function render(){const a=eokToMan(val('mp592A')),r=num('R'),t=num('T'),i=num('I'),f=num('F'),net=cash(a,r,t,f),usable=Math.max(0,net-a*i/1200);$('mp592Out').innerHTML=`<div class="mp592OutRow"><span class="mp592OutLabel">세후·비용 차감 예상 월소득</span><strong>${money(net)}</strong></div><p>세전 월소득 ${money(a*r/1200)} · 연 순소득 ${money(net*12)}</p><p>물가만큼 재투자 후 월 사용 가능액 <b>${money(usable)}</b></p>`;$('mp592Rows').innerHTML=[1,3,5,7,10].map(v=>`<tr><th>${v}억원</th><td>${money(cash(v*10000,r,t,f))}</td></tr>`).join('');$('mp592Stress').textContent=`현금수익률 30% 감소 시 월 ${money(cash(a,r*.7,t,f))} (원금 변동 미반영)`;
 const years=Math.floor(n('Y')),rate=n('R'),cost=n('C'),w=n('W'),stress=$('mp593Stress').value,sets=simulate(a,rate,cost,i,w,years,stress),safe=sets[2][1],floor=a*(1+i/100);const safeNote=a===0?'보유자산을 입력하세요.':safe.balance+0.00001<floor?'⚠ 물가를 반영한 원금 유지 불가 (인출 0원이어도 감소 가능)':safe.withdraw+0.00001<a*w/100?'목표 인출액을 낮춰 구매력 유지를 우선합니다.':'';$('mp593Summary').innerHTML=`<div class="mp593SummaryRow"><span class="mp593SummaryLabel">자산유지형</span><strong>${money(safe.withdraw/12)}</strong></div><p class="mp593LeftAsset">남은 자산 <b>${eok(safe.balance)}</b></p>${safeNote?`<p class="mp593SummaryNote">${safeNote}</p>`:''}`;
-$('mp593Compare').innerHTML=sets.map((rows,j)=>{const first=rows[1],last=rows[years],below=j===2?rows.slice(1).some(x=>x.real+0.00001<a):rows.slice(1).some(x=>x.balance+0.00001<a);return `<div class="mp593strategy" style="--strategy:${colors[j]}"><b>${names[j]}</b><span>첫해 월평균 <strong>${money(first.withdraw/12)}</strong></span><span>${years}년 후 명목 ${money(last.balance)}</span><span>실질 ${money(last.real)} · 누적 인출 ${money(last.total)}</span>${below?'<small>⚠ 기간 중 기준자산 하회</small>':''}</div>`}).join('');
+$('mp593Compare').innerHTML=sets.map((rows,j)=>{const first=rows[1],last=rows[years],below=j===2?rows.slice(1).some(x=>x.real+0.00001<a):rows.slice(1).some(x=>x.balance+0.00001<a);return `<div class="mp593strategy" style="--strategy:${colors[j]}"><b>${names[j]}</b><span class="mp593sMain"><strong>${money(first.withdraw/12)}</strong><em>첫해 월평균</em></span><span class="mp593sRow"><i>명목</i>${money(last.balance)}</span><span class="mp593sRow"><i>실질</i>${money(last.real)}</span><span class="mp593sRow"><i>누적</i>${money(last.total)}</span>${below?'<small>⚠ 기준자산 하회</small>':''}</div>`}).join('');
 const mode='real',max=Math.max(1,...sets.flatMap(rows=>rows.map(x=>x[mode]))),X=y=>58+288*y/years,Y=v=>168-152*v/max;const tick=v=>v>=10000?fmt(v/10000)+'억':fmt(v)+'만';$('mp593Legend').innerHTML=names.map((name,j)=>`<span style="color:${colors[j]}">● ${name}</span>`).join('');$('mp593Graph').innerHTML=[0,.25,.5,.75,1].map(k=>`<line x1="58" x2="346" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="#dce5e1"/><text x="54" y="${Y(max*k)+3}" font-size="10" text-anchor="end" fill="#475569">${tick(max*k)}</text>`).join('')+[...new Set([0,Math.round(years/2),years])].map(y=>`<text x="${X(y)}" y="187" font-size="10" fill="#475569" text-anchor="middle">${y}년</text>`).join('')+sets.map((rows,j)=>`<polyline points="${rows.map(x=>X(x.year)+','+Y(x[mode])).join(' ')}" fill="none" stroke="${colors[j]}" stroke-width="2.5" ${j===1?'stroke-dasharray="5 3"':j===2?'stroke-dasharray="2 3"':''}/>`).join('');
 $('mp593Years').innerHTML=Array.from({length:years},(_,k)=>`<tr><th>${k+1}</th>${sets.map(rows=>`<td>인출 ${money(rows[k+1].withdraw)}<br>남은 ${money(rows[k+1].balance)}</td>`).join('')}</tr>`).join('');
 try{localStorage.setItem(oldKey,JSON.stringify({...read(oldKey),...Object.fromEntries(oldIds.map(k=>[k,k==='A'?Math.round(val('mp592A')*10)/10:num(k)]))}));localStorage.setItem(newKey,JSON.stringify(Object.fromEntries(newIds.map(k=>[k,k==='Stress'?$('mp593'+k).value:n(k)]))))}catch{}}
@@ -7163,4 +7163,358 @@ html body #mp622Easy #mp622Tabs button[aria-pressed="true"] .mp814Ico{color:#377
 /* F-4. '자료 확인' 포인트 칩 글자 */
 html body #mp622Easy .mp624-datestamp b{color:#2F5D50!important}
 </style>
+<style id="mp857-compact-save-ai-form-css">
+/* 2026-12-26 (mp857): 사용자 지시 "목표부터 관심분야까지 최대한 축약. 캡2도 검색어 까지" · "맞춤복지도 모으다 서브 모두다 개선"
+   — 모으다 서브 9개 화면의 'AI에게 먼저 물어보기' 카드(.mp812-ai, 카드 9개) 상단 입력 폼을 2열 초슬림 그리드로 축약.
+   입력·선택·복사·요청서 생성 JS 로직/ID/클래스는 그대로 두고 여백·크기·2열 배치만 줄인다.
+   9/9 AI 맞춤 혜택⁺ : 나의 목표 | 관심 분야 / 매월 여유 자금 | 검토 기간 (2×2, order로 배치)
+   4/9 정부지원금     : 관심 분야 | 확인 주제 / 지역 또는 소관기관 | 검색어 (2×2, 풀폭 해제)
+   3/9 맞춤복지·1/9 주유소·6/9 생활물가·8/9 숨은돈·7/9 금융·절세(3탭) 모두 같은 2열 초슬림 그리드 */
+
+/* A. 카드 패딩·제목 마진·단계 안내 바 */
+html body .mp730-card.mp812-ai{padding:9px 10px 8px!important;margin:6px 0 8px!important;border-radius:12px!important}
+html body .mp812-ai .mp730-head{margin:0 0 4px!important;font-size:14px!important;line-height:1.25!important;gap:5px!important}
+html body .mp812-ai .mp812-lead{margin:0 0 5px!important;padding:2px 6px!important;font-size:10px!important;line-height:1.3!important;border-radius:6px!important}
+
+/* B. 2열 초슬림 그리드 (9개 카드 전부 · 풀폭 강제 해제) */
+html body .mp812-ai .mp812-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;margin:0!important}
+html body .mp812-ai .mp812-fields.mp812-numrow{margin-top:4px!important}
+html body .mp812-ai .mp812-fields label{display:grid!important;gap:2px!important;margin:0!important;font-size:11px!important;font-weight:800!important;line-height:1.2!important;min-width:0!important}
+html body .mp812-ai .mp812-fields label.mp812-wide{grid-column:auto!important}
+html body .mp812-ai select,
+html body .mp812-ai .mp812-fields input,
+html body .mp812-ai .mp812-fields select{width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;box-sizing:border-box!important;margin:0!important;padding:2px 7px!important;border-radius:8px!important;font-size:12.5px!important;line-height:1.2!important}
+
+/* C. 9/9 AI 맞춤 혜택⁺ — 나의 목표 | 관심 분야 / 매월 여유 자금 | 검토 기간 (2×2) */
+html body #mp619AiCard .mp812-fields>label:nth-of-type(1){order:1!important}
+html body #mp619AiCard .mp812-fields>label:nth-of-type(4){order:2!important}
+html body #mp619AiCard .mp812-fields>label:nth-of-type(2){order:3!important}
+html body #mp619AiCard .mp812-fields>label:nth-of-type(3){order:4!important}
+/* 4/9 정부지원금 — 관심 분야 | 확인 주제 / 지역 또는 소관기관 | 검색어 (기본 DOM 순서 그대로 2×2) */
+html body #mp730Benefit .mp812-fields>label:nth-of-type(1){order:1!important}
+html body #mp730Benefit .mp812-fields>label:nth-of-type(2){order:2!important}
+html body #mp730Benefit .mp812-fields>label:nth-of-type(3){order:3!important}
+html body #mp730Benefit .mp812-fields>label:nth-of-type(4){order:4!important}
+
+/* D. 추천 사례 · 추가 주제 칩 · 상담 내용 · 요청서 복사 버튼 슬림 */
+html body .mp812-ai .mp812-sub{margin:6px 0 3px!important;font-size:12px!important;line-height:1.2!important;gap:4px!important}
+html body .mp812-ai .mp812-sub small{font-size:9.5px!important}
+html body .mp812-ai .mp812-examples{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+html body .mp812-ai .mp812-examples button{min-height:30px!important;height:auto!important;padding:3px 3px!important;font-size:11px!important;line-height:1.2!important;border-radius:8px!important}
+html body .mp812-ai .mp812-chips{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px 4px!important}
+html body .mp812-ai .mp812-chips button{min-height:30px!important;height:auto!important;padding:3px 2px!important;font-size:10.5px!important;line-height:1.2!important;border-radius:8px!important}
+html body .mp812-ai .mp812-memo{margin:6px 0 0!important;gap:2px!important;font-size:11px!important}
+html body .mp812-ai .mp812-memo small{font-size:9.5px!important}
+html body .mp812-ai .mp812-memo textarea{min-height:38px!important;padding:3px 7px!important;font-size:12px!important;border-radius:8px!important}
+html body .mp812-ai .mp812-reqhead{margin:7px 0 0!important}
+html body .mp812-ai .mp812-reqhead strong{font-size:13px!important}
+html body .mp812-ai .mp812-copy{min-height:30px!important;padding:5px 12px!important;font-size:12px!important;border-radius:8px!important}
+</style>
+<style id="mp858-soft-invest-compact-css">
+/* 2026-12-26 (mp858): 사용자 지시 "투자설정부터 투자상픔까지도 색과 메뉴 단순화하고 위쪽으로" · "자산전망도 색 연하게 복리마법 월 투자금 투자기간 옆으로 옮기고 단순화" · "복리마법의 메뉴들도 여백없이 연한색으로 단순화하여 한페이지로"
+   — 불리다 5개 탭(투자설정·포트폴리오·투자상품·자산전망·복리마법) 전부를 소프트 바이올렛(#6E5EB0/#7C6CB8) + 연라벤더(#F2EFF9/#F5F3FA) + 연회색(#F6F7F9) + 소프트 세이지(#6AA891) flat 톤으로 단순화하고,
+   5단축 탭(32px)·카드·입력칸·여백을 압축한다. 계산·슬라이더·저장 로직과 ID·클래스는 그대로다. */
+
+/* ===== A. 상세 헤더·5단축 탭 초슬림 ===== */
+html body.mp722-grow-detail #mp722GrowPager .mp722-mark{border-color:#6E5EB0!important;color:#6E5EB0!important}
+html body.mp722-grow-detail #mp722GrowPager .mp722-mark>svg{color:#6E5EB0!important;stroke:#6E5EB0!important}
+html body.mp722-grow-detail #asset>.mp560tabs,
+html body.mp722-grow-detail #mp552Panel>.mp560tabs.mp810-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:1px 0 2px!important;margin:0 0 4px!important}
+html body.mp722-grow-detail #asset>.mp560tabs button,
+html body.mp722-grow-detail #mp552Panel>.mp560tabs.mp810-tabs button{min-height:32px!important;height:32px!important;padding:2px 1px!important;border:0!important;border-radius:8px!important;background:#F6F7F9!important;color:#5F5C72!important;font-size:11.5px!important;letter-spacing:-.04em!important;box-shadow:none!important}
+html body.mp722-grow-detail #asset>.mp560tabs button[aria-pressed="true"],
+html body.mp722-grow-detail #mp552Panel>.mp560tabs.mp810-tabs button[aria-pressed="true"]{background:#F2EFF9!important;color:#6E5EB0!important;box-shadow:inset 0 0 0 1px #6E5EB0!important;font-weight:800!important}
+
+/* ===== B. 공통 제목·하단 페이저 ===== */
+html body.mp722-grow-detail #asset .mp560page h3{color:#4B4666!important;font-size:15px!important;margin:2px 0 2px!important;line-height:1.25!important}
+html body.mp722-grow-detail #asset .mp560page h2{color:#4B4666!important}
+html body.mp722-grow-detail #asset .v4note{color:#7A7790!important}
+html body.mp722-grow-detail .mp580save{background:#6E5EB0!important;color:#FFFFFF!important;border:0!important;border-radius:9px!important;padding:6px 10px!important;margin:6px 0!important;font-size:12px!important;box-shadow:none!important}
+html body.mp722-grow-detail .mp560pager{border:0!important;background:#FFFFFF!important;padding:3px 0!important;gap:4px!important;box-shadow:none!important}
+html body.mp722-grow-detail #asset .mp560pager button,
+html body.mp722-grow-detail .mp560pager button{border:0!important;border-radius:8px!important;background:#F2EFF9!important;color:#5E4FA2!important;padding:5px 8px!important;min-height:29px!important;font-size:11.5px!important;font-weight:750!important}
+html body.mp722-grow-detail #asset .mp560pager button[data-nav="next"]{background:#F2EFF9!important}
+html body.mp722-grow-detail .mp560pager span{color:#8A87A0!important;font-weight:650!important}
+
+/* ===== C. 투자설정 (1/5) ===== */
+/* C-1. 초기 투자금 · 월 적립금 · 월 절약 목표 → 연라벤더 통일 (하늘색·겨자노랑 제거) */
+html body.mp722-grow-detail #asset #fundSettings .a511field{background:#F6F7F9!important;color:#4B4666!important;border-radius:10px!important;padding:3px 4px 4px!important}
+html body.mp722-grow-detail #asset #fundSettings .a511field.fundInitial,
+html body.mp722-grow-detail #asset #fundSettings .a511field.fundRegular,
+html body.mp722-grow-detail #asset #fundSettings .a511field.fundSaving{background:#F5F3FA!important;color:#5E4FA2!important}
+html body.mp722-grow-detail #asset #fundSettings .a511field>span{margin-bottom:1px!important;font-size:11px!important;line-height:1.25!important;font-weight:800!important;color:inherit!important}
+html body.mp722-grow-detail #asset #fundSettings .a511input{gap:3px!important}
+html body.mp722-grow-detail #asset #fundSettings .a511input input{height:28px!important;font-size:15px!important;padding:1px 6px!important;border-radius:8px!important}
+html body.mp722-grow-detail #asset #fundSettings .a511input small{font-size:10px!important}
+/* C-2. 월 총투자금 → 연라벤더 flat + 소프트 바이올렛/세이지 바 */
+html body.mp722-grow-detail #asset #fundSettings .a511field.total{background:#F5F3FA!important;color:#5E4FA2!important;padding:3px 6px 4px!important;gap:1px 6px!important}
+html body.mp722-grow-detail #asset #fundSettings .a511field.total>span{color:#5E4FA2!important}
+html body.mp722-grow-detail #asset #fundSettings #asM{color:#5E4FA2!important;font-size:15px!important;height:26px!important}
+html body.mp722-grow-detail #asset #fundBar{height:6px!important;background:#E7E3F1!important;border-radius:5px!important}
+html body.mp722-grow-detail #asset #fundRegularBar{background:#7C6CB8!important}
+html body.mp722-grow-detail #asset #fundSavingBar{background:#6AA891!important}
+html body.mp722-grow-detail #asset #asMHint{margin:0!important;font-size:9px!important;line-height:1.25!important;color:#6F6C86!important}
+/* C-3. 나의 맞춤 포트폴리오 › (연라벤더) · 투자 DNA 진단 및 거장별 투자철학 › (소프트 바이올렛 1개) */
+html body.mp722-grow-detail #asset .mp605BackPortfolio{margin:3px 0 1px!important;min-height:30px!important;height:30px!important;padding:4px 10px!important;border:0!important;border-radius:9px!important;background:#F2EFF9!important;color:#5E4FA2!important;font-size:11.5px!important;font-weight:800!important;box-shadow:none!important}
+html body.mp722-grow-detail #asset #mp594AssetLink{margin:3px 0!important;min-height:32px!important;height:32px!important;padding:4px 10px!important;border:0!important;border-radius:9px!important;background:#6E5EB0!important;color:#FFFFFF!important;font-size:12px!important;font-weight:800!important;box-shadow:none!important}
+/* C-4. 투자 조건 설정 2×2 입력칸 */
+html body.mp722-grow-detail #asset .mp570settings .a511group{margin:1px 0!important;padding:1px 0!important}
+html body.mp722-grow-detail #asset .mp570settings h3{margin:2px 0 2px!important;font-size:13.5px!important;color:#4B4666!important}
+html body.mp722-grow-detail #asset .mp570settings .a511grid{gap:3px 4px!important}
+html body.mp722-grow-detail #asset .mp570settings .a511field{padding:2px 3px 3px!important;background:#F6F7F9!important;border-radius:9px!important}
+html body.mp722-grow-detail #asset .mp570settings .a511field>span{margin-bottom:0!important;font-size:10.5px!important;line-height:1.25!important;color:#4B4666!important}
+html body.mp722-grow-detail #asset .mp570settings .a511input input{height:25px!important;font-size:14px!important;padding:1px 6px!important;border-radius:7px!important}
+html body.mp722-grow-detail #asset .mp570settings .a511input small{font-size:10px!important}
+html body.mp722-grow-detail #asset .mp570settings .a511group>div[style]{font-size:10px!important;margin:1px 0!important}
+html body.mp722-grow-detail #asset .mp570settings .a511group a{color:#5E4FA2!important;text-decoration:none!important}
+html body.mp722-grow-detail #asset .mp570settings #cpiDefault{padding:2px 7px!important;font-size:10px!important;min-height:0!important;border-radius:8px!important;background:#F2EFF9!important;color:#5E4FA2!important;border:0!important;box-shadow:none!important}
+html body.mp722-grow-detail #asset .mp570settings #cpiDefault{color:#5E4FA2!important}
+/* C-5. 투자성향 선택 (첫 화면으로) */
+html body.mp722-grow-detail #asset #presetTitle{margin:3px 0 3px!important;font-size:13.5px!important;color:#4B4666!important}
+html body.mp722-grow-detail #asset #presetButtons{gap:4px!important}
+html body.mp722-grow-detail #asset #presetButtons button{--pc:#5E4FA2!important;--pb:#F5F3FA!important;min-height:32px!important;height:32px!important;padding:3px 2px!important;border:0!important;border-radius:9px!important;background:#F5F3FA!important;color:#5E4FA2!important;font-size:12px!important;font-weight:750!important;box-shadow:none!important}
+html body.mp722-grow-detail #asset #presetButtons button[aria-pressed="true"]{background:#6E5EB0!important;color:#FFFFFF!important;border:0!important;box-shadow:none!important}
+html body.mp722-grow-detail #asset #presetResult{background:#F6F7F9!important;color:#4B4666!important;border:0!important;border-radius:10px!important;margin:4px 0!important;padding:5px 8px!important}
+html body.mp722-grow-detail #asset #presetResult strong{color:#6E5EB0!important}
+html body.mp722-grow-detail #asset #presetResult small{color:#7A7790!important}
+
+/* ===== D. 포트폴리오 (2/5) · 투자상품 (3/5) · 자산전망 (4/5) 공통 색 단순화 ===== */
+/* D-1. 투자 비중 합계 · 연간 가정 수익률 요약 */
+html body.mp722-grow-detail #asset .pfsummary{gap:4px!important;margin:2px 0!important}
+html body.mp722-grow-detail #asset .pfsummary>div{background:#F5F3FA!important;color:#5E4FA2!important;border-radius:10px!important;padding:3px 4px!important;font-size:10.5px!important;line-height:1.25!important}
+html body.mp722-grow-detail #asset .pfsummary strong{color:#6E5EB0!important;font-size:18px!important;line-height:1.15!important}
+/* D-2. 투자유형별 비중 표 (원색 6색 → 소프트 바이올렛 하나로) */
+html body.mp722-grow-detail #asset #weights .pfhead{gap:4px!important;padding:2px 6px!important;font-size:11px!important;color:#7A7790!important}
+html body.mp722-grow-detail #asset #weights .pfrow{gap:4px!important;padding:2px 6px!important;min-height:0!important}
+html body.mp722-grow-detail #asset #weights .pfrow:nth-of-type(even){background:#FAF9FD!important}
+html body.mp722-grow-detail #asset #weights .pfrow strong,
+html body.mp722-grow-detail #asset #weights #otherToggle{font-size:14px!important;color:#5E4FA2!important;line-height:1.2!important}
+html body.mp722-grow-detail #asset #weights .pfrow small{font-size:10px!important;color:#7A7790!important;line-height:1.2!important}
+html body.mp722-grow-detail #asset #weights .pfrow input{height:30px!important;font-size:15px!important;padding:1px 2px!important;border-radius:8px!important;border:1px solid #E3DFEF!important}
+html body.mp722-grow-detail #asset #weights .pfbar{height:3px!important;margin-top:2px!important;background:#EDEAF6!important}
+html body.mp722-grow-detail #asset #weights .pfbar i,
+html body.mp722-grow-detail #asset .pfbar i{background:#7C6CB8!important}
+html body.mp722-grow-detail #asset .pfbar{background:#EDEAF6!important}
+/* D-3. 도넛·범례·전문 분석 */
+html body.mp722-grow-detail #asset #pfChart{padding:2px 4px!important}
+html body.mp722-grow-detail #asset #pfChart h3{color:#4B4666!important;font-size:15px!important}
+html body.mp722-grow-detail #asset #pfDonut{color:#6E5EB0!important}
+html body.mp722-grow-detail #asset #pfDonut svg circle[stroke="#2563eb"]{stroke:#7C6CB8!important}
+html body.mp722-grow-detail #asset #pfDonut svg circle[stroke="#059669"]{stroke:#6AA891!important}
+html body.mp722-grow-detail #asset #pfDonut svg circle[stroke="#7c3aed"]{stroke:#A797DA!important}
+html body.mp722-grow-detail #asset #pfDonut svg circle[stroke="#b45309"]{stroke:#9CC7B4!important}
+html body.mp722-grow-detail #asset #pfDonut svg circle[stroke="#475569"]{stroke:#C3BCDF!important}
+html body.mp722-grow-detail #asset #pfDonut svg circle[stroke="#0e7490"]{stroke:#5E4FA2!important}
+html body.mp722-grow-detail #asset #pfDonut svg text{fill:#7A7790!important}
+html body.mp722-grow-detail #asset #pfLegend>div>span{color:#4B4666!important}
+html body.mp722-grow-detail #asset #pfLegend>div>b{color:#4B4666!important}
+html body.mp722-grow-detail #asset #pfLegend>div>b:last-child{color:#6E5EB0!important}
+html body.mp722-grow-detail #asset #pfLegend i[style*="#2563eb"]{background:#7C6CB8!important}
+html body.mp722-grow-detail #asset #pfLegend i[style*="#059669"]{background:#6AA891!important}
+html body.mp722-grow-detail #asset #pfLegend i[style*="#7c3aed"]{background:#A797DA!important}
+html body.mp722-grow-detail #asset #pfLegend i[style*="#b45309"]{background:#9CC7B4!important}
+html body.mp722-grow-detail #asset #pfLegend i[style*="#475569"]{background:#C3BCDF!important}
+html body.mp722-grow-detail #asset #pfLegend i[style*="#0e7490"]{background:#5E4FA2!important}
+html body.mp722-grow-detail #asset #pfContribution td,
+html body.mp722-grow-detail #asset #pfContribution th{border-bottom:0!important;padding:3px 3px!important;font-size:12px!important}
+html body.mp722-grow-detail #asset .pfMetrics div{background:#F6F7F9!important;padding:4px 6px!important;border-radius:9px!important}
+html body.mp722-grow-detail #asset .pfMetrics strong{color:#6E5EB0!important;font-size:16px!important}
+html body.mp722-grow-detail #asset details summary{color:#5E4FA2!important}
+/* D-4. 투자상품 — 계좌 버튼·상품 칩·계좌별 추천 */
+html body.mp722-grow-detail #asset .account-buttons{gap:4px!important;margin:2px 0!important}
+html body.mp722-grow-detail #asset .account-buttons button{background:#F5F3FA!important;color:#5E4FA2!important;font-weight:750!important;border-radius:9px!important;min-height:30px!important;padding:4px 2px!important;font-size:11px!important}
+html body.mp722-grow-detail #asset .account-buttons button[aria-pressed="true"]{background:#6E5EB0!important;color:#FFFFFF!important}
+html body.mp722-grow-detail #asset #portfolioProducts .product-row{gap:4px!important;padding:3px 0!important;margin:0!important;align-items:flex-start!important}
+html body.mp722-grow-detail #asset #portfolioProducts .product-row>strong{font-size:14px!important;color:#5E4FA2!important;line-height:1.2!important}
+html body.mp722-grow-detail #asset #portfolioProducts .product-row>strong span{font-size:12px!important;color:#6E5EB0!important}
+html body.mp722-grow-detail #asset #portfolioProducts .product-link{background:#F5F3FA!important;color:#5E4FA2!important;border:0!important;border-radius:8px!important;min-height:26px!important;padding:3px 7px!important;font-size:10.5px!important;line-height:1.2!important}
+html body.mp722-grow-detail #asset #assetPolicy{border:0!important;border-radius:9px!important;background:#F2EFF9!important;color:#5E4FA2!important;padding:6px 10px!important;font-size:12px!important;font-weight:750!important;min-height:30px!important}
+html body.mp722-grow-detail #asset #portfolioProducts ~ small{color:#7A7790!important}
+/* D-5. 자산전망 — 예상 미래자산 hero · 추이 그래프 · 기간별 비교 카드 */
+html body.mp722-grow-detail #panels>#asset .mp560page .card.hero,
+html body.mp722-grow-detail #panels>#asset .mp560page .card.hero:has(#future){background:#F5F3FA!important;color:#5E4FA2!important;border:0!important;border-radius:12px!important;padding:5px 9px!important;margin:2px 0!important;box-shadow:none!important}
+html body.mp722-grow-detail #panels>#asset .mp560page .card.hero small{color:#6F6C86!important;font-size:11px!important}
+html body.mp722-grow-detail #panels>#asset .mp560page .card.hero .amount,
+html body.mp722-grow-detail #panels>#asset .mp560page .card.hero #future{color:#6E5EB0!important;font-size:21px!important}
+html body.mp722-grow-detail #panels>#asset .mp560page .card.hero p{color:#5B5870!important;margin:1px 0!important;font-size:11px!important}
+html body.mp722-grow-detail #panels>#asset #mp550DetailGraph{color:#4B4666!important;padding:2px 2px!important;background:#FFFFFF!important}
+html body.mp722-grow-detail #panels>#asset #mp550DetailGraph #assetTrendTitle{color:#4B4666!important;font-size:14px!important;margin:2px 0!important}
+html body.mp722-grow-detail #panels>#asset #mp550DetailGraph .graph-legend{color:#6F6C86!important;gap:8px!important}
+html body.mp722-grow-detail #panels>#asset #mp550DetailGraph #homeTotalInvestLegend{color:#6E5EB0!important;font-size:10.5px!important}
+html body.mp722-grow-detail #panels>#asset #mp550DetailGraph #homeTotalDepositLegend{color:#6AA891!important;font-size:10.5px!important}
+html body.mp722-grow-detail #panels>#asset #mp550DetailGraph #mp542Difference{color:#6E5EB0!important;font-size:18px!important}
+html body.mp722-grow-detail #asset .mp542-diff{color:#5B5870!important;padding:2px 2px!important}
+html body.mp722-grow-detail #asset .mp542-sync{color:#8A87A0!important;font-size:9.5px!important}
+html body.mp722-grow-detail #asset #homeAssumptions{color:#8A87A0!important;font-size:9.5px!important;margin:2px 0!important}
+html body.mp722-grow-detail #asset .mp579tabs{gap:4px!important;margin:2px 0 4px!important}
+html body.mp722-grow-detail #asset .mp579tabs button{background:#F5F3FA!important;color:#5E4FA2!important;border:0!important;border-radius:9px!important;min-height:30px!important;padding:4px 2px!important;font-size:11px!important;font-weight:750!important}
+html body.mp722-grow-detail #asset .mp579tabs button[aria-pressed="true"]{background:#6E5EB0!important;color:#FFFFFF!important}
+html body.mp722-grow-detail #asset .mp579panel>h3{margin:2px 0 3px!important}
+html body.mp722-grow-detail #asset .asset-compare{gap:4px!important;margin:3px 0!important}
+html body.mp722-grow-detail #asset .a511barrow{background:#F6F7F9!important;border-radius:10px!important;padding:4px 8px!important}
+html body.mp722-grow-detail #asset .a511barrow.selected{background:#F2EFF9!important}
+html body.mp722-grow-detail #asset .a511barrow header{padding:0!important}
+html body.mp722-grow-detail #asset .a511barrow strong{color:#5E4FA2!important;font-size:16px!important}
+html body.mp722-grow-detail #asset .a511barrow small{color:#7A7790!important;font-size:10px!important}
+html body.mp722-grow-detail #asset .a511track{height:6px!important;background:#E7E3F1!important;margin:2px 0!important}
+html body.mp722-grow-detail #asset .a511track i{background:#7C6CB8!important}
+html body.mp722-grow-detail #asset #assetScenarios .a511track i{background:#6AA891!important}
+html body.mp722-grow-detail #panels>#asset .mp576btn{border:0!important;border-radius:9px!important;background:#6E5EB0!important;color:#FFFFFF!important;min-height:32px!important;padding:5px 10px!important;font-size:12px!important;box-shadow:none!important}
+/* 전문 투자 분석 표·스트레스 테스트 셀의 원색 글씨 → 같은 소프트 팔레트 */
+html body.mp722-grow-detail #panels>#asset #pfContribution td[style*="#2563eb"]{color:#7C6CB8!important}
+html body.mp722-grow-detail #panels>#asset #pfContribution td[style*="#059669"]{color:#6AA891!important}
+html body.mp722-grow-detail #panels>#asset #pfContribution td[style*="#7c3aed"]{color:#A797DA!important}
+html body.mp722-grow-detail #panels>#asset #pfContribution td[style*="#b45309"]{color:#9CC7B4!important}
+html body.mp722-grow-detail #panels>#asset #pfContribution td[style*="#475569"]{color:#C3BCDF!important}
+html body.mp722-grow-detail #panels>#asset #pfContribution td[style*="#0e7490"]{color:#5E4FA2!important}
+html body.mp722-grow-detail #panels>#asset #pfContribution td[style*="#b91c1c"]{color:#9A6B7A!important}
+html body.mp722-grow-detail #panels>#asset #pfContribution th{color:#4B4666!important}
+html body.mp722-grow-detail #asset details table th,
+html body.mp722-grow-detail #asset details table td{font-size:11px!important;padding:2px 4px!important}
+html body.mp722-grow-detail #asset .mp560page>p{font-size:11px!important;margin:2px 0!important}
+
+/* ===== E. 복리마법 (5/5) — 여백 없이 연한색 한 페이지 ===== */
+html body.mp722-grow-detail:has(#mp552Panel:not([hidden])) main{padding-bottom:4px!important}
+html body.mp722-grow-detail:has(#mp552Panel:not([hidden])){padding-bottom:0!important}
+html body.mp722-grow-detail #mp552Panel{padding:0 0 2px!important}
+html body.mp722-grow-detail #mp552Panel h4{margin:4px 0 2px!important;font-size:12.5px!important;line-height:1.25!important;color:#4B4666!important}
+html body.mp722-grow-detail #mp552Panel label{margin:0!important;font-size:11.5px!important;font-weight:800!important;line-height:1.25!important;color:#4B4666!important}
+/* E-1. 월 투자금 | 투자 기간 — 같은 1줄 2등분 (mp858-compound-row 스크립트가 .mp858c-row로 묶음) */
+html body.mp722-grow-detail #mp552Panel .mp858c-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important;align-items:start!important;min-width:0!important;margin:0 0 2px!important}
+html body.mp722-grow-detail #mp552Panel .mp858c-col{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:2px 3px!important;min-width:0!important}
+html body.mp722-grow-detail #mp552Panel .mp858c-col>label,
+html body.mp722-grow-detail #mp552Panel .mp858c-col>h4{grid-column:1/-1!important;margin:0!important}
+html body.mp722-grow-detail #mp552Panel #mp552Amount{width:100%!important;height:32px!important;min-height:32px!important;padding:1px 8px!important;border:1px solid #DCD6EC!important;border-radius:9px!important;background:#FFFFFF!important;color:#2E2A44!important;font-size:16px!important;font-weight:800!important;text-align:right!important;box-shadow:none!important}
+html body.mp722-grow-detail #mp552Panel .mp858c-amt{font-size:10.5px!important;color:#6F6C86!important}
+html body.mp722-grow-detail #mp552Panel .mp858c-years #mp552Years{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;margin:0!important}
+/* E-2. 선택 버튼(투자기간·수익률) */
+html body.mp722-grow-detail #mp552Panel .mp552choices{gap:4px!important;margin:0 0 2px!important}
+html body.mp722-grow-detail #mp552Panel .mp552choices button{flex:1 1 0!important;min-width:0!important;min-height:28px!important;padding:3px 2px!important;border:0!important;border-radius:8px!important;background:#F5F3FA!important;color:#5E4FA2!important;font-size:12px!important;font-weight:750!important;line-height:1.15!important;box-shadow:none!important}
+html body.mp722-grow-detail #mp552Panel .mp552choices button[aria-pressed="true"]{background:#6E5EB0!important;color:#FFFFFF!important}
+/* E-3. 결과 카드 */
+html body.mp722-grow-detail #mp552Panel .mp552result{margin:3px 0!important;padding:6px 9px 7px!important;border-radius:11px!important;background:#6E5EB0!important;color:#FFFFFF!important}
+html body.mp722-grow-detail #mp552Panel .mp552result strong{font-size:21px!important;line-height:1.15!important;color:#FFFFFF!important}
+html body.mp722-grow-detail #mp552Panel .mp552result p{margin:0!important;font-size:10.5px!important;line-height:1.3!important;color:#E4DFF5!important}
+html body.mp722-grow-detail #mp552Panel .mp552result>div:not(.mp552bar){font-size:11px!important;line-height:1.3!important}
+html body.mp722-grow-detail #mp552Panel .mp552result span{color:#D9EEDF!important}
+html body.mp722-grow-detail #mp552Panel .mp552result .mp552bar{height:6px!important;margin:3px 0 0!important;background:rgba(255,255,255,.25)!important;border-radius:5px!important}
+html body.mp722-grow-detail #mp552Panel .mp552result .mp552bar i:nth-child(1){background:#E7E2F7!important}
+html body.mp722-grow-detail #mp552Panel .mp552result .mp552bar i:nth-child(2){background:#A9D8C4!important}
+/* E-4. 그래프·범례·수익률별 막대 */
+html body.mp722-grow-detail #mp552Panel>svg{height:112px!important;margin:0!important}
+html body.mp722-grow-detail #mp552Panel>svg polyline:nth-of-type(1){stroke:#B7AFD6!important}
+html body.mp722-grow-detail #mp552Panel>svg polyline:nth-of-type(2){stroke:#6AA891!important}
+html body.mp722-grow-detail #mp552Panel>svg polyline:nth-of-type(3){stroke:#6E5EB0!important}
+html body.mp722-grow-detail #mp552Panel>svg text{fill:#6B6880!important}
+html body.mp722-grow-detail #mp552Panel>svg line{stroke:#DDD9EC!important}
+html body.mp722-grow-detail #mp552Panel .mp552legend{margin:1px 0 0!important;font-size:10px!important;line-height:1.2!important;color:#6B6880!important}
+html body.mp722-grow-detail #mp552Panel .mp552legend span:nth-child(1){color:#8F86B8!important}
+html body.mp722-grow-detail #mp552Panel .mp552legend span:nth-child(2){color:#4F8F78!important}
+html body.mp722-grow-detail #mp552Panel .mp552legend span:nth-child(3){color:#6E5EB0!important}
+html body.mp722-grow-detail #mp552Panel #mp552Bars>div{font-size:10.5px!important;line-height:1.2!important;color:#4B4666!important}
+html body.mp722-grow-detail #mp552Panel #mp552Bars>div>b{color:#5E4FA2!important;font-weight:750!important}
+html body.mp722-grow-detail #mp552Panel #mp552Bars .mp552bar{height:5px!important;margin:1px 0 2px!important;background:#EDEBF5!important;border-radius:4px!important}
+html body.mp722-grow-detail #mp552Panel #mp552Bars .mp552bar i{background:#D6D0EC!important;border-radius:4px!important}
+html body.mp722-grow-detail #mp552Panel #mp552Bars .mp552bar i[style*="#059669"]{background:#7C6CB8!important}
+html body.mp722-grow-detail #mp552Panel p{margin:3px 0 0!important;font-size:10px!important;line-height:1.3!important;color:#8A87A0!important}
+/* E-5. 짧은 화면(360×780 등)에서도 복리마법 한 페이지 유지 */
+@media (max-height:800px){
+ html body.mp722-grow-detail #mp552Panel>svg{height:70px!important}
+ html body.mp722-grow-detail #mp552Panel .mp552result{padding:5px 8px 6px!important}
+ html body.mp722-grow-detail #mp552Panel .mp552choices button{min-height:26px!important}
+ html body.mp722-grow-detail #mp552Panel #mp552Bars .mp552bar{height:4px!important;margin:0 0 1px!important}
+ html body.mp722-grow-detail #mp552Panel p{font-size:9.5px!important;line-height:1.25!important}
+}
+</style>
+<style id="mp859-income-compact-3col-css">
+/* 2026-12-26 (mp859): 사용자 지시 "최대한 여백없이 위로하고 인출전략비교도 축약해서 가로로 3개다들어가게"
+   — 돈이 돈을 버는 삶+(돈돈삶) 1/4 화면:
+   ① 상단 말풍선·2탭·요약·보유·미래자산·포트폴리오 버튼·3×2 입력칸을 최대한 타이트하게 압축해 '인출 전략 비교'가 첫 화면에 들어오게
+   ② 인출 전략 비교 3카드(#mp593Compare .mp593strategy)를 가로 3열(1줄)로 축약 + 돈돈삶 소프트 톤(#386958/#9A8144/#4E8574) 연한 flat
+   계산·입력·저장 로직과 ID는 그대로다. */
+
+/* A. 상단 헤더·시돈시 말풍선·2탭 */
+html body #panels>#mp592Income{padding-top:0!important}
+html body #panels>#mp592Income>.mp690-brandbar{margin-bottom:0!important}
+html body #panels>#mp592Income>#mp599IncomeTitle{margin:0 -10px 2px!important;padding:3px 12px 4px!important;box-shadow:0 0 0 10px #FFFFFF!important;border-bottom:0!important;gap:8px!important}
+html body #panels>#mp592Income>#mp599IncomeTitle .mp603IncomeWord{--mp603-title:clamp(17px,4.9vw,20px)!important}
+html body #panels>#mp592Income>#mp599IncomeTitle .mp603IncomeSub,
+html body #panels>#mp592Income>#mp599IncomeTitle .mp603English,
+html body #panels>#mp592Income>#mp599IncomeTitle .mp603IncomeCaption,
+html body #panels>#mp592Income>#mp599IncomeTitle .mp603English b{font-size:11px!important;line-height:1.2!important}
+html body #panels>#mp592Income>#mp599IncomeTitle>.mp606Mark{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;flex:0 0 30px!important;--mp606-size:30px!important}
+html body #panels>#mp592Income>#mp599IncomeTitle>.mp606Mark svg{width:26px!important;height:26px!important}
+html body #panels>#mp592Income>.mp540-guide{height:30px!important;min-height:30px!important;max-height:30px!important;margin:0 0 3px!important;padding:1px 8px!important;gap:5px!important;border-radius:10px!important;border:0!important;background:#F1F8F4!important}
+html body #panels>#mp592Income>.mp540-guide img{width:24px!important;height:28px!important}
+html body #panels>#mp592Income>.mp540-guide p{margin:0 0 0 5px!important;padding:2px 10px!important;font-size:11px!important;line-height:1.25!important}
+html body #panels>#mp592Income .mp593tabs{gap:4px!important;margin:2px 0 3px!important}
+html body #panels>#mp592Income .mp593tabs button{min-height:30px!important;height:30px!important;padding:3px 4px!important;font-size:12.5px!important;border-radius:9px!important}
+
+/* B. 요약(자산유지형 · 남은 자산) */
+html body #panels>#mp592Income #mp593Summary{padding:3px 9px!important;margin:0 0 2px!important}
+html body #panels>#mp592Income #mp593Summary .mp593SummaryLabel{font-size:12.5px!important;line-height:1.2!important;color:#386958!important}
+html body #panels>#mp592Income #mp593Summary strong{font-size:clamp(18px,5.2vw,23px)!important;line-height:1.1!important;color:#2F5C4B!important}
+html body #panels>#mp592Income #mp593Summary .mp593LeftAsset{margin:0!important;font-size:11px!important;line-height:1.25!important;color:#4E8574!important}
+html body #panels>#mp592Income #mp593Summary .mp593LeftAsset b{font-size:clamp(13px,3.9vw,16px)!important;color:#386958!important}
+html body #panels>#mp592Income #mp593Summary .mp593SummaryNote{margin:1px 0 0!important;font-size:10px!important;line-height:1.25!important}
+
+/* C. 보유·미래자산 + 미래자산 불러오기 + 나의 맞춤 포트폴리오 */
+html body #panels>#mp592Income .mp599IncomeBase{padding:2px 6px!important;margin:0 0 2px!important;gap:4px!important}
+html body #panels>#mp592Income .mp599IncomeBase label{gap:0 4px!important;font-size:10.5px!important;line-height:1.2!important;color:#386958!important}
+html body #panels>#mp592Income .mp599IncomeBase .mp592Aunit{font-size:10px!important;line-height:1.2!important}
+html body #panels>#mp592Income .mp599IncomeBase input#mp592A{height:28px!important;min-height:28px!important;font-size:14px!important;padding:2px 6px!important;border-radius:8px!important}
+html body #panels>#mp592Income #mp592Import{height:28px!important;min-height:28px!important;padding:2px 4px!important;font-size:11.5px!important;border-radius:8px!important;background:#E7F1EC!important;color:#386958!important}
+html body #panels>#mp592Income .mp605BackPortfolio{margin:2px 0!important;min-height:30px!important;height:30px!important;padding:4px 10px!important;border:0!important;border-radius:9px!important;background:#EEF5F1!important;color:#386958!important;font-size:12px!important;font-weight:800!important;box-shadow:none!important}
+
+/* D. 3×2 입력칸 */
+html body #panels>#mp592Income .mp592grid{gap:3px 5px!important;padding:1px 0!important}
+html body #panels>#mp592Income .mp592grid>label{display:flex!important;flex-direction:column!important;min-width:0!important;margin:0!important;font-size:10.5px!important;line-height:1.2!important;color:#3F5D53!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;word-break:keep-all!important}
+html body #panels>#mp592Income .mp592grid input,
+html body #panels>#mp592Income .mp592grid select{height:28px!important;min-height:28px!important;margin:1px 0 0!important;padding:2px 5px!important;font-size:12.5px!important;border-radius:7px!important}
+html body #panels>#mp592Income .mp592grid select{font-size:10.5px!important;padding:2px 1px!important}
+
+/* E. 안내 줄 · '인출 전략 비교' 제목 */
+html body #panels>#mp592Income .mp593Plan>p.mp592note{margin:1px 1px!important;font-size:10px!important;line-height:1.25!important;color:#6F8079!important}
+html body #panels>#mp592Income .mp593Plan>h3{margin:4px 0 2px!important;font-size:14px!important;line-height:1.2!important;color:#386958!important}
+
+/* F. 인출 전략 비교 — 가로 3열 1줄 · 돈돈삶 소프트 톤 */
+html body #panels>#mp592Income #mp593Compare{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:0!important}
+html body #panels>#mp592Income #mp593Compare .mp593strategy{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:1px!important;min-width:0!important;margin:0!important;padding:4px 4px 5px 5px!important;border:0!important;border-left:2px solid var(--strategy)!important;border-radius:7px!important;background:#F4F8F6!important;font-size:9.5px!important;line-height:1.25!important;color:#3F5D53!important;overflow:hidden!important}
+html body #panels>#mp592Income #mp593Compare .mp593strategy:nth-child(1){background:#EEF5F1!important}
+html body #panels>#mp592Income #mp593Compare .mp593strategy:nth-child(2){background:#F8F3E8!important}
+html body #panels>#mp592Income #mp593Compare .mp593strategy:nth-child(3){background:#EDF5F2!important}
+html body #panels>#mp592Income #mp593Compare .mp593strategy b{font-size:11.5px!important;line-height:1.2!important;font-weight:850!important;letter-spacing:-.03em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body #panels>#mp592Income #mp593Compare .mp593sMain{display:block!important;margin:1px 0!important}
+html body #panels>#mp592Income #mp593Compare .mp593sMain strong{display:block!important;font-size:15px!important;line-height:1.1!important;font-weight:850!important;letter-spacing:-.03em!important;color:#2C4A40!important;white-space:nowrap!important}
+html body #panels>#mp592Income #mp593Compare .mp593sMain em{display:block!important;font-style:normal!important;font-size:8.5px!important;font-weight:650!important;line-height:1.2!important;color:#6F8079!important}
+html body #panels>#mp592Income #mp593Compare .mp593sRow{display:flex!important;align-items:baseline!important;gap:2px!important;min-width:0!important;white-space:nowrap!important;font-size:9.5px!important;letter-spacing:-.02em!important;font-variant-numeric:tabular-nums!important}
+html body #panels>#mp592Income #mp593Compare .mp593sRow i{flex:none!important;font-style:normal!important;font-size:8.5px!important;font-weight:700!important;color:#7A8B84!important;letter-spacing:-.02em!important}
+html body #panels>#mp592Income #mp593Compare .mp593strategy small{margin-top:1px!important;font-size:8.5px!important;line-height:1.2!important;font-weight:700!important;color:#9A6B3F!important}
+</style>
+<script id="mp858-compound-row">
+/* 2026-12-26 (mp858): 복리마법(5/5) — '월 투자금'을 '투자 기간' 옆으로 옮겨 같은 1줄 2등분(.mp858c-row)으로 묶는다.
+   DOM 배치(이동)만 하고 계산·그래프·버튼 로직(render/choices/fv, ID)은 건드리지 않는다. */
+(()=>{
+  'use strict';
+  try{
+    const panel=document.getElementById('mp552Panel');
+    const amt=document.getElementById('mp552Amount');
+    const years=document.getElementById('mp552Years');
+    if(!panel||!amt||!years||panel.querySelector('.mp858c-row'))return;
+    const h4=years.previousElementSibling;
+    const label=panel.querySelector('label[for="mp552Amount"]');
+    if(!label||!h4||h4.tagName!=='H4')return;
+    const row=document.createElement('div');row.className='mp858c-row';
+    const colA=document.createElement('div');colA.className='mp858c-col mp858c-amt';
+    const colB=document.createElement('div');colB.className='mp858c-col mp858c-years';
+    label.before(row);
+    colA.append(label);
+    const unit=(amt.nextSibling&&amt.nextSibling.nodeType===3&&amt.nextSibling.textContent.trim())?amt.nextSibling:null;
+    colA.append(amt);
+    if(unit)colA.append(unit);
+    colB.append(h4);colB.append(years);
+    row.append(colA,colB);
+  }catch(e){console.error('mp858',e);}
+})();
+</script>
 </body></html>

@@ -41,7 +41,7 @@
     {
       "id": "yt-3week-2026",
       "source": "시돈시",
-      "badge": "7분",
+      "badge": "7:00",
       "title": "비전문가 3주 앱 제작기",
       "officialTitle": "정년 1년 앞둔 축산전문가 34년, 코딩 0%로 AI와 3주 만에 실제 앱 만들었습니다",
       "line": "",
@@ -53,7 +53,7 @@
     {
       "id": "ktv-etf",
       "source": "KTV 국민방송",
-      "badge": "2분 6초",
+      "badge": "2:06",
       "title": "분배금, 진짜 공짜일까?",
       "officialTitle": "ETF 분배금, 고정 수익으로 오해하면 안 되는 이유",
       "line": "분배금은 새로 생긴 돈이 아니라 자산을 꺼내 주는 것",
@@ -65,7 +65,7 @@
     {
       "id": "kcie-17",
       "source": "전국투자자교육협의회",
-      "badge": "13분 31초",
+      "badge": "13:31",
       "title": "레버리지 2배, 수익도 2배일까?",
       "officialTitle": "[구해줘! ETF #17] 레버리지와 인버스 ETF",
       "line": "이익도 손해도 커지는 레버리지·인버스의 원리",
@@ -77,7 +77,7 @@
     {
       "id": "krx-ani",
       "source": "KRX 아카데미",
-      "badge": "애니 6편",
+      "badge": "6편",
       "title": "ETF 6편으로 끝내기!",
       "officialTitle": "애니메이션으로 보는 ETF 이야기",
       "line": "ETF의 이해부터 레버리지·인버스 위험까지 짧게",
@@ -96,6 +96,7 @@
       "status": "live",
       "url": "https://youtu.be/cu-guQte--M",
       "badge": "유튜브",
+      "duration": "7:00",
       "thumb": "assets/yt-3week-thumb.webp",
       "kind": "youtube"
     }

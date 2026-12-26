@@ -507,7 +507,7 @@ dialog.scrollTop=0}$('mpEduAll').onclick=()=>{$('mpEduLibrary').hidden?library()
 </style><script>
 (()=>{const $=id=>document.getElementById(id),grid=document.querySelector('.mp550grid');if(!grid)return;const row=$('homeGoalForm').querySelector('.goal-input-row'),input=$('homeGoalInput'),unit=row.querySelector('span');row.querySelector('label').textContent='월';const wrap=document.createElement('div');wrap.className='mp552input';input.before(wrap);wrap.append(input,unit);const suffix=document.createElement('b');suffix.textContent='절약시';suffix.style.fontSize='12px';row.append(suffix);const title=$('mp550TalkHead').querySelector('span');title.textContent='머니톡톡';const news=$('latestMpNews');if(news&&news.parentNode!==grid)grid.append(news);const media=$('mpMedia');const panel=document.createElement('section');panel.className='mp552panel';panel.id='mp552Panel';panel.hidden=true;panel.innerHTML=`<button type="button" class="mp552close" aria-label="닫기">✕</button><h3>복리의 마법</h3><label for="mp552Amount">월 투자금 </label><input id="mp552Amount" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="10"> 만원<h4>투자 기간</h4><div class="mp552choices" id="mp552Years"></div><h4>연간 가정 수익률</h4><div class="mp552choices" id="mp552Rates"></div><div class="mp552result" id="mp552Result" aria-live="polite"></div><h4>복리 성장 비교</h4><svg viewBox="0 0 480 220" role="img" aria-label="복리 성장 비교 그래프"></svg><div class="mp552legend" id="mp552Legend"></div><h4>수익률별 자산 비교</h4><div id="mp552Bars"></div><p>매월 말 납입 · 연복리 재투자 가정 · 세금·비용·물가 미반영 · 수익 보장 없음. 개인 투자 설정과 별개인 교육용 계산기입니다.</p>`;grid.after(panel);let years=30,rate=7;const fv=(p,r,y)=>r===0?p*y*12:p*Math.expm1(y*Math.log1p(r/100))/Math.expm1(Math.log1p(r/100)/12),fmt=v=>(v/1e8).toFixed(2)+'억원',won=v=>Math.round(v/10000).toLocaleString('ko-KR')+'만원';function choices(id,values,unit,selected,change){const el=$(id);el.replaceChildren();values.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v+unit;b.setAttribute('aria-pressed',String(v===selected));b.onclick=()=>{change(v);render()};el.append(b)})}function render(){const p=Math.min(1000000,Math.max(0,Number($('mp552Amount').value)||0))*10000;choices('mp552Years',[10,20,30,40],'년',years,v=>years=v);choices('mp552Rates',[3,5,7,10,15],'%',rate,v=>rate=v);const principal=p*years*12,total=fv(p,rate,years),profit=total-principal;$('mp552Result').innerHTML=`예상 미래자산 <strong style="display:block;text-align:right">${fmt(total)}</strong><p>월 ${p/10000}만원 · ${years}년 · 연 ${rate}% 가정</p><div>납입 원금 ${won(principal)}　<span style="color:#fde68a">복리 예상 수익 ${won(profit)}</span></div><div class="mp552bar" style="display:flex;background:#ffffff30"><i style="width:${total?principal/total*100:0}%;background:#a7f3d0"></i><i style="width:${total?profit/total*100:0}%;background:#fde68a"></i></div>`;const max=Math.max(1,fv(p,rate,years),fv(p,3,years)),X=t=>65+t/years*397,Y=v=>190-v/max*165;let art='';for(let i=0;i<=4;i++){let v=max*i/4;art+=`<line x1="65" x2="462" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce3e8" stroke-dasharray="4 4"/><text x="59" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#475569">${i?(v/1e8).toFixed(2)+'억':'0'}</text>`}for(let t=0;t<=years;t+=5)art+=`<text x="${X(t)}" y="208" text-anchor="${t===years?'end':'middle'}" font-size="11" fill="#475569">${t}년</text>`;const series=[[0,'#3182f6'],[3,'#059669']];if(rate!==3)series.push([rate,'#b58a25']);for(const [r,c] of series)art+=`<polyline fill="none" stroke="${c}" stroke-width="2.8" points="${Array.from({length:81},(_,i)=>X(years*i/80)+','+Y(fv(p,r,years*i/80))).join(' ')}"/>`;panel.querySelector('svg').innerHTML=art;$('mp552Legend').innerHTML=series.map(([r,c])=>`<span style="color:${c}">● ${r?'연 '+r+'%':'원금'}</span>`).join('　');const top=fv(p,15,years);$('mp552Bars').innerHTML=[0,3,5,7,10,15].map(r=>`<div style="display:flex;justify-content:space-between;font-size:13px"><span>${r?'연 '+r+'%':'납입 원금'}</span><b>${fmt(fv(p,r,years))}</b></div><div class="mp552bar"><i style="width:${top?fv(p,r,years)/top*100:0}%;background:${r===rate?'#059669':'#93c5fd'}"></i></div>`).join('')}
 function tile(id,title,art,sub){const b=document.createElement('button');b.type='button';b.id=id;b.className='mp552tile';b.innerHTML=`<strong>${title}</strong>${art}<small>${sub}</small>`;b.setAttribute('aria-expanded','false');grid.append(b);return b}const ct=tile('mp552CompoundTile','복리의 마법','<svg viewBox="0 0 110 65" aria-hidden="true"><path d="M10 5V57H105" stroke="#047857" fill="none"/><path d="M12 55L100 39" stroke="#3182f6" stroke-width="3" fill="none"/><path d="M12 55Q65 49 100 26" stroke="#059669" stroke-width="3" fill="none"/><path d="M12 55Q76 44 100 3" stroke="#c69b36" stroke-width="4" fill="none"/></svg>','복리 효과 체험하기 ›');const mt=tile('mp552MediaTile','시돈시 MEDIA','<svg viewBox="0 0 110 65" aria-hidden="true"><rect x="4" y="17" width="45" height="31" rx="7" fill="#ff0000"/><path d="M22 24L35 32L22 41Z" fill="white"/><rect x="61" y="12" width="42" height="42" rx="9" fill="#161616"/><path d="M83 21V40Q71 47 70 39Q70 33 80 34V21Q88 29 93 28" stroke="white" stroke-width="4" fill="none"/></svg>','유튜브 · 틱톡 ›');if(media)media.hidden=true;function toggle(which){const open=which==='compound'?panel.hidden:media?.hidden;panel.hidden=!(which==='compound'&&open);if(media)media.hidden=!(which==='media'&&open);ct.setAttribute('aria-expanded',String(!panel.hidden));mt.setAttribute('aria-expanded',String(!!media&&!media.hidden));if(open)(which==='compound'?panel:media)?.scrollIntoView({block:'nearest',behavior:'smooth'})}ct.onclick=()=>toggle('compound');mt.onclick=()=>toggle('media');panel.querySelector('.mp552close').onclick=()=>{panel.hidden=true;ct.setAttribute('aria-expanded','false');ct.focus()};$('mp552Amount').addEventListener('input',render);render();try{if(!localStorage.getItem('ai-life-annual')&&!localStorage.getItem('life-v4-asset')&&Number(input.value)===0){input.value='10';$('mp550Saving').textContent=fmt(fv(100000,7,30));}}catch{};})();
-</script><style id="mp553-style">#nav.core-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}#nav.core-nav button{height:clamp(96px,28vw,145px)!important;min-height:0!important;padding:8px 3px!important;gap:5px!important;background:var(--mp557-tint,#fff)!important;border:1px solid #e5e7eb!important;border-radius:16px!important;box-shadow:0 2px 5px #1720330d;justify-content:center!important}#nav.core-nav button svg{width:clamp(32px,10vw,52px)!important;height:clamp(32px,10vw,52px)!important}#nav.core-nav button strong{font-size:clamp(15px,4.3vw,22px)!important;color:var(--accent)!important}#nav.core-nav button small{font-size:clamp(10px,2.9vw,13px)!important;color:#475569!important;line-height:1.2!important}#nav .menu-title{align-items:center!important}#homeAssetCard{background:transparent!important;padding:0!important;margin:8px 0!important;box-shadow:none!important}#homeAssetCard .mp550grid{display:none!important}#homeAssetCard .mp550grid.mp553saving{display:block!important}#homeAssetCard .mp553saving> :not(#goalCard){display:none!important}#homeAssetCard .mp553saving #goalCard{display:flex!important;width:100%!important;max-width:none!important;min-height:120px!important}#mp553Guide{display:flex;align-items:center;gap:10px;background:#D5EBE5;border-radius:15px;padding:9px 12px;margin:9px 0;color:#047857;cursor:pointer}#mp553Guide #mpMascotOpen{background:none!important;padding:0!important;flex:0 0 58px!important;width:58px!important;height:68px!important}#mp553Guide #mpMascot{width:58px!important;height:68px!important;object-fit:contain}#mp553Guide .mpBubble{background:none!important;padding:0!important;flex:1!important;min-width:0;color:#047857!important}#mp553Guide .mpBubble:after,#mp553Guide .mpBubble:before{display:none!important}#mp553Guide #mpEduMessage{font-size:clamp(13px,3.5vw,17px)!important;color:#047857!important;font-weight:750}#mp553Guide .mpBubble small{color:#047857!important}body.detail-page #mp553Guide{display:none!important}#mp553Guide b{font-size:12px;color:#047857}#mp550DetailGraph{margin-top:10px}</style><script>(()=>{const $=id=>document.getElementById(id),nav=$('nav'),grid=document.querySelector('.mp550grid');if(!grid)return;const art={asset:'<path d="M3 20V13H7V20M10 20V9H14V20M17 20V4H21V20"/><path d="M3 9L10 4L14 6L21 1" stroke="#059669"/>',talk:'<path d="M3 3H16Q19 3 19 6V12Q19 15 16 15H9L4 19V15H3Q1 15 1 12V6Q1 3 3 3Z" fill="#3182f6" stroke="none"/><path d="M20 8Q23 8 23 11V17Q23 20 20 20H18L14 23V20H10" stroke="#059669"/><path d="M5 9H6M10 9H11M15 9H16" stroke="white"/>',news:'<rect x="4" y="2" width="17" height="20" rx="2"/><path d="M8 6H17M8 10H17M8 14H17M8 18H14M1 6V19Q1 22 4 22"/>',saving:'<ellipse cx="12" cy="6" rx="8" ry="4" fill="#fde68a"/><path d="M4 6V17C4 23 20 23 20 17V6M4 11C4 17 20 17 20 11" stroke="#b77900"/>',compound:'<path d="M3 20H22M5 18V14M11 18V10M17 18V5" stroke="#3182f6" stroke-width="3"/><path d="M3 12Q12 11 21 2M16 2H21V7"/>',media:'<rect x="2" y="8" width="20" height="14" rx="2"/><path d="M2 8L20 2L22 7M7 6L10 9M14 4L17 7"/><path d="M10 12L16 15L10 18Z" fill="#7c3aed"/>'};const guide=document.createElement('div');guide.id='mp553Guide';guide.setAttribute('role','button');guide.tabIndex=0;const bubble=$('mpMascotRow').querySelector('.mpBubble');guide.append($('mpMascotOpen'),bubble);bubble.prepend(Object.assign(document.createElement('b'),{textContent:'머니톡톡'}));$('homeAssetCard').before(guide);guide.onclick=e=>{if(!e.target.closest('.mpBubble,#mpMascotOpen'))$('mpMascotOpen').click()};guide.onkeydown=e=>{if(e.target===guide&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('mpMascotOpen').click()}};const original=[...nav.querySelectorAll('button')];original.filter(b=>!['save','build','grow'].includes(b.dataset.core)).forEach(b=>b.hidden=true);function closeSaving(){grid.classList.remove('mp553saving')}function tile(k,name,desc,color,fn){const b=document.createElement('button');b.type='button';b.dataset.extra=k;b.style.setProperty('--accent',color);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:${color}" aria-hidden="true">${art[k]}</svg><strong>${name}</strong><small>${desc}</small>`;b.onclick=()=>{if(k!=='saving')closeSaving();fn()};nav.append(b)}tile('asset','미래자산','투자 설계·분석','#1768cf',()=>$('goalEdit').click());tile('talk','머니톡톡','재미있는 경제상식','#047857',()=>{$('mpMascotOpen').click();$('mpEduAll').click()});tile('news','머플뉴스','최신 경제정보','#1768cf',()=>$('latestMpNews').click());tile('saving','절약','절약목표','#1768cf',()=>{const open=!grid.classList.contains('mp553saving');home();grid.classList.toggle('mp553saving',open);if(open)$('homeGoalInput').focus()});tile('compound','복리마법','시간이 만드는 자산','#047857',()=>{if(document.body.classList.contains('detail-page'))home();$('mp552CompoundTile').click()});tile('media','미디어','시돈시 MEDIA','#7c3aed',()=>{if(document.body.classList.contains('detail-page'))home();$('mp552MediaTile').click()});document.querySelectorAll('#brandHome,.bottom button,#nav [data-core]').forEach(b=>b.addEventListener('click',()=>{closeSaving();$('mp552Panel').hidden=true;$('mpMedia').hidden=true}));})();</script><style id="mp554-style">
+</script><style id="mp553-style">#nav.core-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}#nav.core-nav button{height:clamp(96px,28vw,145px)!important;min-height:0!important;padding:8px 3px!important;gap:5px!important;background:var(--mp557-tint,#fff)!important;border:1px solid #e5e7eb!important;border-radius:16px!important;box-shadow:0 2px 5px #1720330d;justify-content:center!important}#nav.core-nav button svg{width:clamp(32px,10vw,52px)!important;height:clamp(32px,10vw,52px)!important}#nav.core-nav button strong{font-size:clamp(15px,4.3vw,22px)!important;color:var(--accent)!important}#nav.core-nav button small{font-size:clamp(10px,2.9vw,13px)!important;color:#475569!important;line-height:1.2!important}#nav .menu-title{align-items:center!important}#homeAssetCard{background:transparent!important;padding:0!important;margin:8px 0!important;box-shadow:none!important}#homeAssetCard .mp550grid{display:none!important}#homeAssetCard .mp550grid.mp553saving{display:block!important}#homeAssetCard .mp553saving> :not(#goalCard){display:none!important}#homeAssetCard .mp553saving #goalCard{display:flex!important;width:100%!important;max-width:none!important;min-height:120px!important}#mp553Guide{display:flex;align-items:center;gap:10px;background:#D5EBE5;border-radius:15px;padding:9px 12px;margin:9px 0;color:#047857;cursor:pointer}#mp553Guide #mpMascotOpen{background:none!important;padding:0!important;flex:0 0 58px!important;width:58px!important;height:68px!important}#mp553Guide #mpMascot{width:58px!important;height:68px!important;object-fit:contain}#mp553Guide .mpBubble{background:none!important;padding:0!important;flex:1!important;min-width:0;color:#047857!important}#mp553Guide .mpBubble:after,#mp553Guide .mpBubble:before{display:none!important}#mp553Guide #mpEduMessage{font-size:clamp(13px,3.5vw,17px)!important;color:#047857!important;font-weight:750}#mp553Guide .mpBubble small{color:#047857!important}body.detail-page #mp553Guide{display:none!important}#mp553Guide b{font-size:12px;color:#047857}#mp550DetailGraph{margin-top:10px}</style><script>(()=>{const $=id=>document.getElementById(id),nav=$('nav'),grid=document.querySelector('.mp550grid');if(!grid)return;const art={asset:'<path d="M3 20V13H7V20M10 20V9H14V20M17 20V4H21V20"/><path d="M3 9L10 4L14 6L21 1" stroke="#059669"/>',talk:'<path d="M3 3H16Q19 3 19 6V12Q19 15 16 15H9L4 19V15H3Q1 15 1 12V6Q1 3 3 3Z" fill="#3182f6" stroke="none"/><path d="M20 8Q23 8 23 11V17Q23 20 20 20H18L14 23V20H10" stroke="#059669"/><path d="M5 9H6M10 9H11M15 9H16" stroke="white"/>',news:'<rect x="4" y="2" width="17" height="20" rx="2"/><path d="M8 6H17M8 10H17M8 14H17M8 18H14M1 6V19Q1 22 4 22"/>',saving:'<ellipse cx="12" cy="6" rx="8" ry="4" fill="#fde68a"/><path d="M4 6V17C4 23 20 23 20 17V6M4 11C4 17 20 17 20 11" stroke="#b77900"/>',compound:'<path d="M3 20H22M5 18V14M11 18V10M17 18V5" stroke="#3182f6" stroke-width="3"/><path d="M3 12Q12 11 21 2M16 2H21V7"/>',media:'<rect x="2" y="8" width="20" height="14" rx="2"/><path d="M2 8L20 2L22 7M7 6L10 9M14 4L17 7"/><path d="M10 12L16 15L10 18Z" fill="#7c3aed"/>'};const guide=document.createElement('div');guide.id='mp553Guide';guide.setAttribute('role','button');guide.setAttribute('aria-label','머니톡톡');guide.title='머니톡톡';guide.tabIndex=0;const bubble=$('mpMascotRow').querySelector('.mpBubble');guide.append($('mpMascotOpen'),bubble);bubble.prepend(Object.assign(document.createElement('b'),{textContent:'톡톡'}));$('homeAssetCard').before(guide);guide.onclick=e=>{if(!e.target.closest('.mpBubble,#mpMascotOpen'))$('mpMascotOpen').click()};guide.onkeydown=e=>{if(e.target===guide&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('mpMascotOpen').click()}};const original=[...nav.querySelectorAll('button')];original.filter(b=>!['save','build','grow'].includes(b.dataset.core)).forEach(b=>b.hidden=true);function closeSaving(){grid.classList.remove('mp553saving')}function tile(k,name,desc,color,fn){const b=document.createElement('button');b.type='button';b.dataset.extra=k;b.style.setProperty('--accent',color);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:${color}" aria-hidden="true">${art[k]}</svg><strong>${name}</strong><small>${desc}</small>`;b.onclick=()=>{if(k!=='saving')closeSaving();fn()};nav.append(b)}tile('asset','미래자산','투자 설계·분석','#1768cf',()=>$('goalEdit').click());tile('talk','머니톡톡','재미있는 경제상식','#047857',()=>{$('mpMascotOpen').click();$('mpEduAll').click()});tile('news','머플뉴스','최신 경제정보','#1768cf',()=>$('latestMpNews').click());tile('saving','절약','절약목표','#1768cf',()=>{const open=!grid.classList.contains('mp553saving');home();grid.classList.toggle('mp553saving',open);if(open)$('homeGoalInput').focus()});tile('compound','복리마법','시간이 만드는 자산','#047857',()=>{if(document.body.classList.contains('detail-page'))home();$('mp552CompoundTile').click()});tile('media','미디어','시돈시 MEDIA','#7c3aed',()=>{if(document.body.classList.contains('detail-page'))home();$('mp552MediaTile').click()});document.querySelectorAll('#brandHome,.bottom button,#nav [data-core]').forEach(b=>b.addEventListener('click',()=>{closeSaving();$('mp552Panel').hidden=true;$('mpMedia').hidden=true}));})();</script><style id="mp554-style">
 #nav [data-core=save]{background:#CFE5FC!important}#nav [data-core=build]{background:#CFEBDD!important}#nav [data-core=grow]{background:#E6D8FA!important}#nav [data-extra=asset]{background:#FCF5E5!important;--accent:#956519!important}#nav [data-extra=asset] svg{color:#956519!important}
 body.mp554-core #nav,body.mp554-core #mp553Guide,body.mp554-core #homeAssetCard,body.mp554-core #today,body.mp554-core #mpMedia,body.mp554-core #mp552Panel,body.mp554-core #mpNewsHome,body.mp554-core .money-news{display:none!important}
 body.detail-page #nav [data-extra]{display:none!important}body.detail-page:not(.mp554-core) #nav{display:none!important}
@@ -1013,7 +1013,7 @@ body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide{margin:0!impo
  media.id='mp595MediaTile';media.setAttribute('aria-label','시돈시 미디어 열기');media.remove();
  const happy=document.createElement('button');happy.id='mp612HappyTile';happy.type='button';happy.setAttribute('aria-label','행복플러스 시돈시 채널 열기');
  happy.onclick=()=>{const info=document.getElementById('mp612HappyInfo');if(info&&!info.open)info.showModal()};
- happy.innerHTML='<span class="mp612HappyMark"></span><span class="mp612HappyCopy"><strong>행복플러스</strong><small>행복 · 여행 · 여유</small></span>';
+ happy.innerHTML='<span class="mp612HappyMark"></span><span class="mp612HappyCopy"><strong>행플</strong><small>행복 · 여행 · 여유</small></span>';happy.title='행복플러스';
  row.append(happy);
  // The official logo and brand dialog occur later in the HTML source.
  document.addEventListener('DOMContentLoaded',()=>{
@@ -1024,8 +1024,8 @@ body:not(.detail-page):not(.mp554-core) #mp595QuickRow #mp553Guide{margin:0!impo
  },{once:true});
  const dialog=document.createElement('dialog');dialog.id='mp612HappyInfo';dialog.setAttribute('aria-labelledby','mp612HappyInfoTitle');dialog.innerHTML='<h2 id="mp612HappyInfoTitle">행복플러스</h2><p>시돈시 · 행복 · 여행 · 여유</p><div class="mp612ChannelLinks"><a href="https://www.youtube.com/@sidonshi" target="_blank" rel="noopener noreferrer"><span class="mp612YT" aria-hidden="true">▶</span> 유튜브</a><a href="https://www.tiktok.com/@sidonshi" target="_blank" rel="noopener noreferrer"><span class="mp612TT" aria-hidden="true">♪</span> 틱톡</a></div><button type="button" id="mp612HappyInfoClose">닫기</button>';document.body.append(dialog);document.getElementById('mp612HappyInfoClose').onclick=()=>dialog.close()
  const han=document.createElement('a');han.id='mp611HanTile';han.href='https://sgs7640.github.io/hanwoo-ai-insight/';han.target='_blank';han.rel='noopener noreferrer';han.setAttribute('aria-label','한우플러스 열기 (새 창)');
- han.innerHTML='<span class="mp611HanMark" aria-hidden="true"></span><span class="mp611HanCopy"><strong>한우플러스</strong><small>한우 AI 인사이트</small></span>';row.append(han);
- const label=guide.querySelector('.mpBubble b');if(label)label.textContent='머니톡톡';
+ han.innerHTML='<span class="mp611HanMark" aria-hidden="true"></span><span class="mp611HanCopy"><strong>한플</strong><small>한우 AI 인사이트</small></span>';han.title='한우플러스';row.append(han);
+ const label=guide.querySelector('.mpBubble b');if(label)label.textContent='톡톡';
  const bubble=guide.querySelector('.mpBubble');if(bubble){bubble.setAttribute('aria-label','머니톡톡 · 경제상식 · Q&A 열기');const message=bubble.querySelector('#mpEduMessage'),subtitle=bubble.querySelector('small');if(message&&subtitle){const speech=document.createElement('span');speech.className='mp604Speech';message.before(speech);speech.append(message);subtitle.textContent='경제상식 · Q&A';const mascot=guide.querySelector('#mpMascotOpen'),heading=bubble.querySelector('b');if(mascot&&heading){const stack=document.createElement('div');stack.className='mp605MascotStack';mascot.before(stack);stack.append(mascot,heading,subtitle);stack.onclick=e=>{if(!e.target.closest('#mpMascotOpen')){e.stopPropagation();mascot.click()}};}}}
 })()</script>
 <script id="mp600-compound">(()=>{
@@ -2402,6 +2402,7 @@ body.mp554-core .core-sub>button.mp618Card.mp616-branded>strong.mp620BrandTitle 
   el.title=description;
   el.setAttribute('aria-label',(el.getAttribute('aria-label')||name)+' · '+description);
  }
+ $('mp612HappyTile')&&($('mp612HappyTile').title='행복플러스');$('mp611HanTile')&&($('mp611HanTile').title='한우플러스');
  const dialog=$('mp590Dialog'),close=$('mp590Close');
  if(dialog&&close){
   const guide=document.createElement('details');guide.className='mp621-menu-guide';
@@ -4046,6 +4047,7 @@ function renderTalk(data){
       sky:{cls:'p1-th-sky',word:'레버리지 <em>×2</em><br>손익 모두 2배',art:'×2'},
       lilac:{cls:'p1-th-lilac',word:'<em>ETF</em> 애니 6편<br>처음부터 차근차근',art:'▶'}
     };
+    const YTSVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D20" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>';
     vids.forEach(v=>{
       const url=safeHttp(v.url); if(!url) return;
       const a=mk('a','mp811-vid'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
@@ -4055,12 +4057,18 @@ function renderTalk(data){
       if(timg){
         const img=document.createElement('img'); img.src=timg; img.alt=''; img.width=640; img.height=360; img.loading='lazy'; img.decoding='async'; img.referrerPolicy='no-referrer'; img.onerror=()=>img.remove(); th.append(img);
         th.classList.add('p1-light');
+        const pl=document.createElement('span'); pl.className='p1-play'; pl.setAttribute('aria-hidden','true'); pl.textContent='▶'; th.append(pl);
       } else if(v.art && VART[v.art]){
         const t=mk('span','p1-th '+VART[v.art].cls);
         t.innerHTML='<span class="p1-th-word">'+VART[v.art].word+'</span><span class="p1-th-art">'+VART[v.art].art+'</span><span class="p1-play" aria-hidden="true">▶</span>';
         th.append(t);
       } else th.textContent=v.kind==='youtube'?'▶':'🏛';
-      if(v.badge) th.append(mk('i',null,v.badge));
+      if(v.badge){
+        const dur=mk('i','mp-ytbadge');
+        dur.innerHTML=YTSVG+'<span></span>';
+        dur.querySelector('span').textContent=v.badge;
+        th.append(dur);
+      }
       const copy=mk('span','mp811-vid-copy');
       copy.append(mk('small',null,v.source||''),mk('strong',null,v.title||v.line||''));
       a.append(th,copy);
@@ -4842,7 +4850,7 @@ const $=id=>document.getElementById(id);
    - status:"coming_soon", url:"" 이면 홈 카드 클릭 시 하단 '머니톡톡' 탭으로 이동.
    - 나중에 url 에 실제 YouTube 주소만 넣으면 클릭 시 바로 그 영상이 새 창에서 열린다.
    ========================================================= */
-const state={title:'비전문가 3주 앱 제작기',line:'시돈시 · 7분 · 지금 보기 ›',status:'live',url:'https://youtu.be/cu-guQte--M',thumb:'assets/yt-3week-thumb.webp',badge:'유튜브'};
+const state={title:'비전문가 3주 앱 제작기',line:'시돈시 · 7분 · 지금 보기 ›',status:'live',url:'https://youtu.be/cu-guQte--M',thumb:'assets/yt-3week-thumb.webp',badge:'유튜브',duration:'7:00'};
 const safeHttp=u=>{try{const p=new URL(u);return (p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch{return ''}};
 const isLive=()=>!!safeHttp(state.url);
 const openTalk=()=>{const b=document.querySelector('.bottom button[data-tab="talk"]'); if(b)b.click();};
@@ -4852,7 +4860,7 @@ const row=$('mp595QuickRow'), guide=$('mp553Guide');
 if(row&&guide&&!$('mp814VideoTile')){
   home=document.createElement('button');
   home.type='button'; home.id='mp814VideoTile'; home.className='mp814-home';
-  home.innerHTML='<span class="mp814-thumb"><img alt="" width="640" height="360" decoding="async"><span class="mp814-play" aria-hidden="true">▶</span></span>'+
+  home.innerHTML='<span class="mp814-thumb"><img alt="" width="640" height="360" decoding="async"><span class="mp814-play" aria-hidden="true">▶</span><span class="mp814-dur" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D20" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg><span></span></span></span>'+
                  '<span class="mp814-copy"><strong></strong><small></small></span>'+
                  '<span class="mp814-go" aria-hidden="true">›</span>';
   home.addEventListener('click',()=>{ if(isLive()){ window.open(safeHttp(state.url),'_blank','noopener,noreferrer'); } else { openTalk(); } });
@@ -4869,6 +4877,7 @@ function paintHome(){
   const b=document.createElement('span'); b.className='mp814-badge'; b.textContent=isLive()?(state.badge||'유튜브'):'공개 예정';
   sm.append(b, document.createTextNode(isLive()?'지금 보기 ›':'머니톡톡에서 보기 ›'));
   home.setAttribute('aria-label',state.title+' · '+(isLive()?'유튜브에서 보기':'공개 예정 · 머니톡톡에서 보기'));
+  const dur=home.querySelector('.mp814-dur span'); if(dur) dur.textContent=state.duration||'7:00';
 }
 
 let feat=null;
@@ -4912,6 +4921,7 @@ fetch('./moneytalk.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw Error('htt
   state.url=typeof f.url==='string'?f.url:'';
   state.thumb=f.thumb||state.thumb;
   state.badge=f.badge||'';
+  state.duration=f.duration||state.duration;
   paintHome(); paintTalk();
 }).catch(()=>{});
 
@@ -6533,6 +6543,57 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascotOpen{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascot{width:40px!important;min-width:40px!important;height:40px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{font-size:13px!important}
+}
+</style>
+<style id="mp839-home-yt-badge-labels-css">
+/* 2026-12-26 (mp839): ① Row 3 라벨 2글자 대칭 확정 — [한플 | 행플 | 톡톡] (접근성 이름·title 은 정식 이름 유지, 하단 내비 탭은 '머니톡톡' 그대로)
+   ② 시돈시 썸네일 = 한우플러스 스타일 — 중앙 큰 어두운 원형 ▶ 대신 우상단 작은 흰색 원형 ▶, 우하단 어두운 둥근 배지 안 빨간 유튜브 마크(SVG) + 길이(7:00).
+   홈 Row 1(#mp814VideoTile)과 머니톡톡 탭 추천 영상 카드(.mp811-vid) 모두 같은 배지로 통일. */
+
+/* ① Row 3 라벨 크기(2글자 대칭 기준으로 아이콘·캐릭터 50px · 라벨 16px) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile .mp611HanMark,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile .mp612HappyMark{width:50px!important;height:50px!important;flex:0 0 50px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile strong,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile strong{font-size:16px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{gap:6px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascotOpen{width:50px!important;min-width:50px!important;height:50px!important;min-height:50px!important;flex:0 0 50px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascot{width:50px!important;min-width:50px!important;height:50px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{font-size:16px!important}
+
+/* ② 홈 Row 1 시돈시 썸네일: 우상단 작은 흰색 원형 ▶ */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{
+  left:auto!important;top:5px!important;right:5px!important;transform:none!important;
+  width:22px!important;height:22px!important;font-size:8px!important;
+  background:rgba(255,255,255,.92)!important;color:#07543F!important;padding-left:2px!important;
+  box-shadow:0 1px 4px rgba(7,36,28,.32),0 0 0 1px rgba(7,36,28,.06)!important;
+}
+/* ②-b 홈 Row 1 우하단 배지: 빨간 유튜브 마크 + 7:00 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-dur{
+  position:absolute!important;right:5px!important;bottom:5px!important;z-index:3!important;
+  display:inline-flex!important;align-items:center!important;gap:3px!important;
+  padding:3px 5px!important;border-radius:6px!important;background:rgba(7,36,28,.82)!important;color:#FFFFFF!important;
+  font-style:normal!important;font-size:9.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-dur svg{display:block!important;width:13px!important;height:13px!important;flex:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-dur > span{display:block!important;line-height:1!important}
+
+/* ③ 머니톡톡 탭 추천 영상 카드: 같은 우하단 배지(유튜브 마크 + 길이) · 사진 썸네일에도 우상단 흰색 원형 ▶ */
+html body #mp617Talk .mp811-vids .mp811-vid-thumb > i.mp-ytbadge{
+  display:inline-flex!important;align-items:center!important;gap:4px!important;
+}
+html body #mp617Talk .mp811-vids .mp811-vid-thumb > i.mp-ytbadge svg{display:block!important;width:13px!important;height:13px!important;flex:none!important}
+html body #mp617Talk .mp811-vids .mp811-vid-thumb > i.mp-ytbadge > span{display:block!important;line-height:1!important}
+.mp811-vid-thumb .p1-play{box-shadow:0 1px 4px rgba(7,36,28,.30)!important}
+
+@media (max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile .mp611HanMark,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile .mp612HappyMark{width:44px!important;height:44px!important;flex:0 0 44px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile strong,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile strong{font-size:15px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{gap:5px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascotOpen{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascot{width:44px!important;min-width:44px!important;height:44px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{font-size:15px!important}
 }
 </style>
 </body></html>

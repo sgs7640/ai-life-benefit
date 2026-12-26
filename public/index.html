@@ -4063,7 +4063,7 @@ function renderTalk(data){
       /* mp848: 시간(7분 등)·지금 보기 CTA·하단 출처 줄 삭제 → 썸네일 안 우하단 모서리에 [연코랄 유튜브 아이콘 + 출처 약칭 3글자] 캡슐 배지(우상단 ▶ 버튼 없음) */
       const chip=mk('span','mp-srcchip');
       const ytm=mk('span','mp-srcchip-yt'); ytm.setAttribute('aria-hidden','true'); ytm.innerHTML=YTSVG;
-      chip.append(ytm, document.createTextNode(shortSource(v.source)));
+      chip.append(ytm, mk('span','mp-srcchip-tx',shortSource(v.source)));
       th.append(chip);
       const copy=mk('span','mp811-vid-copy');
       copy.append(mk('strong',null,v.title||v.line||''));
@@ -6826,15 +6826,18 @@ html body #mp617Talk .mp811-vids .mp811-vid-copy small{
    모든 영상 카드(홈 Row1 #mp814VideoTile 1장 + 톡톡 추천 영상 4장 .mp811-vid)에 공통 적용:
    ① 시간(7분·7:00)·지금 보기 CTA·중복 출처 줄을 삭제하고 제목만 남긴다.
    ② 썸네일 안 우하단 모서리(bottom:5px;right:5px)에 [연코랄(#E06C6C) 유튜브 아이콘 12px + 출처 약칭 3글자
-      (시돈시·KTV·투교협·KRX)] 반투명 흰색 캡슐 배지(radius 4px·padding 2px 5px·10px/700·#334155)를 올린다.
-   ③ 우상단 ▶ 버튼은 넣지 않는다(겹침 방지). 홈 Row 1~3 높이·스크롤 0·우측 › 화살표·클릭/링크는 그대로. */
+      (시돈시·KTV·투교협·KRX)] 반투명 흰색 캡슐 배지(radius 4px·padding 2px 5px·10px/500·#7C8B84)를 올린다.
+   ③ 우상단 ▶ 버튼은 넣지 않는다(겹침 방지). 홈 Row 1~3 높이·스크롤 0·우측 › 화살표·클릭/링크는 그대로.
+   ④ 2026-12-26 (mp849): 사용자 지시 "3글자 연하게" + "반투명도좋을듯" — 3글자는 500·#7C8B84·opacity .78,
+      배경은 rgba(255,255,255,.76) + backdrop-filter blur(2px). 연코랄 아이콘과 위치·크기는 그대로. */
 html body .mp-srcchip{
   position:absolute!important;right:5px!important;bottom:5px!important;z-index:4!important;
   display:inline-flex!important;align-items:center!important;gap:3px!important;
   padding:2px 5px!important;border-radius:4px!important;
-  background:rgba(255,255,255,.92)!important;
-  box-shadow:0 1px 3px rgba(7,36,28,.14)!important;
-  color:#334155!important;font-size:10px!important;font-weight:700!important;line-height:1!important;
+  background:rgba(255,255,255,.76)!important;
+  -webkit-backdrop-filter:blur(2px)!important;backdrop-filter:blur(2px)!important;
+  box-shadow:0 1px 3px rgba(7,36,28,.10)!important;
+  color:#7C8B84!important;font-size:10px!important;font-weight:500!important;line-height:1!important;
   letter-spacing:-.01em!important;white-space:nowrap!important;pointer-events:none!important;
   font-style:normal!important;text-decoration:none!important;
 }
@@ -6843,7 +6846,7 @@ html body .mp-srcchip .mp-srcchip-yt{
   width:12px!important;height:12px!important;
 }
 html body .mp-srcchip .mp-srcchip-yt svg{display:block!important;width:12px!important;height:12px!important}
-html body .mp-srcchip .mp-srcchip-tx{display:block!important;line-height:1!important}
+html body .mp-srcchip .mp-srcchip-tx{display:block!important;line-height:1!important;color:#7C8B84!important;font-weight:500!important;opacity:.78!important}
 /* 톡톡 추천 영상 카드: 제목만 시원하게 — 출처 줄(small) 여백 제거 */
 html body #mp617Talk .mp811-vids .mp811-vid-copy{gap:0!important}
 html body #mp617Talk .mp811-vids .mp811-vid-thumb > i{display:none!important}

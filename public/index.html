@@ -7787,4 +7787,82 @@ html body .mp-srcchip .mp-srcchip-tx{font-size:9.4px!important}
 html body .mp-srcchip .mp-srcchip-yt{width:13.2px!important;height:13.2px!important}
 html body .mp-srcchip .mp-srcchip-yt svg{width:13.2px!important;height:13.2px!important}
 </style>
+<style id="mp864-soft-divider-css">
+/* 2026-12-26 (mp864): 사용자 선택 "1안"(홈 메뉴↔하단 1줄) + "1️⃣ 추천: 상단 입력/탭 ↔ 결과 목록 경계에만 1px 연한 선(심플 유지)"
+   — 최대한 약한 1px 구분선 rgba(22,91,58,.08) (순백 위 ≈ #ECF2EF, #EDF2F0과 같은 톤)을 경계에만 딱 1줄.
+   개별 결과·리스트 항목 사이엔 새 선을 넣지 않는다. 레이아웃 높이·스크롤·클릭·스크립트는 건드리지 않는다(의사 요소 절대 배치).
+   ① 홈: 5대 메뉴(#nav) ↔ 하단 영상 타일(#mp814VideoTile) 위 — 좌우 16px 인셋 1줄.
+   ② 불리다 상세 5탭: sticky 탭바(.mp560tabs) 아래 1줄.
+   ③ 투자의 신+ · 쉬운 AI+: 탭 목록 ↔ 아래 패널(.mp594pane / .mp622-pane) 위 1줄.
+   ④ 돈돈삶: 상단 2탭(.mp593tabs) ↔ 결과 요약(#mp599IncomeResults) 사이 1줄.
+   ⑤ 통합검색: 검색·분야·추천어·건수(#usStatus) ↔ 결과 목록(#usResults) 위 1줄.
+   ⑥ 모으다 상세: AI 입력 폼 카드(.mp812-ai) ↔ 아래 콘텐츠(공식 확인·안내) 경계 1줄 + 금융·절세 3탭(#subnav) ↔ 본문 1줄.
+   ⑦ 기존에 너무 진했던 헤드 하단선(#dce8e0)·구분선(#d6e5dc)은 같은 연한 톤으로 정리. */
+
+/* ① 홈 — 5메뉴 ↔ 영상·뉴스 영역 경계 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow{position:relative!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow::before{
+  content:""!important;display:block!important;position:absolute!important;
+  left:16px!important;right:16px!important;top:0!important;height:1px!important;
+  margin:0!important;padding:0!important;border:0!important;
+  background:rgba(22,91,58,.08)!important;pointer-events:none!important;z-index:4!important;
+}
+
+/* ② 불리다 상세 5탭 — 탭바 아래 */
+html body.detail-page #asset>.mp560tabs::after{
+  content:""!important;display:block!important;position:absolute!important;
+  left:0!important;right:0!important;bottom:-1px!important;height:1px!important;
+  background:rgba(22,91,58,.08)!important;pointer-events:none!important;
+}
+
+/* ③ 투자의 신+ · 쉬운 AI+ — 탭 목록 ↔ 패널 */
+html body #mp594Mentor .mp594pane,
+html body #mp622Easy .mp622-pane{position:relative!important}
+html body #mp594Mentor .mp594pane::before,
+html body #mp622Easy .mp622-pane::before{
+  content:""!important;display:block!important;position:absolute!important;
+  left:0!important;right:0!important;top:-7px!important;height:1px!important;
+  background:rgba(22,91,58,.08)!important;pointer-events:none!important;
+}
+html body #mp622Easy .mp622-pane::before{top:-6px!important}
+
+/* ④ 돈돈삶 — 상단 탭 ↔ 결과 */
+html body #mp592Income .mp593tabs{position:relative!important}
+html body #mp592Income .mp593tabs::after{
+  content:""!important;display:block!important;position:absolute!important;
+  left:0!important;right:0!important;bottom:-2px!important;height:1px!important;
+  background:rgba(22,91,58,.08)!important;pointer-events:none!important;
+}
+
+/* ⑤ 통합검색 — 상단 검색/필터 ↔ 결과 목록 */
+html body #panels>#unifiedSearch #usResults{position:relative!important}
+html body #panels>#unifiedSearch #usResults::before{
+  content:""!important;display:block!important;position:absolute!important;
+  left:0!important;right:0!important;top:-1.5px!important;height:1px!important;
+  background:rgba(22,91,58,.08)!important;pointer-events:none!important;
+}
+
+/* ⑥ 모으다 상세 — AI 입력 폼(.mp812-ai) 아래 콘텐츠 경계 + 금융·절세 3탭 경계 */
+html body.detail-page .mp812-ai+*{position:relative!important}
+html body.detail-page .mp812-ai+*::before{
+  content:""!important;display:block!important;position:absolute!important;
+  left:0!important;right:0!important;top:-4.5px!important;height:1px!important;
+  background:rgba(22,91,58,.08)!important;pointer-events:none!important;z-index:1!important;
+}
+html body.detail-page #subnav:not([hidden]){position:relative!important}
+html body.detail-page #subnav:not([hidden])::after{
+  content:""!important;display:block!important;position:absolute!important;
+  left:14px!important;right:14px!important;bottom:-4px!important;height:1px!important;
+  background:rgba(22,91,58,.08)!important;pointer-events:none!important;
+}
+
+/* ⑦ 기존에 진했던 선 정리 (#dce8e0·#d6e5dc → 같은 연한 톤) */
+html body #mp619BuildPager .mp721-head,
+html body #mp722GrowPager .mp722-head,
+html body #mp592Income #mp599IncomeTitle,
+html body #mp594Mentor .mp594head,
+html body #mp622Easy .mp622-head,
+html body #mp617Talk .mp617-talk-head{border-bottom-color:rgba(22,91,58,.08)!important}
+html body .mp635legacy{border-top-color:rgba(22,91,58,.08)!important}
+</style>
 </body></html>

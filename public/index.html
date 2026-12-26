@@ -7774,4 +7774,17 @@ try{
 }catch(e){ console.error('mp862',e); }
 })();
 </script>
+<style id="mp863-srcchip-up10-css">
+/* 2026-12-26 (mp863): 사용자 지시 "더불어 유튜브 마크와 기관 10% 크게"
+   모든 영상 카드(홈 #mp814VideoTile 로테이션 2장 + 톡톡 추천 영상 4장)의 캡슐 배지 .mp-srcchip 공통 약 +10%:
+   ① 유튜브 아이콘 12×12px → 13.2×13.2px (약 +10%)
+   ② 3글자 기관 배지(시돈시·KTV·투교협·KRX) 8.5px → 9.4px (약 +10.6%) — 자간 -0.04em·font-weight 500·color #5F6F69·opacity .82 유지
+   ③ 배지 여백만 자연스럽게 살짝: padding 1.5px 4px → 1.5px 4.5px, gap 2px → 2.5px (높이 +1px 수준)
+      배경 rgba(255,255,255,.45)+blur 1.5px·radius 3px·위치(right/bottom 4px, 사진 p1-light 3px) 그대로
+   ④ 아이콘 색(메인 #D93B3B·opacity 1 / 공식 #E06C6C·opacity .85) 그대로 — 레이아웃·스크롤·클릭은 건드리지 않는다. */
+html body .mp-srcchip{gap:2.5px!important;padding:1.5px 4.5px!important}
+html body .mp-srcchip .mp-srcchip-tx{font-size:9.4px!important}
+html body .mp-srcchip .mp-srcchip-yt{width:13.2px!important;height:13.2px!important}
+html body .mp-srcchip .mp-srcchip-yt svg{width:13.2px!important;height:13.2px!important}
+</style>
 </body></html>

@@ -6886,4 +6886,113 @@ html body #mp617Talk .mp811-vids .mp811-vid-thumb.p1-light .mp-srcchip .mp-srcch
 html body #mp814VideoTile .mp-srcchip .mp-srcchip-yt svg path[fill="#E06C6C"],
 html body #mp617Talk .mp811-vids .mp811-vid-thumb.p1-light .mp-srcchip .mp-srcchip-yt svg path[fill="#E06C6C"]{fill:#D93B3B!important}
 </style>
+<style id="mp853-thumb-align-soft-border-css">
+/* 2026-12-26 (mp853): 사용자 지시 "썸 왼쪽으로 확대해서 뉴스와 왼쪽 맞춰줘" + "썸테두리 좀 연하게 변경"
+   ① 왼쪽 정렬 + 왼쪽으로 확대 — 홈 Row 1 시돈시 썸네일(#mp814VideoTile .mp814-thumb)의 왼쪽 여백을 0으로 없애
+      바로 아래 뉴스라인 카드(#mp831Ticker) 바깥 왼쪽 edge 와 0px 로 맞춘다(390: 24→10px · 360: 22→10px).
+      오른쪽 끝은 그대로 두고 16:9 비율을 유지한 채 높이만 키워 왼쪽으로 넓힌다
+      (390: 147.55×83 → 161.78×91 · 360: 138.66×78 → 151.11×85 / 찌그러짐 0 · object-fit:cover 유지).
+      타일 높이 +7px(94→101 · 88→95)는 fitHome()이 5개 대메뉴 높이에서 1.4px씩 자동 분담 → 뉴스라인·Row 3·하단 내비 위치 불변, 스크롤 0.
+      텍스트 '비전문가 3주 앱 제작기'(.mp814-copy)는 기존과 같은 위치·폭(잘림 없음)을 유지한다.
+   ② 테두리·그림자 연하게 — 안쪽 링 1.5px #8dc4a5 → 1px rgba(141,196,165,.45), 그림자 0 3px 8px rgba(22,91,58,.22) → 0 2px 6px rgba(22,91,58,.08).
+      썸네일 안 '시돈시' 캡슐 배지(.mp-srcchip)는 4px 여백 그대로 두어 1px 링 기준으로 정돈 유지.
+   ③ 5메뉴·헤더·한플|행플|의견함·톡톡 내비·배지(.mp-srcchip)·핀치 줌·클릭/링크는 건드리지 않는다. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+  height:101px!important;min-height:101px!important;max-height:101px!important;
+  padding:5px 11px 5px 0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:auto!important;height:91px!important;aspect-ratio:16/9!important;
+  border-radius:10px!important;
+  box-shadow:0 2px 6px rgba(22,91,58,.08)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb::after{
+  border-radius:10px!important;
+  box-shadow:inset 0 0 0 1px rgba(141,196,165,.45)!important;
+}
+@media (max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+    height:95px!important;min-height:95px!important;max-height:95px!important;
+    padding:5px 9px 5px 0!important;
+  }
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{height:85px!important}
+}
+</style>
+<style id="mp854-row3-slim-text-css">
+/* 2026-12-26 (mp854): 사용자 확정 "3️⃣ 초슬림 텍스트 1줄로 축소(아이콘 빼고 한플 · 행플 · 의견함 › 32px)"
+   — 앞서 받았던 '의견함 아이콘 굵기 조정' 지시는 이 지시로 대체됨.
+   홈 Row 3(한플 | 행플 | 의견함)을 아이콘 3개 없는 초슬림 텍스트 1줄 바(높이 32px, 흰 배경, 무테두리·무그림자)로 축소한다.
+   ① 아이콘(.mp611HanMark · .mp612HappyMark · .mp850FeedMark)은 DOM 그대로 두고 display:none 으로만 숨김
+      → 한플 a[href], 행플 버튼(dialog 열기), 의견함 a[href=https://open.kakao.com/o/srFDDH2i] 클릭·링크 100% 유지.
+   ② 3등분(그리드 1/2/3열 그대로) 가운데 정렬 텍스트 '한플 ›' · '행플 ›' · '의견함 ›' — 12.5px·w700·#3F6A59, 셰브론 › #8FB3A5,
+      열 경계마다 3px 연민트 점(·) 세퍼레이터. 아래 모서리는 기존처럼 한플 왼쪽·의견함 오른쪽 14px 둥글림.
+   ③ 높이 70→32px (-38px)로 줄어든 만큼은 fitHome()이 5개 대메뉴 행 높이에 자동 분배 → 390×844·360×780 홈 스크롤 0 유지.
+   ④ 5메뉴·헤더·뉴스라인·썸네일 왼쪽 정렬(mp853)·핀치 줌·하단 내비는 건드리지 않는다. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp850FeedbackTile{
+  position:relative!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  margin:0!important;padding:0 4px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-color:#FFFFFF!important;
+  border:0!important;box-shadow:none!important;
+  overflow:hidden!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile{border-radius:0 0 0 14px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile{border-radius:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp850FeedbackTile{border-radius:0 0 14px 0!important}
+/* ① 아이콘 3개 숨김(DOM·링크 유지) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile .mp611HanMark,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile .mp612HappyMark,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile .mp850FeedMark,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile .mp611HanMark,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile .mp612HappyMark,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp850FeedbackTile .mp850FeedMark{display:none!important}
+/* ② 텍스트 1줄 */
+html body #mp611HanTile .mp611HanCopy,
+html body #mp612HappyTile .mp612HappyCopy,
+html body #mp850FeedbackTile .mp850FeedCopy{
+  display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:0!important;min-width:0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile strong,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile strong,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile strong{
+  font-size:12.5px!important;font-weight:700!important;line-height:1!important;letter-spacing:-.02em!important;
+  color:#3F6A59!important;white-space:nowrap!important;
+}
+/* 셰브론 › */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile::after,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile::after,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile::after{
+  content:"\203A"!important;flex:none!important;display:inline-block!important;
+  font-size:13px!important;font-weight:600!important;line-height:1!important;color:#8FB3A5!important;
+}
+/* 작은 세퍼레이터 점 (2·3열 왼쪽 경계) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile::before,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile::before{
+  content:""!important;position:absolute!important;left:0!important;top:50%!important;
+  width:3px!important;height:3px!important;margin-top:-1.5px!important;border-radius:50%!important;
+  background:#CBDAD3!important;pointer-events:none!important;
+}
+@media (max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile strong,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile strong,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile strong{font-size:12px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile{padding:0 2px!important}
+}
+</style>
 </body></html>

@@ -7012,4 +7012,155 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:n
   box-shadow:none!important;
 }
 </style>
+<style id="mp856-soft-menu-identity-css">
+/* 2026-12-26 (mp856): 사용자 지시 "메뉴의 컬러 눈에 편하게 연하게 하고 아이덴티티를 다음 헤드에도 유지"
+   — 홈 5개 대메뉴의 쨍한 아이콘 원색·진한 텍스트를 한 톤 낮춘 뮤트(소프트) 팔레트로 바꾸고,
+     각 메뉴를 눌러 들어간 서브 화면 상단 헤더(아이콘 배지·제목·활성 강조/포인트 칩)에도 같은 팔레트를 이어 적용한다.
+   팔레트 (before → after):
+   - 모으다(S+)   : 아이콘 #059669 → #2D8A68 · 타이틀 #3E9E82 → #3E9676 (세이지 에메랄드)
+   - 불리다(I+)   : 아이콘 #7C3AED → #6E5EB0 · 타이틀 #8B6EDB → #7C6CB8 (뮤트 바이올렛)
+   - 돈돈삶(MM+)  : 아이콘 #064637 → #386958 · 골드 #B48E45 → #9A8144 · 세이지 #4E907A/#44776A/#08795B → #4E8574/#386958
+   - 투자의 신+(G+): 아이콘·골드 #A7832F/#B48E45 → #A08546 · 세이지 #4E907A → #3B8068
+   - 쉬운 AI+(A+) : 아이콘 #064637 → #2F5D50 · 골드 #B48E45 → #A08546 · 세이지 #4E907A → #3B8068
+   서브 헤더: 모으다 #2D8A68/#3E9676 · 불리다 #6E5EB0/#7C6CB8 · MM+ 골드#9A8144+세이지#386958 분할 ·
+              G+ 골드#A08546+세이지#3B8068 분할 · A+ 슬레이트#2F5D50+골드#A08546+세이지#3B8068 분할.
+   활성 강조는 연민트(#EEF6F1) flat 배경 그대로 두고 글자·아이콘만 #37775F(세이지)로 이어 쓴다.
+   크기·여백·테두리 두께·무테두리/연민트 flat·썸네일(mp853)·Row3(mp854)·뉴스라인(mp855)·핀치 줌·하단 내비·헤더 로고는 건드리지 않는다(색상만 교체). */
+
+/* ===== A. 홈 5개 대메뉴 ===== */
+/* A-1. 모으다 (S+) */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])>.mp618HomeIcon.mp627S{border-color:#2D8A68!important;color:#2D8A68!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp627S .mp606Glyph,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp627S .mp606Glyph sup{color:#2D8A68!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home[data-core="build"]>.mp602TileCopy>strong{color:#3E9676!important}
+/* A-2. 불리다 (I+) */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])>.mp618HomeIcon.mp627I{border-color:#6E5EB0!important;color:#6E5EB0!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp627I .mp606Glyph,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp627I .mp606Glyph sup{color:#6E5EB0!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home[data-core="grow"]>.mp602TileCopy>strong{color:#7C6CB8!important}
+/* A-3. 돈이 돈을 버는 삶+ (MM+) */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])>.mp618HomeIcon.mp606MMM{border-color:#386958!important;color:#386958!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp606MMM .mp626MMGlyph{color:#386958!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp603Money,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp605GoldSmall,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp603English b.mp603Money{color:#9A8144!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp605GreenSmall,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp603English b.mp603Work,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp603English{color:#4E8574!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp605Life,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp592IncomeTile .mp612LifePlus{color:#386958!important}
+/* A-4. 투자의 신+ (G+) */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])>.mp618HomeIcon.mp606G{border-color:#A08546!important;color:#A08546!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp606G .mp606Glyph,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp606G .mp606Glyph sup{color:#A08546!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp595MentorTile .mp599Gold{color:#A08546!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp595MentorTile .mp599Green,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp595MentorTile .mp601Plus{color:#3B8068!important}
+/* A-5. 쉬운 AI+ (A+) */
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden])>.mp618HomeIcon.mp606A{border-color:#2F5D50!important;color:#2F5D50!important;background:#FFFFFF!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp606A .mp606Glyph,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home>.mp618HomeIcon.mp606A .mp606Glyph sup{color:#2F5D50!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp622EasyTile .mp622-word{color:#A08546!important}
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp622EasyTile .mp622-word b,
+html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home#mp622EasyTile .mp622-word sup{color:#3B8068!important}
+
+/* ===== B. 모으다 서브 화면 헤더 ===== */
+/* B-1. S+ 아이콘 배지 */
+body.mp554-core main>.mp720-head.mp813-save .mp720-mark .mp606Mark.mp813-mark{border:1.5px solid #2D8A68!important;color:#2D8A68!important}
+body.mp554-core main>.mp720-head.mp813-save .mp720-mark .mp606Mark.mp813-mark .mp606Glyph,
+body.mp554-core main>.mp720-head.mp813-save .mp720-mark .mp606Mark.mp813-mark .mp606Glyph sup{color:#2D8A68!important}
+main>.mp720-bar .mp690-badge.mp813-mini,#mp619BuildPager>.mp721-bar .mp690-badge.mp813-mini{border:1.5px solid #2D8A68!important;color:#2D8A68!important}
+main>.mp720-bar .mp690-badge.mp813-mini .mp606Glyph,
+main>.mp720-bar .mp690-badge.mp813-mini .mp606Glyph sup,
+#mp619BuildPager>.mp721-bar .mp690-badge.mp813-mini .mp606Glyph,
+#mp619BuildPager>.mp721-bar .mp690-badge.mp813-mini .mp606Glyph sup{color:#2D8A68!important}
+/* B-2. 제목 '모으다' */
+html body.mp554-core main>.mp720-head.mp813-save h2{color:#3E9676!important}
+/* B-3. 서브 메뉴 목록 아이콘·'AI 맞춤 혜택+' 포인트 컬러 */
+html body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp618Card.mp619Corner>svg{color:#2D8A68!important;stroke:#2D8A68!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637AI.mp618Card.mp619Corner>strong,
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637AI.mp618Card.mp619Corner>strong sup{color:#2D8A68!important}
+body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637AI.mp618Card.mp619Corner>strong span{color:#9A8144!important}
+/* B-4. 모으다 상세 헤더 제목 */
+html body.mp619-build-detail #mp619BuildPager #mp619Title{color:#3E9676!important}
+
+/* ===== C. 불리다 서브 화면 헤더 ===== */
+/* C-1. I+ 아이콘 배지 */
+body.mp554-core main>.mp720-head.mp810-grow .mp720-mark .mp606Mark.mp810-mark{background:#FFFFFF!important;border:1.5px solid #6E5EB0!important;color:#6E5EB0!important}
+body.mp554-core main>.mp720-head.mp810-grow .mp720-mark .mp606Mark.mp810-mark .mp606Glyph{color:#6E5EB0!important}
+body.mp554-core main>.mp720-head.mp810-grow .mp720-mark .mp606Mark.mp810-mark .mp606Glyph sup{color:#6E5EB0!important}
+main>.mp720-bar .mp690-badge.mp810-mini,#mp722GrowPager>.mp722-bar .mp690-badge.mp810-mini{border:1.5px solid #6E5EB0!important;color:#6E5EB0!important}
+main>.mp720-bar .mp690-badge.mp810-mini .mp606Glyph,
+main>.mp720-bar .mp690-badge.mp810-mini .mp606Glyph sup,
+#mp722GrowPager>.mp722-bar .mp690-badge.mp810-mini .mp606Glyph,
+#mp722GrowPager>.mp722-bar .mp690-badge.mp810-mini .mp606Glyph sup{color:#6E5EB0!important}
+/* C-2. 제목 '불리다' */
+html body.mp554-core main>.mp720-head.mp810-grow h2{color:#7C6CB8!important}
+/* C-3. 서브 메뉴 목록 아이콘 */
+body.mp554-core .core-sub.grow-five:not(.mp637Savings)>button.mp618Card:not(.mp568-save)>svg{color:#6E5EB0!important;stroke:#6E5EB0!important}
+/* C-4. 불리다 상세 헤더 제목 · 상세 5단축 탭 활성 강조 */
+html body.mp722-grow-detail #mp722GrowPager #mp722Title{color:#7C6CB8!important}
+html body #asset .mp560tabs button[aria-pressed="true"],
+html body #mp552Panel>.mp560tabs.mp810-tabs button[aria-pressed="true"]{--mp563-fg:#6E5EB0!important;background:#F2EFF9!important;color:#6E5EB0!important;border-color:#6E5EB0!important;box-shadow:inset 0 0 0 1px #6E5EB0!important}
+
+/* ===== D. 돈이 돈을 버는 삶+ (MM+) 서브 화면 헤더 ===== */
+/* D-1. MM+ 아이콘 배지 */
+html body #mp599IncomeTitle>.mp606Mark{border-color:#386958!important;color:#386958!important}
+html body #mp599IncomeTitle>.mp606Mark .mp626MMGlyph{color:#386958!important}
+/* D-2. 제목 '돈이 돈을 버는 삶+' — 홈과 같은 골드(돈·이) + 세이지(을 버는·삶·+) 분할 */
+html body #mp592Income #mp599IncomeTitle .mp603IncomeWord{color:#386958!important}
+html body #mp592Income #mp599IncomeTitle .mp603IncomeWord .mp603Money,
+html body #mp592Income #mp599IncomeTitle .mp603IncomeWord .mp605GoldSmall{color:#9A8144!important}
+html body #mp592Income #mp599IncomeTitle .mp603IncomeWord .mp605GreenSmall{color:#4E8574!important}
+html body #mp592Income #mp599IncomeTitle .mp603IncomeWord .mp605Life,
+html body #mp592Income #mp599IncomeTitle .mp603IncomeWord sup.mp612LifePlus{color:#386958!important}
+/* D-3. 상단 2탭 활성 강조 (연민트 flat은 유지, 글자만 소프트 세이지/올리브골드) */
+html body #mp592Income .mp593tabs button{color:#386958!important}
+html body #mp592Income .mp593tabs button[aria-pressed="true"]{color:#386958!important}
+html body #mp592Income .mp593tabs button:nth-child(2){color:#856A2B!important;background:#F5EDDB!important}
+
+/* ===== E. 투자의 신+ (G+) 서브 화면 헤더 ===== */
+/* E-1. G+ 아이콘 배지 */
+html body #mp594Mentor .mp606MentorLockup .mp606Mark.mp606G{border:1.5px solid #A08546!important;color:#A08546!important}
+html body #mp594Mentor .mp606MentorLockup .mp606Mark.mp606G .mp606Glyph,
+html body #mp594Mentor .mp606MentorLockup .mp606Mark.mp606G .mp606Glyph sup{color:#A08546!important}
+#mp594Mentor>.mp690-brandbar .mp690-badge.mp814-mini-g{border:1.5px solid #A08546!important;color:#A08546!important}
+#mp594Mentor>.mp690-brandbar .mp690-badge.mp814-mini-g .mp606Glyph,
+#mp594Mentor>.mp690-brandbar .mp690-badge.mp814-mini-g .mp606Glyph sup{color:#A08546!important}
+/* E-2. 제목 '투자의 신+' — 홈과 같은 골드(투·자의) + 세이지(신·+) 분할 */
+html body #mp594Mentor .mp594head .mp606MentorLockup h2.mp601SectionTitle{color:#A08546!important}
+html body #mp594Mentor .mp594head .mp606MentorLockup h2.mp601SectionTitle>span:first-child,
+html body #mp594Mentor .mp594head .mp606MentorLockup h2.mp601SectionTitle>small{color:#A08546!important}
+html body #mp594Mentor .mp594head .mp606MentorLockup h2.mp601SectionTitle>span:last-of-type,
+html body #mp594Mentor .mp594head .mp606MentorLockup h2.mp601SectionTitle>sup{color:#3B8068!important}
+/* E-3. 메뉴 6행 — 기본 아이콘 골드, 활성 행(연민트 #EEF6F1 flat) 글자·아이콘 세이지 */
+html body #mp594Tabs .mp814Ico{color:#A08546!important}
+html body #mp594Mentor #mp594Tabs button[aria-pressed="true"]{background:#EEF6F1!important;color:#37775F!important;box-shadow:none!important}
+html body #mp594Mentor #mp594Tabs button[aria-pressed="true"] .mp814Ico{color:#37775F!important}
+html body #mp594Mentor #mp594Tabs button[data-tab594="analysis"],
+html body #mp594Mentor #mp594Tabs button[data-tab594="portfolio"]{color:#8C702F!important}
+html body #mp594Mentor #mp594Tabs button[data-tab594="analysis"][aria-pressed="true"],
+html body #mp594Mentor #mp594Tabs button[data-tab594="portfolio"][aria-pressed="true"]{background:#EEF6F1!important;color:#37775F!important;box-shadow:none!important}
+html body #mp594Mentor #mp594Tabs button[data-tab594="analysis"][aria-pressed="true"] .mp814Ico,
+html body #mp594Mentor #mp594Tabs button[data-tab594="portfolio"][aria-pressed="true"] .mp814Ico{color:#37775F!important}
+
+/* ===== F. 쉬운 AI+ (A+) 서브 화면 헤더 ===== */
+/* F-1. A+ 아이콘 배지 */
+html body #mp622Easy .mp622-mark{border:1.5px solid #2F5D50!important;color:#2F5D50!important}
+html body #mp622Easy .mp622-mark .mp606Glyph,
+html body #mp622Easy .mp622-mark .mp606Glyph sup{color:#2F5D50!important}
+#mp622Easy>.mp690-brandbar .mp690-badge.mp814-mini-a{border:1.5px solid #2F5D50!important;color:#2F5D50!important}
+#mp622Easy>.mp690-brandbar .mp690-badge.mp814-mini-a .mp606Glyph,
+#mp622Easy>.mp690-brandbar .mp690-badge.mp814-mini-a .mp606Glyph sup{color:#2F5D50!important}
+/* F-2. 제목 '쉬운 AI+' — 홈과 같은 골드(쉬운) + 세이지(AI·+) 분할 */
+html body #mp622Easy .mp622-head h2{color:#A08546!important}
+html body #mp622Easy .mp622-head h2 b,
+html body #mp622Easy .mp622-head h2 sup{color:#3B8068!important}
+/* F-3. 메뉴 4행 — 기본 아이콘 슬레이트, 활성 행(연민트 #EEF6F1 flat) 글자·아이콘 세이지 */
+html body #mp622Tabs .mp814Ico{color:#2F5D50!important}
+html body #mp622Easy #mp622Tabs button[aria-pressed="true"]{background:#EEF6F1!important;color:#37775F!important;box-shadow:none!important}
+html body #mp622Easy #mp622Tabs button[aria-pressed="true"] .mp814Ico{color:#37775F!important}
+/* F-4. '자료 확인' 포인트 칩 글자 */
+html body #mp622Easy .mp624-datestamp b{color:#2F5D50!important}
+</style>
 </body></html>

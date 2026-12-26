@@ -4047,7 +4047,7 @@ function renderTalk(data){
       sky:{cls:'p1-th-sky',word:'레버리지 <em>×2</em><br>손익 모두 2배',art:'×2'},
       lilac:{cls:'p1-th-lilac',word:'<em>ETF</em> 애니 6편<br>처음부터 차근차근',art:'▶'}
     };
-    const YTSVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D20" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>';
+    const YTSVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E06C6C" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>';
     vids.forEach(v=>{
       const url=safeHttp(v.url); if(!url) return;
       const a=mk('a','mp811-vid'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
@@ -4859,7 +4859,7 @@ const row=$('mp595QuickRow'), guide=$('mp553Guide');
 if(row&&guide&&!$('mp814VideoTile')){
   home=document.createElement('button');
   home.type='button'; home.id='mp814VideoTile'; home.className='mp814-home';
-  home.innerHTML='<span class="mp814-thumb"><img alt="" width="640" height="360" decoding="async"><span class="mp814-play" aria-hidden="true">▶</span><span class="mp814-dur" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D20" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg></span></span>'+
+  home.innerHTML='<span class="mp814-thumb"><img alt="" width="640" height="360" decoding="async"><span class="mp814-play" aria-hidden="true">▶</span><span class="mp814-dur" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E06C6C" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg></span></span>'+
                  '<span class="mp814-copy"><strong></strong><small></small></span>'+
                  '<span class="mp814-go" aria-hidden="true">›</span>';
   home.addEventListener('click',()=>{ if(isLive()){ window.open(safeHttp(state.url),'_blank','noopener,noreferrer'); } else { openTalk(); } });
@@ -6638,6 +6638,16 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker{
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-dur svg{width:14px!important;height:14px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy strong{font-size:13.5px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker{height:72px!important;min-height:72px!important;max-height:72px!important}
+}
+</style>
+<style id="mp844-soft-ytmark-css">
+/* 2026-12-26 (mp844): 우하단 유튜브 마크 배지 색감만 부드럽게(1안 — 나머지는 그대로).
+   어두운 배경 rgba(7,36,28,.82/.80) → 연한 반투명 흰색 rgba(255,255,255,.88) + 은은한 1px 테두리(인셋) + 미세 그림자.
+   크기·위치·모서리·글자·썸네일·▶ 버튼은 mp839~841 그대로 유지. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-dur,
+html body #mp617Talk .mp811-vids .mp811-vid-thumb > i.mp-ytbadge{
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.08), inset 0 0 0 1px rgba(22,91,58,.12)!important;
 }
 </style>
 <style id="mp842-welcome-card-css">

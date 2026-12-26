@@ -7517,4 +7517,91 @@ html body #panels>#mp592Income #mp593Compare .mp593strategy small{margin-top:1px
   }catch(e){console.error('mp858',e);}
 })();
 </script>
+<style id="mp860-compact-search-css">
+/* mp860 (2026-12-26): 통합검색 — 다른 메뉴와 같은 심플·소프트 세이지(#2D8A68/#EEF6F1/#F2F5F3/#F6F8F7) 무테두리 flat + 1줄 컴팩트
+   원색 파랑(#3182F6/#2563EB) 제거 · 검색 로직·결과 클릭 이동은 그대로. 검색창·칩·결과는 #unifiedSearch 안에서만 변경. */
+/* 0. 패널 상단 여백 축소(첫 화면 위로 올림) */
+html body #panels>#unifiedSearch{padding-top:8px!important;padding-bottom:10px!important}
+/* 1. 시돈시 말풍선 슬림(46→34px) */
+html body #panels>#unifiedSearch>.mp540-guide{min-height:34px!important;height:34px!important;max-height:34px!important;padding:1px 8px!important;margin:0 0 2px!important;border-radius:11px!important;gap:6px!important}
+html body #panels>#unifiedSearch>.mp540-guide img{width:26px!important;height:29px!important;min-width:26px!important}
+html body #panels>#unifiedSearch>.mp540-guide p{font-size:11.5px!important;line-height:1.2!important;padding:3px 9px!important;margin-left:3px!important}
+/* 2. 제목·부제 간격 최소화 */
+html body #panels>#unifiedSearch>h2{margin:2px 0 1px!important;font-size:20px!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#191F28!important}
+html body #panels>#unifiedSearch>h2+p{margin:0!important;padding:0!important;font-size:12px!important;line-height:1.35!important;color:#6E7D77!important}
+/* 3. 검색 폼: [예: 청년 월세, 주유비, ETF] [검색] 정확히 1줄 · 36px */
+html body #panels>#unifiedSearch #usForm{display:flex!important;align-items:stretch!important;gap:5px!important;height:36px!important;margin:8px 0 0!important;padding:0!important}
+html body #panels>#unifiedSearch #usForm>label{flex:1!important;min-width:0!important;display:block!important;height:36px!important;margin:0!important;padding:0!important;font-size:0!important;line-height:0!important}
+html body #panels>#unifiedSearch #usQuery{display:block!important;width:100%!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 11px!important;box-sizing:border-box!important;font-size:16px!important;font-weight:500!important;color:#191F28!important;background:#FFFFFF!important;border:1px solid #E1E8E5!important;border-radius:10px!important;outline:none!important;box-shadow:none!important;-webkit-appearance:none!important;appearance:none!important}
+html body #panels>#unifiedSearch #usQuery::placeholder{font-size:13px!important;font-weight:500!important;color:#8B9A94!important}
+html body #panels>#unifiedSearch #usQuery:focus,
+html body #panels>#unifiedSearch #usQuery:focus-visible{outline:none!important;border:1.5px solid #2D8A68!important;box-shadow:none!important}
+html body #panels>#unifiedSearch #usForm>button{flex:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 15px!important;border:0!important;border-radius:10px!important;background:#2D8A68!important;color:#FFFFFF!important;font-size:14px!important;font-weight:800!important;line-height:1!important;box-shadow:none!important;outline:none!important}
+html body #panels>#unifiedSearch #usForm>button:focus-visible{outline:2px solid #2D8A68!important;outline-offset:2px!important}
+/* 4. 분야 칩 7개: 1줄 가로 스크롤 (활성 #2D8A68 흰글씨 / 비활성 #F2F5F3 + #4A5B54 무테두리) */
+html body #panels>#unifiedSearch #usCats{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;overflow-x:auto!important;overflow-y:hidden!important;margin:7px 0 0!important;padding:0 0 1px!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+html body #panels>#unifiedSearch #usCats::-webkit-scrollbar{display:none!important}
+html body #panels>#unifiedSearch #usCats>button{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:999px!important;background:#F2F5F3!important;color:#4A5B54!important;font-size:12.5px!important;font-weight:700!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;box-shadow:none!important}
+html body #panels>#unifiedSearch #usCats>button[aria-pressed="true"]{background:#2D8A68!important;color:#FFFFFF!important}
+/* 5. 추천 검색어 라벨 + 미니 칩 6개: 1줄 가로 스크롤 · 26px */
+html body #panels>#unifiedSearch #usCats+p{margin:7px 0 0!important;padding:0!important;font-size:11px!important;font-weight:700!important;line-height:1.3!important;color:#6E7D77!important}
+html body #panels>#unifiedSearch #usHints{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto!important;overflow-y:hidden!important;margin:3px 0 0!important;padding:0 0 1px!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+html body #panels>#unifiedSearch #usHints::-webkit-scrollbar{display:none!important}
+html body #panels>#unifiedSearch #usHints>button{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:26px!important;min-height:26px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:#F6F8F7!important;color:#3E554B!important;font-size:11.5px!important;font-weight:700!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;box-shadow:none!important}
+/* 6. 건수 안내: 작고 얇은 1줄 */
+html body #panels>#unifiedSearch #usStatus{margin:7px 0 0!important;padding:0!important;font-size:11px!important;font-weight:500!important;line-height:1.3!important;color:#6E7D77!important}
+/* 7. 검색 결과: [분야] 제목… › 초슬림 1줄 리스트 (40px · #EEF2F0 구분선 · 말줄임) */
+html body #panels>#unifiedSearch #usResults{margin:2px 0 0!important;padding:0!important}
+html body #panels>#unifiedSearch .usResult{position:relative!important;min-height:40px!important;margin:0!important;border:0!important;border-bottom:1px solid #EEF2F0!important;border-radius:0!important;background:transparent!important}
+html body #panels>#unifiedSearch .usResult.mp860-row{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:40px!important;align-items:center!important;column-gap:7px!important;height:40px!important;padding:0 2px!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important}
+html body #panels>#unifiedSearch .usResult.mp860-row.mp860-open{grid-template-rows:40px auto!important;height:auto!important;overflow:visible!important;padding-bottom:2px!important}
+html body #panels>#unifiedSearch .usResult.mp860-row>.mp860-tag{grid-column:1!important;grid-row:1!important;display:block!important;max-width:96px!important;height:20px!important;padding:0 7px!important;margin:0!important;border:0!important;border-radius:6px!important;background:#EEF6F1!important;color:#2D8A68!important;font-size:10.5px!important;font-weight:800!important;line-height:20px!important;letter-spacing:-.01em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;box-sizing:border-box!important}
+html body #panels>#unifiedSearch .usResult.mp860-row>strong{grid-column:2!important;grid-row:1!important;min-width:0!important;margin:0!important;padding:0!important;font-size:13.5px!important;font-weight:750!important;line-height:1.25!important;letter-spacing:-.02em!important;color:#22332C!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body #panels>#unifiedSearch .usResult.mp860-row>.mp860-arrow{grid-column:3!important;grid-row:1!important;font-size:15px!important;font-weight:700!important;line-height:1!important;color:#A9BBB3!important}
+html body #panels>#unifiedSearch .usResult.mp860-row>p{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;font-size:0!important}
+html body #panels>#unifiedSearch .usResult.mp860-row>button{position:absolute!important;left:0!important;top:0!important;z-index:2!important;width:100%!important;height:40px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:transparent!important;opacity:0!important;font-size:0!important;cursor:pointer!important;box-shadow:none!important}
+html body #panels>#unifiedSearch .usResult.mp860-row:has(>button:active){background:#F4F8F6!important}
+html body #panels>#unifiedSearch .usResult.mp860-row:has(>button:focus-visible){background:#F4F8F6!important}
+/* 지원사업 상세 펼침(.usDetail)은 행 아래 소프트 박스로 */
+html body #panels>#unifiedSearch .usResult>.usDetail{grid-column:1/-1!important;grid-row:2!important;margin:0 0 8px!important;padding:7px 9px!important;border:0!important;border-radius:8px!important;background:#F6F8F7!important;white-space:normal!important;overflow:visible!important}
+html body #panels>#unifiedSearch .usResult>.usDetail p{margin:1px 0!important;padding:0!important;font-size:11.5px!important;line-height:1.45!important;color:#4A5B54!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body #panels>#unifiedSearch .usResult>.usDetail a{display:inline-block!important;margin-top:3px!important;font-size:11.5px!important;font-weight:800!important;color:#2D8A68!important;text-decoration:none!important}
+/* 8. 더 보기 · 하단 안내 */
+html body #panels>#unifiedSearch #usMore{display:block!important;width:100%!important;height:34px!important;min-height:34px!important;margin:8px 0 0!important;padding:0!important;border:0!important;border-radius:10px!important;background:#EEF6F1!important;color:#2D8A68!important;font-size:12px!important;font-weight:800!important;line-height:34px!important;box-shadow:none!important}
+html body #panels>#unifiedSearch #usMore[hidden]{display:none!important}
+html body #panels>#unifiedSearch>.v4note{margin:10px 0 0!important;padding:0!important;font-size:10.5px!important;line-height:1.4!important;color:#8A9891!important}
+</style>
+<script id="mp860-search-compact-rows">
+/* mp860 (2026-12-26): 통합검색 결과 행을 [분야] 제목… › 로 표현만 정리 — 검색·필터·클릭 이동(기능 열기/지원사업 상세) 로직은 그대로.
+   - desc("앱 기능 · 정부지원금" / "공공 지원사업 · 기관명")의 ' · ' 뒤 = 분야/기관 태그
+   - 기존 버튼은 투명 전체 덮개로 남겨 행 아무 곳이나 눌러도 기존 onclick 그대로 실행 */
+(()=>{
+  'use strict';
+  try{
+    const box=document.getElementById('usResults');
+    if(!box||box.dataset.mp860)return;
+    box.dataset.mp860='1';
+    function decorate(){
+      box.querySelectorAll('.usResult:not(.mp860-row)').forEach(d=>{
+        const strong=d.querySelector(':scope>strong');
+        const desc=d.querySelector(':scope>p');
+        const btn=d.querySelector(':scope>button');
+        if(!strong||!desc||!btn)return;
+        const raw=(desc.textContent||'').trim();
+        const i=raw.lastIndexOf(' · ');
+        const tag=(i>=0?raw.slice(i+3):raw).trim();
+        const tagEl=document.createElement('span');tagEl.className='mp860-tag';tagEl.textContent=tag||raw;
+        const arrow=document.createElement('span');arrow.className='mp860-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
+        d.insertBefore(tagEl,strong);
+        strong.after(arrow);
+        d.append(btn);
+        d.classList.add('mp860-row');
+      });
+      box.querySelectorAll('.usResult.mp860-row').forEach(d=>d.classList.toggle('mp860-open',!!d.querySelector(':scope>.usDetail')));
+    }
+    new MutationObserver(decorate).observe(box,{childList:true,subtree:true});
+    decorate();
+  }catch(e){console.error('mp860',e);}
+})();
+</script>
 </body></html>

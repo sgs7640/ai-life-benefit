@@ -6334,4 +6334,98 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp83
  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title > .mp831-title-in.mp831-anim{animation:none!important}
 }
 </style>
+<style id="mp837-home-ratio-css">
+/* 2026-12-26 (mp837): 홈 비율 재조정 (사용자 요청 — 뉴스 -20% · 시돈시 썸네일 +50%↑ · 메뉴 높이 미세 축소 · 머니톡톡 여백 비율 · 한우플러스·행복플러스 더 아래로)
+   Row 1: 시돈시 영상 바 52→82px (+58%) · 썸네일 68×38→112×63 (16:9, @360 108×61) · 머니톡톡 캐릭터 박스 52×52→64×82 (캐릭터 36→48, 라벨 10.5→11.5)
+   Row 2: 뉴스라인 강조 카드 82→65px (@360 78→64) · 상하 패딩 8→5px · 제목 15.5→14.4px·줄간 1.25 (2줄 고정 박스 2.5em 중앙정렬·balance·keep-all 유지) · 왼쪽 3px #165B3A 포인트 바 유지
+   Row 3: 한우플러스·행복플러스 하단 패딩 8→2px 로 아이콘(50px)을 하단 내비 바로 위로 내림(위쪽 여백 18px로 균형 이동) · 하단 내비 상단 여백 4→2px
+   Row 1(+30)+Row 2(-17) 순증 +13px 만큼 fitHome()이 5개 대메뉴 높이를 자동 분담(390: 98.05→~95.5px) — 스크롤 0 유지. */
+
+/* Row 1 왼쪽: 시돈시 영상 바 82px */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{
+  height:82px!important;min-height:82px!important;max-height:82px!important;
+  padding:6px 4px 6px 10px!important;
+  column-gap:12px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:112px!important;height:63px!important;aspect-ratio:16/9!important;border-radius:10px!important;
+  box-shadow:0 3px 8px rgba(22,91,58,.22)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb::after{
+  border-radius:10px!important;box-shadow:inset 0 0 0 1.5px #8dc4a5!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-play{
+  width:24px!important;height:24px!important;font-size:9px!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 2px 6px rgba(22,91,58,.32)!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy{gap:2px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy strong{
+  font-size:14px!important;font-weight:850!important;line-height:1.2!important;letter-spacing:-.03em!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy small{
+  font-size:11.5px!important;line-height:1.25!important;font-weight:650!important;gap:5px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-badge{font-size:10px!important;padding:1px 6px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-go{
+  font-size:20px!important;color:#86AB9D!important;margin-left:2px!important;margin-right:2px!important;
+}
+
+/* Row 1 오른쪽: 머니톡톡 캐릭터 박스 — 82px 높이에 맞춰 폭 64px · 캐릭터 48px · 라벨 11.5px */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide{
+  height:82px!important;min-height:82px!important;max-height:82px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{
+  width:64px!important;min-width:64px!important;height:82px!important;max-height:82px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascotOpen{
+  width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important;flex:0 0 58px!important;
+  margin:0 0 -5px!important;border-radius:14px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascot{
+  width:48px!important;min-width:48px!important;height:48px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{
+  font-size:11.5px!important;line-height:1.05!important;
+}
+
+/* Row 2: 뉴스라인 강조 카드 82→65px (-20%) · 상하 패딩 축소 · 2줄 고정 박스(2.5em) 가운데 정렬 유지 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker{
+  height:clamp(64px,16.7vw,65px)!important;
+  padding:5px 12px 5px 14px!important;gap:2px!important;
+}
+#mp831Ticker .mp831-badge{padding:1px 6px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title{
+  height:2.5em!important;min-height:2.5em!important;max-height:2.5em!important;
+  font-size:clamp(13.5px,3.7vw,14.5px)!important;line-height:1.25!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title > .mp831-title-in{
+  max-height:2.5em!important;
+}
+
+/* Row 3: 한우플러스·행복플러스 — 아래쪽 여백 최소화(하단 패딩 8→2px, 아이콘을 하단 내비 바로 위로 내림) · 위쪽 여백으로 균형 이동 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile{
+  min-height:70px!important;height:70px!important;max-height:70px!important;
+  padding:18px 5px 2px!important;
+}
+/* 하단 내비게이션 바 상단 여백 4→2px (행과의 빈틈 최소화) */
+html body .bottom{padding-top:2px!important}
+
+@media (max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{padding:6px 3px 6px 10px!important;column-gap:10px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{width:108px!important;height:61px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy strong{font-size:13px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-copy small{font-size:11px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp814VideoTile .mp814-play{width:22px!important;height:22px!important;font-size:8.5px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack{width:60px!important;min-width:60px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascotOpen{
+    width:54px!important;min-width:54px!important;height:54px!important;min-height:54px!important;flex:0 0 54px!important;
+    margin:0 0 -4px!important;
+  }
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack #mpMascot{
+    width:44px!important;min-width:44px!important;height:44px!important;
+  }
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp553Guide .mp605MascotStack b{font-size:11px!important}
+}
+</style>
 </body></html>

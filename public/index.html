@@ -7617,4 +7617,161 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:n
   box-shadow:none!important;
 }
 </style>
+<style id="mp862-home-thumb-rotator-css">
+/* 2026-12-26 (mp862): 사용자 확정 "1로 영상 1추가 시돈시1+공식1 어때"
+   — 홈 Row1 영상 타일(#mp814VideoTile)을 2개 로테이션(1/2 시돈시 제작기 ↔ 2/2 KTV 공식 영상)으로.
+   ① 6.5초 간격(첫 전환은 2초 뒤 — 뉴스라인 4.5초와 엇박자) · 0.25s 페이드 교체 · 마우스 호버/터치 시 일시정지 · › 옆 1/2·2/2 카운터.
+   ② 2번 썸네일은 머니톡톡 KTV 카드와 같은 민트 파스텔 카드("분배금, 공짜가 아닌 이유" + ₩)를 16:9 타일 안에 그대로 맞춤
+      — 실제 YouTube hq/mqdefault(1280×720 · 320×180, 200 OK)는 세로 뉴스 클립이 16:9 회색 여백에 들어간 화면이라
+      161×91에서는 어둡고 글자가 뭉개져 홈의 밝은 톤과 맞지 않아 카드형을 택함(문구·링크·제목은 moneytalk.json의 ktv-etf 그대로).
+   ③ 시돈시 썸네일·mp853 왼쪽 0.00px 정렬·연한 1px 링·높이(101/95)·배지(.mp-srcchip)·5메뉴·뉴스라인·핀치 줌은 건드리지 않는다. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile{position:relative!important}
+/* ① 썸네일 교차 페이드(0.25s): img(시돈시) ↔ .mp862-art(민트 카드) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb img{transition:opacity .25s ease!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp862-s2 .mp814-thumb img{opacity:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-art{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+  padding:8px 10px 9px!important;box-sizing:border-box!important;overflow:hidden!important;
+  background:linear-gradient(135deg,#EAF9F2 0%,#CFF0E2 100%)!important;
+  opacity:0!important;transition:opacity .25s ease!important;pointer-events:none!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp862-s2 .mp862-art{opacity:1!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-word{
+  position:relative!important;z-index:2!important;
+  font-size:clamp(13px,3.6vw,15px)!important;font-weight:900!important;line-height:1.15!important;
+  letter-spacing:-.045em!important;color:#064637!important;word-break:keep-all!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-word em{font-style:normal!important;color:#0B7A5C!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-won{
+  position:absolute!important;right:-2px!important;top:50%!important;transform:translateY(-50%)!important;z-index:1!important;
+  font-size:clamp(38px,10.5vw,50px)!important;font-weight:900!important;line-height:1!important;letter-spacing:-.06em!important;
+  color:rgba(255,255,255,.62)!important;pointer-events:none!important;
+}
+/* ② 2번(KTV 공식 영상)은 연코랄(#E06C6C) 12px 유튜브 마크 — 진한 레드(#D93B3B)는 메인 시돈시만(mp851) */
+html body #mp814VideoTile.mp862-s2 .mp-srcchip .mp-srcchip-yt{opacity:.85!important}
+html body #mp814VideoTile.mp862-s2 .mp-srcchip .mp-srcchip-yt svg path[fill="#E06C6C"]{fill:#E06C6C!important}
+/* ③ 카운터: 우측 › 왼쪽 옆, 아주 작고 연한 1/2 · 2/2 (절대 배치라 레이아웃·높이·왼쪽 정렬 무영향) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile > .mp862-count{
+  position:absolute!important;right:22px!important;top:50%!important;transform:translateY(-50%)!important;z-index:5!important;
+  margin:0!important;padding:0!important;pointer-events:none!important;
+  font-size:9px!important;font-weight:600!important;line-height:1!important;letter-spacing:.01em!important;
+  color:#A9BBB3!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;
+}
+/* ④ 제목·출처 배지 글자 0.25s 페이드 인 */
+@keyframes mp862In{from{opacity:0}to{opacity:1}}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp862-anim .mp814-copy strong,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp862-anim .mp-srcchip-tx{animation:mp862In .25s ease both!important}
+@media (prefers-reduced-motion:reduce){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb img,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-art{transition:none!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp862-anim .mp814-copy strong,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp862-anim .mp-srcchip-tx{animation:none!important}
+}
+</style>
+<script id="mp862-home-thumb-rotator">
+/* mp862 (2026-12-26): 홈 Row1 영상 타일 2개 로테이션 — 1/2 시돈시 제작기 ↔ 2/2 KTV 공식 영상("분배금, 진짜 공짜일까?").
+   - public/moneytalk.json 재사용: featured[0](시돈시) + videos의 'yt-3week-2026'·'ktv-etf' (없으면 아래 기본값 유지).
+   - 6.5초 간격 · 첫 전환 2초 뒤(뉴스라인 4.5초와 엇박자) · 0.25s 페이드 · 호버/터치 일시정지 · › 옆 1/2·2/2 카운터.
+   - 클릭은 항상 현재 보이는 영상의 실제 링크로 연다(기존 mp814 타일의 클릭 핸들러보다 먼저 가로채 이중 실행 방지).
+   - 기존 타일 DOM·클래스·크기는 그대로 두고 내용만 바꾼다. */
+(()=>{
+'use strict';
+try{
+  const $=id=>document.getElementById(id);
+  const tile=$('mp814VideoTile'); if(!tile||tile.dataset.mp862) return;
+  tile.dataset.mp862='1';
+  const INTERVAL=6500, OFFSET=2000;
+  const YT_MINI_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E06C6C" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>';
+  const SRC_SHORT={'시돈시':'시돈시','KTV 국민방송':'KTV','전국투자자교육협의회':'투교협','KRX 아카데미':'KRX'};
+  const shortSource=s=>{const k=String(s||'').trim(); return SRC_SHORT[k]||k.slice(0,3)};
+  const slides=[
+    {id:'yt-3week-2026', source:'시돈시', title:'비전문가 3주 앱 제작기', url:'https://youtu.be/cu-guQte--M'},
+    {id:'ktv-etf', source:'KTV', title:'분배금, 진짜 공짜일까?', url:'https://www.youtube.com/watch?v=Ii7uH8z_YZg'}
+  ];
+  const thumb=tile.querySelector('.mp814-thumb'), img=tile.querySelector('img'), strong=tile.querySelector('.mp814-copy strong'), tx=tile.querySelector('.mp-srcchip-tx'), ytm=tile.querySelector('.mp-srcchip-yt');
+  if(!thumb||!img||!strong||!tx) return;
+  let art=thumb.querySelector('.mp862-art');
+  if(!art){
+    art=document.createElement('span'); art.className='mp862-art'; art.setAttribute('aria-hidden','true');
+    art.innerHTML='<span class="mp862-word">분배금,<br><em>공짜가 아닌 이유</em></span><span class="mp862-won" aria-hidden="true">₩</span>';
+    img.after(art);
+  }
+  let count=tile.querySelector('.mp862-count');
+  if(!count){ count=document.createElement('span'); count.className='mp862-count'; count.setAttribute('aria-hidden','true'); tile.append(count); }
+  const safeHttp=u=>{try{const p=new URL(u);return (p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch{return ''}};
+  let idx=0, timer=0, first=0, hovered=false, pressed=false, applying=false;
+  const reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  const unlock=()=>{ if(typeof queueMicrotask==='function') queueMicrotask(()=>{applying=false}); else Promise.resolve().then(()=>{applying=false}); };
+  function apply(i, animate){
+    applying=true;
+    idx=i; const s=slides[i];
+    const wantS2=i===1;
+    if(tile.classList.contains('mp862-s2')!==wantS2) tile.classList.toggle('mp862-s2', wantS2);
+    if(strong.textContent!==s.title) strong.textContent=s.title;
+    if(tx.textContent!==s.source) tx.textContent=s.source;
+    if(ytm&&!ytm.querySelector('svg')) ytm.innerHTML=YT_MINI_SVG;
+    const label=s.title+' · '+(safeHttp(s.url)?'유튜브에서 보기':'공개 예정 · 머니톡톡에서 보기')+' · '+(i+1)+'/'+slides.length;
+    if(tile.getAttribute('aria-label')!==label) tile.setAttribute('aria-label', label);
+    const c=(i+1)+'/'+slides.length;
+    if(count.textContent!==c) count.textContent=c;
+    if(animate){ tile.classList.remove('mp862-anim'); void tile.offsetWidth; tile.classList.add('mp862-anim'); }
+    unlock();
+  }
+  function stop(){ if(timer){clearInterval(timer);timer=0} if(first){clearTimeout(first);first=0} }
+  function canRun(){ return slides.length>1 && !hovered && !pressed && !document.hidden && !(reduce&&reduce.matches); }
+  function sync(startFirst){
+    stop();
+    if(!canRun()) return;
+    if(startFirst){
+      first=setTimeout(()=>{ first=0; if(!canRun()) return; apply((idx+1)%slides.length,true); timer=setInterval(()=>{ if(canRun()) apply((idx+1)%slides.length,true) }, INTERVAL); }, OFFSET);
+    } else {
+      timer=setInterval(()=>{ if(canRun()) apply((idx+1)%slides.length,true) }, INTERVAL);
+    }
+  }
+  tile.addEventListener('click', e=>{
+    e.preventDefault(); e.stopImmediatePropagation();
+    const s=slides[idx]; const u=safeHttp(s.url);
+    if(u) window.open(u,'_blank','noopener,noreferrer');
+    else { const b=document.querySelector('.bottom button[data-tab="talk"]'); if(b) b.click(); }
+  }, true);
+  tile.addEventListener('pointerenter', e=>{ if(e.pointerType!=='touch'){ hovered=true; stop(); } });
+  tile.addEventListener('pointerleave', ()=>{ hovered=false; pressed=false; sync(false); });
+  tile.addEventListener('pointerdown', ()=>{ pressed=true; stop(); });
+  tile.addEventListener('pointerup', ()=>{ pressed=false; sync(false); });
+  tile.addEventListener('pointercancel', ()=>{ pressed=false; sync(false); });
+  tile.addEventListener('touchstart', ()=>{ pressed=true; stop(); }, {passive:true});
+  tile.addEventListener('touchend', ()=>{ pressed=false; sync(false); }, {passive:true});
+  tile.addEventListener('touchcancel', ()=>{ pressed=false; sync(false); }, {passive:true});
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stop(); else sync(false); });
+  if(reduce&&reduce.addEventListener) reduce.addEventListener('change', ()=>sync(false));
+  /* mp814가 moneytalk.json fetch 후 paintHome()으로 1번 화면을 다시 그리면 현재 슬라이드로 되돌린다 */
+  if(typeof MutationObserver!=='undefined'){
+    new MutationObserver(()=>{
+      if(applying) return;
+      const s=slides[idx];
+      if(strong.textContent!==s.title||tx.textContent!==s.source||tile.classList.contains('mp862-s2')!==(idx===1)||!tile.contains(art)||!tile.contains(count)) apply(idx,false);
+    }).observe(tile,{childList:true,subtree:true,characterData:true,attributes:true});
+  }
+  apply(0,false);
+  sync(true);
+  fetch('./moneytalk.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d) return;
+    const vids=Array.isArray(d.videos)?d.videos:[];
+    const f=Array.isArray(d.featured)?d.featured.find(x=>x&&typeof x.title==='string'&&x.title):null;
+    if(f){ slides[0].title=f.title; if(safeHttp(f.url)) slides[0].url=f.url; }
+    const s1=vids.find(v=>v&&v.id==='yt-3week-2026');
+    if(s1&&s1.source) slides[0].source=shortSource(s1.source);
+    const s2=vids.find(v=>v&&v.id==='ktv-etf');
+    if(s2){
+      if(typeof s2.title==='string'&&s2.title) slides[1].title=s2.title;
+      if(safeHttp(s2.url)) slides[1].url=s2.url;
+      if(s2.source) slides[1].source=shortSource(s2.source);
+    }
+    apply(idx,false);
+  }).catch(()=>{});
+  window.mp862={slides,get index(){return idx}};
+}catch(e){ console.error('mp862',e); }
+})();
+</script>
 </body></html>

@@ -3974,7 +3974,7 @@ const TALK_FALLBACK={
  ],
  balance:{id:'2026-12-one-etf-type',question:'내 평생 모아 가고 싶은 한 가지 ETF 유형은?',options:[{id:'index',label:'시장 전체를 따라가는 인덱스형',hint:'예: S&P500 · 전체시장'},{id:'dividend',label:'꾸준히 나눠 주는 배당형',hint:'배당 · 배당성장'}],note:'정답은 없어요. 투자 권유가 아닌 유형 비교·교육용 질문이에요.'},
  videos:[
-  {id:'yt-3week-2026',source:'시돈시',badge:'공개 예정',title:'비전문가 3주 앱 제작기',officialTitle:'',line:'',url:'https://www.youtube.com/@sidonshi',thumb:'assets/yt-3week-thumb-light.webp',kind:'youtube',art:''},
+  {id:'yt-3week-2026',source:'시돈시',badge:'7분',title:'비전문가 3주 앱 제작기',officialTitle:'정년 1년 앞둔 축산전문가 34년, 코딩 0%로 AI와 3주 만에 실제 앱 만들었습니다',line:'',url:'https://youtu.be/cu-guQte--M',thumb:'assets/yt-3week-thumb-light.webp',kind:'youtube',art:''},
   {id:'ktv-etf',source:'KTV 국민방송',badge:'2분 6초',title:'분배금, 진짜 공짜일까?',officialTitle:'ETF 분배금, 고정 수익으로 오해하면 안 되는 이유',line:'분배금은 새로 생긴 돈이 아니라 자산을 꺼내 주는 것',url:'https://www.youtube.com/watch?v=Ii7uH8z_YZg',thumb:'',kind:'youtube',art:'mint'},
   {id:'kcie-17',source:'전국투자자교육협의회',badge:'13분 31초',title:'레버리지 2배, 수익도 2배일까?',officialTitle:'[구해줘! ETF #17] 레버리지와 인버스 ETF',line:'이익도 손해도 커지는 레버리지·인버스의 원리',url:'https://kcie.or.kr/elearning/etf/102/',thumb:'',kind:'official',art:'sky'},
   {id:'krx-ani',source:'KRX 아카데미',badge:'애니 6편',title:'ETF 6편으로 끝내기!',officialTitle:'애니메이션으로 보는 ETF 이야기',line:'ETF의 이해부터 레버리지·인버스 위험까지 짧게',url:'https://main.krxverse.co.kr/krx-academy/etf/ani-etf',thumb:'',kind:'official',art:'lilac'}
@@ -4839,7 +4839,7 @@ const $=id=>document.getElementById(id);
    - status:"coming_soon", url:"" 이면 홈 카드 클릭 시 하단 '머니톡톡' 탭으로 이동.
    - 나중에 url 에 실제 YouTube 주소만 넣으면 클릭 시 바로 그 영상이 새 창에서 열린다.
    ========================================================= */
-const state={title:'비전문가 3주 앱 제작기',line:'공개 예정 · 머니톡톡에서 보기 ›',status:'coming_soon',url:'',thumb:'assets/yt-3week-thumb.webp',badge:''};
+const state={title:'비전문가 3주 앱 제작기',line:'시돈시 · 7분 · 지금 보기 ›',status:'live',url:'https://youtu.be/cu-guQte--M',thumb:'assets/yt-3week-thumb.webp',badge:'유튜브'};
 const safeHttp=u=>{try{const p=new URL(u);return (p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch{return ''}};
 const isLive=()=>!!safeHttp(state.url);
 const openTalk=()=>{const b=document.querySelector('.bottom button[data-tab="talk"]'); if(b)b.click();};

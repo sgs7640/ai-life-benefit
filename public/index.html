@@ -6857,4 +6857,27 @@ html body #mp617Talk .mp811-vids .mp811-vid-thumb.p1-light .mp-srcchip{right:4px
   html body #mp617Talk .mp811-vids .mp811-vid-thumb .p1-th{padding-bottom:29px!important}
 }
 </style>
+<style id="mp851-micro-glass-tag-css">
+/* 2026-12-26 (mp851): 사용자 지시 "글씨를 더작게 바탕이 보이는 반투명 으로 자간도 약간 줄이고"
+   모든 영상 카드(홈 Row1 #mp814VideoTile 1장 + 톡톡 추천 영상 4장 .mp811-vid)의 캡슐 배지 .mp-srcchip 공통:
+   ① 배경을 더 투명한 유리(글래스) 느낌으로 — rgba(255,255,255,.45) + backdrop blur 1.5px, padding 1.5px 4px·gap 2px·radius 3px
+   ② 3글자 글씨 더 작게(8.5px)·자간 약간 축소(-0.04em)·#5F6F69·opacity .82
+   ③ 연코랄(#E06C6C) 유튜브 아이콘 10px·opacity .85
+   ④ 위치 bottom/right 4px(사진 1px 테두리 p1-light 는 3px 보정) — 레이아웃·스크롤·클릭은 건드리지 않는다. */
+html body .mp-srcchip{
+  right:4px!important;bottom:4px!important;
+  gap:2px!important;padding:1.5px 4px!important;border-radius:3px!important;
+  background:rgba(255,255,255,.45)!important;
+  -webkit-backdrop-filter:blur(1.5px)!important;backdrop-filter:blur(1.5px)!important;
+  font-size:8.5px!important;line-height:1!important;
+}
+html body .mp-srcchip .mp-srcchip-tx{
+  font-size:8.5px!important;letter-spacing:-.04em!important;line-height:1!important;
+  color:#5F6F69!important;font-weight:500!important;opacity:.82!important;
+}
+html body .mp-srcchip .mp-srcchip-yt{width:10px!important;height:10px!important;opacity:.85!important}
+html body .mp-srcchip .mp-srcchip-yt svg{width:10px!important;height:10px!important}
+/* 사진 썸네일(p1-light)은 1px 테두리 안쪽 기준이라 3px로 보정 → 바깥 기준 4px */
+html body #mp617Talk .mp811-vids .mp811-vid-thumb.p1-light .mp-srcchip{right:3px!important;bottom:3px!important}
+</style>
 </body></html>

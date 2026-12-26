@@ -153,16 +153,18 @@ body.mp554-core .core-sub>.mp616-green{border-color:#07543f!important;background
 window.mp636Request=(()=>{
  const brand='🟨🟩 머니플러스 | AI MONEY PLUS';
  const markup='<div class="mp636brand"><span><b>머니</b>플러스</span><small lang="en">AI MONEY PLUS</small></div>';
+ /* 2026-12-27 (mp872): 모든 AI 요청문(상담·질문·컨설팅·비교)에 객관성 원칙 4줄을 최종 조립 지점 format()에서 한 번에 자동 첨부. 이미 들어 있으면 다시 붙이지 않음. */
+ const principles=['[답변 원칙]','- 칭찬·과장·단정 없이 객관적이고 중립적으로 답해 주세요.','- 장점과 함께 단점·리스크·주의사항·한계도 균형 있게 알려 주세요.','- 확인된 사실과 추정·가정을 구분하고, 확실하지 않은 정보는 \'확인 필요\'로 표시해 주세요.','- 선택지가 있는 경우 현실적인 대안 2~3가지와 판단 기준을 함께 제시해 주세요.'].join('\n');
+ const limitNote='※ 투자·절세·복지 관련 내용은 일반 정보이며 개인 투자 권유·법률·세무 자문이 아닙니다. 최종 판단은 공식 기관·전문가 확인이 필요합니다.';
+ const limitRe=/투자|주식|ETF|펀드|배당|연금|ISA|IRP|퇴직|적금|예금|채권|리츠|절세|세액|과세|공제|복지|지원금|바우처|보조금|주거지원|혜택/i;
+ function withPrinciples(text){
+  if(!text||text.includes('[답변 원칙]'))return text;
+  return text.replace(/\s+$/,'')+'\n\n'+principles+(limitRe.test(text)?'\n'+limitNote:'');
+ }
  function format(raw){
   if(!raw)return raw;
-  let out=raw;
-  if(!raw.startsWith(brand+'\n')){
-   const i=raw.indexOf('\n'),title=(i<0?raw:raw.slice(0,i)).replace(/^머니플러스\s+/,'');
-   out=brand+'\n'+title+'\n━━━━━━━━━━━━━━'+(i<0?'':raw.slice(i));
-  }
-  const rule='[답변 원칙]\n- 칭찬·과장·단정 없이 객관적이고 중립적으로 답해 주세요.\n- 장점과 함께 단점·리스크·주의사항·한계도 균형 있게 알려 주세요.\n- 확인된 사실과 추정·가정을 구분하고, 확실하지 않은 정보는 \'확인 필요\'로 표시해 주세요.\n- 선택지가 있는 경우 현실적인 대안 2~3가지와 판단 기준을 함께 제시해 주세요.';
-  if(out.indexOf('[답변 원칙]')<0)out=out.replace(/\s+$/,'')+'\n\n'+rule;
-  return out;
+  const text=raw.startsWith(brand+'\n')?raw:(()=>{const i=raw.indexOf('\n'),title=(i<0?raw:raw.slice(0,i)).replace(/^머니플러스\s+/,'');return brand+'\n'+title+'\n━━━━━━━━━━━━━━'+(i<0?'':raw.slice(i));})();
+  return withPrinciples(text);
  }
  function reveal(field,select=false){
   field.hidden=false;let p=field.parentElement;
@@ -184,7 +186,7 @@ window.mp636Request=(()=>{
    return false;
   }
  }
- return {format,markup,reveal,copy};
+ return {format,markup,reveal,copy,principles};
 })();
 </script>
 
@@ -2845,7 +2847,7 @@ function mount(id,title,subtitle,fields,types,maker){
  const form=box.querySelector('form'),preview=box.querySelector('textarea'),details=box.querySelector('.mp635preview'),status=box.querySelector('[role=status]');
  const showCustom=()=>{if(id!=='phone')return;for(const key of ['data','voice','sms']){const x=form.elements[key+'Other'],active=form.elements[key].value==='직접 입력';x.closest('label').hidden=!active;x.disabled=!active;x.required=active}};
  let lastGenerated='';
- const update=()=>{showCustom();try{lastGenerated=maker(form)}catch{lastGenerated=''}preview.value=lastGenerated;status.textContent=''};
+ const update=()=>{showCustom();try{lastGenerated=maker(form)}catch{lastGenerated=''}preview.value=lastGenerated?window.mp636Request.format(lastGenerated):'';status.textContent=''};
  box.querySelector('.mp636Select').onclick=()=>window.mp636Request.reveal(preview,true);
  form.addEventListener('input',update);form.addEventListener('change',update);
  form.addEventListener('submit',async e=>{

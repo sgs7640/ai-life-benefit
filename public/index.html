@@ -7909,4 +7909,77 @@ html body:not(.detail-page):not(.mp554-core) #nav.grid.core-nav>button.mp618Home
   background-image:none!important;
 }
 </style>
+<style id="mp867-sub-alt-grad-css">
+/* 2026-12-26 (mp867): 사용자 확정 "굿 서브메뉴들도 적용" — 홈 교차 파스텔 그라데이션(mp866)을 서브 메뉴·탭 목록에도
+   "홈과 완벽히 동일한 공식"으로 통일 적용.
+   공식: 홀수 항목(1,3,5…) = background-color #FFFFFF + radial-gradient(ellipse 78% 72% at 50% 50%, 색 .085~.090 0%, 색 .032~.035 56%, rgba(255,255,255,0) 100%)
+         짝수 항목(2,4,6…) = background-color #FFFFFF + background-image none
+   영역 색(홈 mp866과 같은 계열):
+     S+ 모으다        rgba(45,138,104,.090/.035)   I+ 불리다      rgba(110,94,176,.085/.032)
+     MM+ 돈돈삶       rgba(56,105,88,.085/.032)    G+ 투자의 신+  rgba(160,133,70,.085/.032)
+     A+ 쉬운 AI+      rgba(47,93,80,.085/.032)
+   높이/패딩/레이아웃·border·box-shadow(활성 링 포함)·mp864 1px 구분선·mp866 홈 그라데이션·mp863 배지·mp862 로테이션·
+   mp861 뉴스라인·mp856 텍스트/아이콘 색·썸네일 v3·핀치 줌은 건드리지 않는다(배경색·배경이미지만).
+   활성(aria-pressed=true) 중 흰 글씨가 깔리는 실색 강조 탭(금융·절세 #subnav·불리다 계좌/비교/투자성향)은
+   활성 표시가 사라지지 않도록 비활성 항목만 교차 적용하고, 금융·절세 활성 탭만 파랑(#3182F6)→S+ 세이지(#2D8A68)로 맞춘다.
+   불리다 5탭(인셋 링)·돈돈삶 2탭(2px 테두리)·투자의 신+/쉬운 AI+ 탭(글자·아이콘 색·굵기)은 활성이 다른 단서로 구분되므로 홀/짝 배경을 그대로 적용. */
+
+/* ===== 1. S+ 모으다 ===== */
+/* 1-1. 모으다 허브 — 9개 메뉴(지역화폐 주유소·통신비 절약·맞춤복지·정부지원금·여행·생활정보·생활물가지정보·금융·절세·숨은 돈 찾기·AI 맞춤 혜택+) */
+html body.mp554-core main > .core-sub.mp637Savings:not([hidden]) > button.mp637Tile.mp618Card.mp619Corner:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(45,138,104,.090) 0%,rgba(45,138,104,.035) 56%,rgba(255,255,255,0) 100%)!important}
+html body.mp554-core main > .core-sub.mp637Savings:not([hidden]) > button.mp637Tile.mp618Card.mp619Corner:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+
+/* 1-2. 금융·절세 3탭(#subnav) — 비활성 탭만 홀/짝 교차, 활성 탭은 S+ 세이지 실색 + 흰 글씨(기존 활성 글자색 그대로) */
+html body main > #subnav.subnav > button:not([aria-pressed="true"]):nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(45,138,104,.090) 0%,rgba(45,138,104,.035) 56%,rgba(255,255,255,0) 100%)!important}
+html body main > #subnav.subnav > button:not([aria-pressed="true"]):nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+html body main > #subnav.subnav > button[aria-pressed="true"]{background-color:#2D8A68!important;background-image:none!important}
+
+/* 1-3. 맞춤복지 — '관심 분야 빠른 검색' 11개 */
+html body #panels > #welfare > #welfareButtons.grid > button:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(45,138,104,.090) 0%,rgba(45,138,104,.035) 56%,rgba(255,255,255,0) 100%)!important}
+html body #panels > #welfare > #welfareButtons.grid > button:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+
+/* 1-4. 여행·생활정보 — 'AI 맞춤 여행' 5개 스타일 메뉴(알뜰·가성비·럭셔리·패키지·스톱오버) */
+html body #travel .mp645styles > button.mp645style:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(45,138,104,.090) 0%,rgba(45,138,104,.035) 56%,rgba(255,255,255,0) 100%)!important}
+html body #travel .mp645styles > button.mp645style:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+html body #travel .mp645styles > button.mp645style:nth-child(odd):active{background-color:#D9EAE1!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(45,138,104,.090) 0%,rgba(45,138,104,.035) 56%,rgba(255,255,255,0) 100%)!important}
+html body #travel .mp645styles > button.mp645style:nth-child(even):active{background-color:#D9EAE1!important;background-image:none!important}
+
+/* ===== 2. I+ 불리다 ===== */
+/* 2-1. 불리다 허브 — 5개 메뉴(투자설정·포트폴리오·투자상품·자산전망·복리마법) */
+html body.mp554-core main > .core-sub.grow-five:not(.mp637Savings):not([hidden]) > button.mp618Card:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(110,94,176,.085) 0%,rgba(110,94,176,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body.mp554-core main > .core-sub.grow-five:not(.mp637Savings):not([hidden]) > button.mp618Card:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+
+/* 2-2. 불리다 상세 5탭 — #asset > .mp560tabs(투자설정·포트폴리오·투자상품·자산전망·복리마법) + 복리마법 패널 #mp552Panel > .mp560tabs.mp810-tabs */
+html body.mp722-grow-detail #panels > #asset > .mp560tabs > button:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(110,94,176,.085) 0%,rgba(110,94,176,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body.mp722-grow-detail #panels > #asset > .mp560tabs > button:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+html body.mp722-grow-detail #panels > #mp552Panel > .mp560tabs.mp810-tabs > button:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(110,94,176,.085) 0%,rgba(110,94,176,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body.mp722-grow-detail #panels > #mp552Panel > .mp560tabs.mp810-tabs > button:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+
+/* 2-3. 불리다 상세 안의 서브 탭/선택 목록 — 계좌 5탭(.account-buttons)·비교 3탭(.mp579tabs)·투자성향 8개(#presetButtons)
+   (활성 버튼은 기존 뮤트 바이올렛 실색 유지 — 비활성 항목만 홀/짝 교차) */
+html body.mp722-grow-detail #panels #asset .account-buttons > button:not([aria-pressed="true"]):nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(110,94,176,.085) 0%,rgba(110,94,176,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body.mp722-grow-detail #panels #asset .account-buttons > button:not([aria-pressed="true"]):nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+html body.mp722-grow-detail #panels #asset .mp579tabs > button:not([aria-pressed="true"]):nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(110,94,176,.085) 0%,rgba(110,94,176,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body.mp722-grow-detail #panels #asset .mp579tabs > button:not([aria-pressed="true"]):nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+html body.mp722-grow-detail #panels #asset #presetButtons > button:not([aria-pressed="true"]):nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(110,94,176,.085) 0%,rgba(110,94,176,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body.mp722-grow-detail #panels #asset #presetButtons > button:not([aria-pressed="true"]):nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+
+/* ===== 3. MM+ 돈돈삶 ===== */
+/* 3-1. 상단 2탭(.mp593tabs): 자산 유지형 인출 / 배당·이자 월소득 */
+html body #panels > #mp592Income.card .mp593tabs > button:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(56,105,88,.085) 0%,rgba(56,105,88,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body #panels > #mp592Income.card .mp593tabs > button:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+
+/* ===== 4. G+ 투자의 신+ ===== */
+/* 4-1. 상단 6탭(#mp594Tabs) */
+html body #panels > #mp594Mentor.card #mp594Tabs > button:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(160,133,70,.085) 0%,rgba(160,133,70,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body #panels > #mp594Mentor.card #mp594Tabs > button:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+/* 4-2. 멘토 22명 목록 버튼(#mp594People > .mp594person) */
+html body #panels > #mp594Mentor.card #mp594People > button.mp594person:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(160,133,70,.085) 0%,rgba(160,133,70,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body #panels > #mp594Mentor.card #mp594People > button.mp594person:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+
+/* ===== 5. A+ 쉬운 AI+ ===== */
+/* 5-1. 상단 4탭(#mp622Tabs): AI 운용성과 / AI 펀드·ETF / AI 활용전략 / ISA·IRP 투자방법 */
+html body #panels > #mp622Easy.mp622-page #mp622Tabs > button:nth-child(odd){background-color:#FFFFFF!important;background-image:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(47,93,80,.085) 0%,rgba(47,93,80,.032) 56%,rgba(255,255,255,0) 100%)!important}
+html body #panels > #mp622Easy.mp622-page #mp622Tabs > button:nth-child(even){background-color:#FFFFFF!important;background-image:none!important}
+</style>
 </body></html>

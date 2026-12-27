@@ -8330,4 +8330,77 @@ try{
 }catch(e){ console.error('mp875',e); }
 })();
 </script>
+<style id="mp876-home-news-first-css">
+/* 2026-12-27 (mp876): 사용자 확정 "2️⃣ 둘 다 적용 + 한플 썸도 살짝 키우기" 중 머플 — 원문 "썸하고 뉴스도 위치 바꾸고 썸은 메뉴정도 높이로 하면 어때"
+   배치: 헤더 → 뉴스라인(#mp831Ticker) → 시돈시 영상 바(#mp814VideoTile) → 5대 메뉴(#nav) → 한플›·행플›·의견함› → 하단 내비.
+   - mp875 그리드(4행)·DOM 이동 그대로, 행 배치만 교체: 1행 뉴스라인 · 2행 영상 바 · 3행 5메뉴 · 4행 1줄 타일.
+   - 뉴스라인: 390 60px · ≤370 58px. 칩(메타줄)↔헤드라인 gap 5px, 위 모서리만 14px 둥글림(흰 슬랩 맨 위). 제목 2줄 박스 2.48em·가운데 정렬·4.5초 로테이션 그대로.
+   - 영상 바: 390 98px(썸네일 16:9 91px = 161.78×91) · ≤370 90px(85px = 151.11×85). padding-top 4px → 뉴스라인 아래 숨 쉴 여백 4px, 왼쪽 0.00px 정렬, 위 모서리 각짐.
+     KTV 민트 카드(2/2) .mp862-art/.mp862-word/.mp862-won 은 mp862 원래 크기(91px 기준: 글자 clamp 13~15px · 패딩 8/10/9 · ₩ clamp 38~50px)로 복원.
+   - 5대 메뉴: fitHome 이 남는 높이(390 707.25−60−98−32=517.25 → 103.45px ×5 · 360 644.14−58−90−32=464.14 → 92.83px ×5)를 5등분 → 스크롤 0.
+   - 구분선·그림자 없음 유지(mp875 ⑥): ::before/::after·border·box-shadow 없음. */
+
+/* ① 행 배치 — 1행 뉴스라인 · 2행 영상 바 · 3행 5대 메뉴 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp831Ticker{
+  grid-area:1 / 1 / auto / -1!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+  grid-area:2 / 1 / auto / -1!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #nav.grid.core-nav{
+  grid-area:3 / 1 / auto / -1!important;
+}
+
+/* ② 뉴스라인 — 60px(≤370 58px) · 칩↔헤드라인 5px · 위 모서리 14px 둥글림 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp831Ticker{
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+  margin:0!important;padding:3px 12px 1px 14px!important;
+  gap:5px!important;
+  border:0!important;border-radius:14px 14px 0 0!important;
+  box-shadow:none!important;background:#FFFFFF!important;
+}
+@media(max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp831Ticker{
+    height:58px!important;min-height:58px!important;max-height:58px!important;
+  }
+}
+
+/* ③ 시돈시 영상 바 — 98px(≤370 90px) · 위 여백 4px(뉴스라인 아래 숨 쉴 틈) · 왼쪽 0.00px · 위 모서리 각짐 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+  height:98px!important;min-height:98px!important;max-height:98px!important;
+  margin:0!important;padding:4px 11px 3px 0!important;
+  border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:#FFFFFF!important;
+  column-gap:12px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:auto!important;height:91px!important;aspect-ratio:16/9!important;border-radius:10px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb img{
+  width:100%!important;height:100%!important;object-fit:cover!important;
+}
+@media(max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+    height:90px!important;min-height:90px!important;max-height:90px!important;
+    padding:4px 9px 1px 0!important;column-gap:11px!important;
+  }
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{height:85px!important}
+}
+/* 뉴스 데이터가 없어 뉴스라인이 숨겨진 경우엔 영상 바가 슬랩 맨 위 → 위 모서리 둥글림 복원 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker[hidden]) > #mp814VideoTile{
+  border-radius:14px 14px 0 0!important;
+}
+
+/* ④ KTV 민트 카드(2/2) — mp862 원래 크기(썸네일 91px 기준) 복원: 글자 13~15px · 패딩 8/10/9 · ₩ 38~50px */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-art{padding:8px 10px 9px!important;justify-content:flex-end!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-word{font-size:clamp(13px,3.6vw,15px)!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-won{font-size:clamp(38px,10.5vw,50px)!important;right:-2px!important}
+</style>
 </body></html>

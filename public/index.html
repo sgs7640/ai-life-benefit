@@ -4041,7 +4041,11 @@ function fitHome(){
   const navTop=navEl.getBoundingClientRect().top;
   const quickH=rowEl.getBoundingClientRect().height;
   if(!(botTop>0)||!(quickH>60)) return;
-  const avail=botTop-navTop-quickH;
+  /* mp875(홈 1안): 영상·뉴스라인이 #nav 위로 올라가고 #nav 가 #mp595QuickRow 안(3행)에 들어간다.
+     남는 높이 = 하단 내비 위 − #nav 위 − 그 아래 한플·행플·의견함 1줄 높이. */
+  const footEl=document.getElementById('mp850FeedbackTile')||document.getElementById('mp611HanTile');
+  const footH=(footEl&&footEl.getClientRects().length)?footEl.getBoundingClientRect().height:32;
+  const avail=botTop-navTop-footH;
   if(!(avail>250)) return;
   body.classList.add('mp811-home');
   const rowH=Math.round((avail/5)*100)/100;
@@ -8191,6 +8195,139 @@ html body #panels>#mp592Income .mp871-row>.mp605BackPortfolio{background:#EEF5F1
     imp.textContent='불러오기 ›';imp.setAttribute('aria-label','미래자산 불러오기');imp.title='미래자산 불러오기';
     port.textContent='맞춤포트 ›';port.setAttribute('aria-label','나의 맞춤 포트폴리오');port.title='나의 맞춤 포트폴리오';
   }catch(e){console.error('mp871',e);}
+})();
+</script>
+<style id="mp875-home-1an-css">
+/* 2026-12-27 (mp875): 사용자 확정 1안 — "1로 하는데 높이만 살짝 줄여 이동 여백은 최대한 줄이고 가로는 그대로 위로올라가는메뉴는 아래쪽 구분선 삭제"
+   배치: 헤더 → 시돈시 영상 바 → 뉴스라인 → 5대 메뉴(모으다·불리다·돈돈삶·투자의 신+·쉬운 AI+) → 한플›·행플›·의견함› → 하단 내비.
+   - #nav 를 #mp595QuickRow 안 3행으로 옮겨(JS) 영상(1행)·뉴스(2행)·메뉴(3행)·1줄 타일(4행)을 한 그리드로 배치.
+   - 가로 폭·좌우 정렬(0.00px)은 그대로(100% 폭, 양옆 흰 여백 없음). 세로 높이만 슬림:
+     영상 바 101→66 (≤370: 95→62) · 뉴스라인 76→58 (≤370: 72→56) · 상하 margin/gap 0.
+   - 뉴스라인 ↔ 모으다 경계를 포함해 위로 올라간 영상 바·뉴스라인 아래의 구분선(1px 선·border·그림자·::before/::after)을 완전히 제거.
+     흰 슬랩은 영상 타일 위 모서리(14px)만 둥글고 뉴스라인·메뉴는 이어지는 한 장(뉴스라인·모으다 top radius 0).
+   - 5메뉴 교차 파스텔 그라데이션(mp866)·아이콘·글자 크기·서브메뉴 13개 화면·영상/뉴스 로테이션·터치 일시정지·클릭 동작은 건드리지 않는다. */
+
+/* ① 그리드: 1행 영상 바 · 2행 뉴스라인 · 3행 5대 메뉴 · 4행 한플·행플·의견함 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:auto auto auto auto!important;
+  gap:0!important;margin:0!important;padding:0!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  background:none!important;
+}
+
+/* ② 시돈시 영상 바 — 세로만 슬림(390: 66px · 360: 62px), 썸네일 16:9 cover 그대로 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+  grid-area:1 / 1 / auto / -1!important;
+  height:66px!important;min-height:66px!important;max-height:66px!important;
+  margin:0!important;padding:2px 11px 2px 0!important;
+  border:0!important;border-radius:14px 14px 0 0!important;
+  box-shadow:none!important;background:#FFFFFF!important;
+  column-gap:12px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{
+  width:auto!important;height:62px!important;aspect-ratio:16/9!important;border-radius:10px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb img{
+  width:100%!important;height:100%!important;object-fit:cover!important;
+}
+@media(max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp814VideoTile{
+    height:62px!important;min-height:62px!important;max-height:62px!important;
+    padding:2px 9px 2px 0!important;column-gap:11px!important;
+  }
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp814-thumb{height:58px!important}
+}
+
+/* ③ 뉴스라인 — 세로만 슬림(390: 58px · 360: 56px), 제목 1~2줄 정가운데·칩·1/3 › 잘림 없음 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp831Ticker{
+  grid-area:2 / 1 / auto / -1!important;
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  margin:0!important;padding:2px 12px 2px 14px!important;
+  gap:1px!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:#FFFFFF!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title{
+  height:2.48em!important;min-height:2.48em!important;max-height:2.48em!important;
+  font-size:clamp(12.8px,3.5vw,13.8px)!important;line-height:1.24!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title > .mp831-title-in{max-height:2.48em!important}
+@media(max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp831Ticker{
+    height:56px!important;min-height:56px!important;max-height:56px!important;
+  }
+}
+
+/* ④ 5대 메뉴 — #mp595QuickRow 3행. fitHome 이 남는 높이를 5등분해 --mp618-row 를 정한다. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav{
+  grid-area:3 / 1 / auto / -1!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+  border:0!important;box-shadow:none!important;filter:none!important;
+}
+/* 모으다(1번)는 이제 흰 슬랩 중간이라 위쪽 모서리를 각지게(구분선·이음매 없음) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile, #mp595MentorTile, #mp622EasyTile, [data-core="build"], [data-core="grow"]):not([hidden])[data-core="build"]{border-radius:0!important}
+
+/* ⑤ 한플›·행플›·의견함› — 4행(32px, 아래 모서리 둥글림은 mp854 그대로) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp850FeedbackTile{
+  grid-row:4!important;margin:0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile{grid-column:1!important;grid-area:4 / 1!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile{grid-column:2!important;grid-area:4 / 2!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp850FeedbackTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp850FeedbackTile{grid-column:3!important;grid-area:4 / 3!important}
+
+/* ③-b 슬림 썸네일(110×62) 안 KTV 민트 카드(2/2) 글자 크기 보정 — 잘림 없이 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-art{padding:5px 8px 6px!important;justify-content:flex-start!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-word{font-size:clamp(11px,3.2vw,12.5px)!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .mp862-won{font-size:clamp(22px,6.4vw,27px)!important;right:-1px!important}
+
+/* ⑥ 구분선 제거 — 영상 바·뉴스라인 아래 어떤 선·그림자·의사 요소도 남기지 않는다 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow::before,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow::after,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile::before,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile::after,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker::before,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker::after,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav::before,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav::after{
+  content:none!important;display:none!important;border:0!important;background:none!important;box-shadow:none!important;height:0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker{
+  border-top:0!important;border-bottom:0!important;outline:0!important;
+}
+</style>
+<script id="mp875-home-1an">
+/* 2026-12-27 (mp875): 홈 1안 배치 — #nav 를 #mp595QuickRow(영상 타일 바로 뒤)로 옮겨
+   CSS 그리드 3행(5대 메뉴)·4행(한플·행플·의견함)으로 배치한다. DOM 이동만 하며 클릭 핸들러·
+   영상/뉴스 로테이션·터치 일시정지·의견함 링크는 그대로다(이동 후 fitHome 한 번 재계산). */
+(()=>{
+'use strict';
+try{
+  const row=document.getElementById('mp595QuickRow'), nav=document.getElementById('nav');
+  if(!row||!nav) return;
+  const video=document.getElementById('mp814VideoTile');
+  if(nav.parentElement!==row){
+    if(video&&video.parentElement===row) video.after(nav); else row.appendChild(nav);
+  }
+  const refit=()=>{ if(typeof window.mp811FitHome==='function'){ try{ window.mp811FitHome(); }catch(e){} } };
+  refit();
+  requestAnimationFrame(refit);
+  setTimeout(refit,300);
+}catch(e){ console.error('mp875',e); }
 })();
 </script>
 </body></html>

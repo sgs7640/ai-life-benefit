@@ -9307,4 +9307,547 @@ try{
 })();
 </script>
 
+<style id="mp882-sub-toss-css">
+/* 2026-12-28 (mp882): 머플 '투자의 신+'·'쉬운 AI+' 서브 화면을 '모으다·불리다'(mp881-core-toss)와 같은 토스형으로 통일.
+   - 바탕 #F2F4F6 + 순백 둥근 카드(18px · 테두리·그림자·구분선 0)
+   - 각 행: [파스텔 아이콘 34px] | 제목 15px 800 + 부제목 12px #8B95A1 | [보기] (기존 클릭 핸들러·ID·aria 그대로)
+   - 맨 위 시돈시 말풍선(aside.mp540-guide) 자리 → 46px 흰 둥근 카드(14px) 3개 요약 티커(6초 순환)
+   - 투자의 신+: 아래 빈 공간에 '오늘의 거장 한 줄 원칙' 카드(#mp882Guru · window.mp617Mentors 22명 데이터)
+   - 쉬운 AI+ : 아래 빈 공간에 2×2 교육 미니 카드(#mp882Mini) → 바텀시트 설명(#mp882Sheet)
+   - 기존 브랜드 바·헤드·'자료 확인 2026.12.21' 뱃지·안내문·핸들러는 손대지 않는다. */
+
+/* ① 바탕: 두 패널의 흰 슬랩을 페이지 바탕과 같은 #F2F4F6으로 → 카드 사이에 바탕이 보이게. 헤드·브랜드 바의 흰 영역은 기존 흰 테두리(halo) 그대로 유지 */
+html body #panels > section#mp594Mentor:not([hidden]),
+html body #panels > section#mp622Easy:not([hidden]){
+  background:#F2F4F6!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#191F28!important;
+}
+
+/* ② 맨 위 1줄 요약 티커 — 기존 시돈시 말풍선(공유 aside.mp540-guide) 자리를 흰 둥근 카드(14px · 46px)로 */
+html body #panels > section#mp594Mentor#mp594Mentor > aside.mp540-guide,
+html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;
+  gap:0!important;width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+  margin:6px 0 0!important;padding:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:14px!important;background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
+  overflow:hidden!important;color:#191F28!important;
+}
+html body #panels > section#mp594Mentor#mp594Mentor > aside.mp540-guide[hidden],
+html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide[hidden]{display:none!important}
+html body #panels > section#mp594Mentor#mp594Mentor > aside.mp540-guide > :not(.mp882-tick),
+html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide > :not(.mp882-tick){display:none!important}
+.mp882-tick{display:none!important}
+html body #panels > section#mp594Mentor#mp594Mentor > aside.mp540-guide > .mp882-tick,
+html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide > .mp882-tick{
+  appearance:none;-webkit-appearance:none;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;
+  width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0 10px 0 9px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;text-align:left!important;
+  font:inherit!important;color:#191F28!important;cursor:pointer;-webkit-tap-highlight-color:transparent!important;
+}
+html body #panels > section#mp594Mentor#mp594Mentor > aside.mp540-guide > .mp882-tick:active,
+html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide > .mp882-tick:active{background:#F7F8FA!important}
+html body #panels > section#mp594Mentor#mp594Mentor > aside.mp540-guide > .mp882-tick:focus-visible,
+html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide > .mp882-tick:focus-visible{outline:2px solid #1E6B4F!important;outline-offset:-2px!important}
+.mp882-badge{
+  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;height:20px!important;padding:0 6px!important;border-radius:6px!important;
+  font-size:10.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;
+  background:var(--mp882-bbg,#E3F2EB)!important;color:var(--mp882-bc,#1E6B4F)!important;
+}
+.mp882-title{
+  flex:1 1 auto!important;min-width:0!important;display:block!important;
+  font-size:clamp(11.6px,3.2vw,12.6px)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.03em!important;
+  color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:left!important;
+}
+.mp882-count{
+  flex:0 0 auto!important;margin-left:1px!important;
+  font-size:10.5px!important;font-weight:750!important;line-height:1!important;color:#8B95A1!important;letter-spacing:0!important;
+}
+
+/* ③ 메뉴 카드 — 투자의 신+ 6행 · 쉬운 AI+ 4행 (순백 18px 카드 · 구분선 0 · 행 높이는 JS --mp882-row) */
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs:not([hidden]),
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs:not([hidden]){
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:var(--mp882-row,58px)!important;
+  gap:0!important;row-gap:0!important;column-gap:0!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  margin:8px 0 0!important;padding:0!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594],
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"]{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  align-content:center!important;align-items:center!important;justify-items:start!important;justify-content:stretch!important;
+  column-gap:12px!important;row-gap:1px!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:var(--mp882-row,58px)!important;min-height:var(--mp882-row,58px)!important;max-height:var(--mp882-row,58px)!important;
+  margin:0!important;padding:0 14px 0 16px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  border:0!important;border-top:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;
+  color:#191F28!important;font-size:15px!important;font-weight:800!important;letter-spacing:-.03em!important;line-height:1.22!important;
+  text-align:left!important;white-space:normal!important;overflow:hidden!important;-webkit-tap-highlight-color:transparent;
+}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594]:active,
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"]:active{background-color:#F7F8FA!important}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594][aria-pressed="true"]{background-color:#FBF8F0!important}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"][aria-pressed="true"]{background-color:#F3FAF6!important}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594]:focus-visible,
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"]:focus-visible{outline:2px solid #191F28!important;outline-offset:-2px!important}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594] > .mp814Ico{
+  grid-column:1!important;grid-row:1/3!important;align-self:center!important;justify-self:center!important;
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;
+  padding:7px!important;box-sizing:border-box!important;border-radius:11px!important;
+  background:#F4EFE3!important;color:#8C6F2E!important;
+}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"] > .mp814Ico{
+  grid-column:1!important;grid-row:1/3!important;align-self:center!important;justify-self:center!important;
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;
+  padding:7px!important;box-sizing:border-box!important;border-radius:11px!important;
+  background:#E3F2EB!important;color:#1E6B4F!important;
+}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594] > .mp814Ico svg,
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"] > .mp814Ico svg{
+  display:block!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.mp882-tt{
+  grid-column:2!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
+  display:block!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;
+  font-size:15px!important;line-height:1.22!important;font-weight:800!important;letter-spacing:-.03em!important;color:#191F28!important;
+  text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.mp882-sub{
+  grid-column:2!important;grid-row:2!important;justify-self:start!important;align-self:center!important;
+  display:block!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;
+  font-size:12px!important;line-height:1.25!important;font-weight:600!important;letter-spacing:-.015em!important;color:#8B95A1!important;
+  text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.mp882-go{
+  grid-column:3!important;grid-row:1/3!important;align-self:center!important;justify-self:end!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:30px!important;min-width:44px!important;padding:0 10px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:9px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:12px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594][aria-pressed="true"] > .mp882-tt{color:#6B5522!important}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"][aria-pressed="true"] > .mp882-tt{color:#14513C!important}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594][aria-pressed="true"] > .mp882-go{background:#8C6F2E!important;color:#FFFFFF!important}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"][aria-pressed="true"] > .mp882-go{background:#1E6B4F!important;color:#FFFFFF!important}
+html body #panels > section#mp594Mentor#mp594Mentor > #mp594Tabs > button[data-tab594]:active > .mp882-go,
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"]:active > .mp882-go{background:#E5E8EB!important;color:#191F28!important}
+
+/* ④ 투자의 신+ — 오늘의 거장 한 줄 원칙 카드 */
+#mp882Guru{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;margin:8px 0 0!important;padding:11px 13px 10px!important;
+  background:#FFFFFF!important;background-image:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+  color:#191F28!important;text-align:left!important;
+}
+#mp882Guru .mp882-guru-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+#mp882Guru .mp882-chip{
+  display:inline-flex!important;align-items:center!important;height:20px!important;padding:0 8px!important;border-radius:6px!important;
+  background:#F4EFE3!important;color:#8C6F2E!important;font-size:10.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;
+}
+#mp882Guru .mp882-guru-count{flex:none!important;font-size:10.5px!important;font-weight:750!important;line-height:1!important;color:#8B95A1!important;letter-spacing:0!important}
+#mp882Guru .mp882-guru-who{display:flex!important;align-items:baseline!important;gap:7px!important;margin:5px 0 0!important;min-width:0!important}
+#mp882Guru .mp882-guru-who strong{flex:none!important;font-size:15px!important;font-weight:800!important;letter-spacing:-.03em!important;line-height:1.22!important;color:#191F28!important;white-space:nowrap!important}
+#mp882Guru .mp882-guru-who small{flex:1 1 auto!important;min-width:0!important;font-size:12px!important;font-weight:600!important;letter-spacing:-.015em!important;line-height:1.25!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mp882Guru .mp882-guru-line{
+  margin:4px 0 0!important;padding:0!important;min-height:2.72em!important;
+  font-size:14px!important;line-height:1.36!important;font-weight:750!important;letter-spacing:-.025em!important;color:#191F28!important;word-break:keep-all!important;
+}
+#mp882Guru .mp882-guru-src{
+  margin:2px 0 0!important;padding:0!important;
+  font-size:10.5px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:-.01em!important;color:#8B95A1!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#mp882Guru .mp882-guru-btns{display:flex!important;gap:6px!important;margin-top:7px!important}
+#mp882Guru .mp882-guru-btn{
+  appearance:none;-webkit-appearance:none;flex:1 1 0!important;min-width:0!important;
+  height:30px!important;min-height:30px!important;margin:0!important;padding:0 6px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:9px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:11.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#mp882Guru .mp882-guru-btn.mp882-guru-primary{background:#F4EFE3!important;color:#8C6F2E!important}
+#mp882Guru .mp882-guru-btn:active{opacity:.72}
+#mp882Guru .mp882-guru-btn:focus-visible{outline:2px solid #191F28!important;outline-offset:1px!important}
+
+/* ⑤ 쉬운 AI+ — 2×2 교육 미니 카드 */
+#mp882Mini{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+  width:100%!important;min-width:0!important;margin:8px 0 0!important;padding:0!important;box-sizing:border-box!important;
+}
+#mp882Mini .mp882-mini{
+  appearance:none;-webkit-appearance:none;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;
+  min-width:0!important;width:100%!important;height:auto!important;margin:0!important;padding:9px 10px 10px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#mp882Mini .mp882-mini:active{background:#F7F8FA!important}
+#mp882Mini .mp882-mini:focus-visible{outline:2px solid #191F28!important;outline-offset:-2px!important}
+#mp882Mini .mp882-mini-thumb{
+  display:block!important;width:100%!important;height:40px!important;border-radius:11px!important;overflow:hidden!important;box-sizing:border-box!important;
+  background:linear-gradient(135deg,#E7F6EF 0%,#F3FAF6 100%)!important;
+}
+#mp882Mini .mp882-mini-thumb svg{display:block!important;width:100%!important;height:100%!important}
+#mp882Mini .mp882-mini-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:3px!important;margin:7px 0 0!important;min-width:0!important}
+#mp882Mini .mp882-mini-tt{
+  flex:1 1 auto!important;min-width:0!important;display:block!important;
+  font-size:13.5px!important;line-height:1.22!important;font-weight:800!important;letter-spacing:-.035em!important;color:#191F28!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:left!important;
+}
+#mp882Mini .mp882-mini-chev{flex:none!important;font-size:13px!important;font-weight:800!important;color:#9AA3AE!important;line-height:1!important}
+#mp882Mini .mp882-mini-sub{
+  display:block!important;margin:1px 0 0!important;
+  font-size:11px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:-.02em!important;color:#8B95A1!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:left!important;
+}
+
+/* ⑥ 토스형 바텀시트 (교육 미니 카드 설명) */
+#mp882Sheet{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}
+#mp882Sheet[hidden]{display:none!important}
+#mp882Sheet .mp882-back{position:absolute;inset:0;background:rgba(25,31,40,.45)}
+#mp882Sheet .mp882-panel{
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:480px;max-height:88dvh;box-sizing:border-box;
+  background:#FFFFFF;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);overflow:hidden;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+#mp882Sheet .mp882-shead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 6px}
+#mp882Sheet .mp882-stitle{min-width:0}
+#mp882Sheet h2{margin:0!important;padding:0!important;font-size:18px!important;font-weight:800!important;letter-spacing:-.03em!important;line-height:1.25!important;color:#191F28!important}
+#mp882SheetSub{margin:3px 0 0!important;padding:0!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:-.02em!important;line-height:1.35!important;color:#8B95A1!important}
+#mp882Sheet .mp882-sclose{
+  flex:0 0 auto;width:32px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#F2F4F6!important;color:#4E5968!important;
+  font-size:13px!important;font-weight:800!important;line-height:1!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#mp882Sheet .mp882-sbody{padding:4px 16px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#mp882Sheet .mp882-slead{margin:6px 0 0!important;padding:0!important;font-size:13.5px!important;line-height:1.5!important;font-weight:650!important;letter-spacing:-.02em!important;color:#4E5968!important;word-break:keep-all!important}
+#mp882Sheet .mp882-slead b{color:#191F28!important;font-weight:800!important}
+#mp882Sheet .mp882-list{list-style:none!important;margin:12px 0 0!important;padding:0!important;display:grid!important;gap:8px!important}
+#mp882Sheet .mp882-list li{display:flex!important;flex-direction:column!important;gap:3px!important;margin:0!important;padding:11px 12px!important;border-radius:14px!important;background:#F2F4F6!important}
+#mp882Sheet .mp882-list li b{font-size:13.5px!important;font-weight:800!important;letter-spacing:-.025em!important;color:#191F28!important;line-height:1.3!important}
+#mp882Sheet .mp882-list li span{font-size:12.5px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:-.02em!important;color:#4E5968!important;word-break:keep-all!important}
+#mp882Sheet .mp882-callout{
+  margin:12px 0 0!important;padding:10px 12px!important;border-radius:12px!important;background:#E3F2EB!important;color:#14513C!important;
+  font-size:12.5px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.02em!important;word-break:keep-all!important;
+}
+#mp882Sheet .mp882-edu{margin:14px 0 0!important;padding:0!important;font-size:11px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:-.02em!important;color:#8B95A1!important;word-break:keep-all!important}
+
+/* ⑦ 기존 탭 내용(패널)도 순백 18px 카드로 — 상단 구분선(::before)은 숨김 */
+html body #panels > section#mp594Mentor#mp594Mentor > .mp594pane:not([hidden]),
+html body #panels > section#mp622Easy#mp622Easy > .mp622-pane:not([hidden]){
+  position:relative!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;margin:8px 0 0!important;padding:12px!important;
+  background:#FFFFFF!important;background-image:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body #panels > section#mp594Mentor#mp594Mentor > .mp594pane::before,
+html body #panels > section#mp622Easy#mp622Easy > .mp622-pane::before{content:none!important;display:none!important}
+html body #panels > section#mp594Mentor#mp594Mentor > .mp594pane > :first-child,
+html body #panels > section#mp622Easy#mp622Easy > .mp622-pane > :first-child{margin-top:0!important}
+</style>
+
+<script id="mp882-sub-toss-js">
+/* 2026-12-28 (mp882): '투자의 신+'·'쉬운 AI+' 서브 토스형 개편 JS —
+   ① 공유 시돈시 말풍선(aside.mp540-guide) 안에 3개 요약 티커(6초 순환 · 클릭 순환 · 터치 일시정지)를 넣어 화면별 문구·포인트 색으로 교체
+   ② 메뉴 버튼(6행·4행)에 제목(.mp882-tt)·부제목(.mp882-sub)·[보기](.mp882-go)를 감싸 넣는다 — 클릭 핸들러·ID·aria-pressed 그대로
+   ③ 투자의 신+: '오늘의 거장 한 줄 원칙' 카드(#mp882Guru) — window.mp617Mentors 22명 데이터(m[13] 투자 규율)만 읽어 표시
+      [다른 거장 보기 ›] 순환 · [전체 22명 보기 ›] 기존 '투자 거장에게 배우다' 목록으로 이동
+   ④ 쉬운 AI+ : 2×2 교육 미니 카드(#mp882Mini) → 바텀시트(#mp882Sheet) 설명 + 교육 고지
+   ⑤ --mp882-row 자동 계산: 메뉴 카드 + 아래 카드가 페이지 이동 바(#mp819MainPager) 위에 들어오도록 맞춘다. */
+(()=>{
+'use strict';
+try{
+  const $=id=>document.getElementById(id);
+  const body=document.body;
+  const bottom=document.querySelector('.bottom');
+  const MENTOR=$('mp594Mentor'), EASY=$('mp622Easy');
+  if(!MENTOR||!EASY) return;
+  const GUIDE_LABEL='시돈시 경제 길잡이';
+
+  function vis(e){ return !!(e && !e.hidden && e.offsetParent!==null); }
+  function screen(){
+    if(!body.classList.contains('detail-page')) return '';
+    if(vis(MENTOR)) return 'mentor';
+    if(vis(EASY)) return 'easy';
+    return '';
+  }
+  function guideIn(host){ return host?host.querySelector(':scope > aside.mp540-guide'):null; }
+
+  /* ── ① 1줄 요약 티커 (6초 · 3개 순환 · 클릭 순환 · 터치 일시정지) ── */
+  const TICKS={
+    mentor:{label:'투자의 신+ 1줄 요약', bg:'#F4EFE3', fg:'#8C6F2E', items:[
+      {b:'원칙', t:'수익률보다 잃지 않는 위험 관리가 먼저'},
+      {b:'습관', t:'내 성향(DNA)에 맞는 비중을 정하고 흔들리지 않기'},
+      {b:'시간', t:'한 번의 선택보다 원칙을 지킨 기간이 결과를 만든다'}
+    ]},
+    easy:{label:'쉬운 AI+ 1줄 요약', bg:'#E3F2EB', fg:'#1E6B4F', items:[
+      {b:'확인', t:'공시 성과는 과거 기록이며 실제 계좌와 다를 수 있음'},
+      {b:'비용', t:'같은 지수라도 총보수·거래비용 차이를 먼저 비교'},
+      {b:'원칙', t:'AI는 요약·비교 보조 도구, 최종 결정은 본인 책임'}
+    ]}
+  };
+  let tick=null, tickMode='', tickI=0, tickPaused=false, tickHost=null;
+  function makeTick(){
+    tick=document.createElement('button');
+    tick.type='button'; tick.className='mp882-tick';
+    tick.innerHTML='<span class="mp882-badge"></span><span class="mp882-title"></span><span class="mp882-count"></span>';
+    tick.addEventListener('click',()=>{ const m=screen(); if(!m) return; tickI=(tickI+1)%TICKS[m].items.length; paintTick(m); armTick(); });
+    tick.addEventListener('pointerdown',()=>{ tickPaused=true; });
+    ['pointerup','pointercancel','pointerleave','touchend','touchcancel','blur'].forEach(ev=>tick.addEventListener(ev,()=>{ if(tickPaused){ tickPaused=false; armTick(); } }));
+  }
+  function paintTick(m){
+    if(!tick||!m) return;
+    const cfg=TICKS[m], n=cfg.items.length, it=cfg.items[tickI % n], pos=(tickI % n)+1;
+    const badge=tick.querySelector('.mp882-badge'), title=tick.querySelector('.mp882-title'), count=tick.querySelector('.mp882-count');
+    if(!badge||!title||!count) return;
+    badge.textContent=it.b; badge.style.setProperty('--mp882-bbg', cfg.bg); badge.style.setProperty('--mp882-bc', cfg.fg);
+    title.textContent=it.t; count.textContent=pos+'/'+n;
+    tick.dataset.mode=m;
+    tick.setAttribute('aria-label', it.b+' · '+it.t+' ('+pos+'/'+n+') · 누르면 다음 요약');
+  }
+  function syncTick(m){
+    if(m){
+      const host=guideIn(m==='mentor'?MENTOR:EASY);
+      if(!host) return;
+      if(!tick) makeTick();
+      if(tick.parentNode!==host) host.append(tick);
+      if(tickMode!==m){ tickMode=m; tickI=0; paintTick(m); armTick(); }
+      if(host.getAttribute('aria-label')!==TICKS[m].label) host.setAttribute('aria-label', TICKS[m].label);
+      tickHost=host;
+    } else if(tick && tick.parentNode){
+      const h=tick.parentNode; tick.remove();
+      if(h.getAttribute('aria-label')!==GUIDE_LABEL) h.setAttribute('aria-label', GUIDE_LABEL);
+      tickMode=''; tickHost=null;
+    }
+  }
+  let rotTimer=0;
+  function armTick(){
+    if(rotTimer) clearTimeout(rotTimer);
+    rotTimer=setTimeout(()=>{
+      rotTimer=0;
+      if(!tickPaused&&tick){
+        const m=screen();
+        if(m&&tickHost&&tickHost.isConnected&&vis(tickHost)){ tickI=(tickI+1)%TICKS[m].items.length; paintTick(m); }
+      }
+      armTick();
+    },6000);
+  }
+
+  /* ── ② 메뉴 행 장식: 제목·부제목·[보기] (기존 클릭 핸들러는 버튼에 그대로) ── */
+  const MENTOR_SUB={learn:'22명 거장의 철학·위험 참고자료', dna:'6문항 간편 자가점검', mentor:'DNA 기반 추천 학습 멘토', mix:'최대 3가지 철학·비중 설정', analysis:'투자 관점별 AI 분석 요청문', portfolio:'AI 분석 결과·자산배분 구성'};
+  const EASY_SUB={services:'공시 시험운용 성과 비교', follow:'AI 활용 실제 상품·구성종목', experiment:'AI 성과를 활용하는 방법', long:'계좌별 AI 투자방법·세제 확인'};
+  function wrapRow(b, sub){
+    if(b.querySelector(':scope > .mp882-tt')) return;
+    let text='';
+    for(const n of [...b.childNodes]){ if(n.nodeType===3){ text+=n.textContent; n.remove(); } }
+    text=text.replace(/\s+/g,' ').trim();
+    if(!text) return;
+    const tt=document.createElement('strong'); tt.className='mp882-tt'; tt.textContent=text;
+    const sm=document.createElement('small'); sm.className='mp882-sub'; sm.textContent=sub;
+    const go=document.createElement('span'); go.className='mp882-go'; go.textContent='보기'; go.setAttribute('aria-hidden','true');
+    b.append(tt,sm,go);
+  }
+  function decorate(){
+    const mt=$('mp594Tabs');
+    if(mt) for(const b of mt.children){ const k=b.dataset&&b.dataset.tab594; if(k&&MENTOR_SUB[k]) wrapRow(b, MENTOR_SUB[k]); }
+    const et=$('mp622Tabs');
+    if(et) for(const b of et.children){ const k=(b.id||'').replace('mp622Tab',''); if(k&&EASY_SUB[k]) wrapRow(b, EASY_SUB[k]); }
+  }
+
+  /* ── ③ 투자의 신+: 오늘의 거장 한 줄 원칙 (기존 22명 거장 데이터만 사용) ── */
+  let guruIdx=-1, guruData=null;
+  function dayIndex(len){ const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%len; }
+  function buildGuru(){
+    if($('mp882Guru')) return;
+    const tabs=$('mp594Tabs');
+    const data=window.mp617Mentors;
+    if(!tabs||!Array.isArray(data)||!data.length) return;
+    guruData=data;
+    const card=document.createElement('section');
+    card.id='mp882Guru'; card.className='mp882-guru';
+    card.innerHTML='<div class="mp882-guru-head"><span class="mp882-chip">오늘의 거장 한 줄 원칙</span><span class="mp882-guru-count" id="mp882GuruCount"></span></div>'+
+      '<div class="mp882-guru-who"><strong id="mp882GuruName"></strong><small id="mp882GuruStyle"></small></div>'+
+      '<p class="mp882-guru-line" id="mp882GuruLine"></p>'+
+      '<p class="mp882-guru-src" id="mp882GuruSrc"></p>'+
+      '<div class="mp882-guru-btns"><button type="button" class="mp882-guru-btn mp882-guru-primary" id="mp882GuruNext">다른 거장 보기 ›</button>'+
+      '<button type="button" class="mp882-guru-btn" id="mp882GuruAll">전체 '+data.length+'명 보기 ›</button></div>';
+    tabs.after(card);
+    guruIdx=dayIndex(data.length);
+    $('mp882GuruNext').addEventListener('click',()=>{ if(!guruData) return; guruIdx=(guruIdx+1)%guruData.length; paintGuru(); });
+    $('mp882GuruAll').addEventListener('click',()=>{
+      const lb=document.querySelector('#mp594Tabs button[data-tab594="learn"]');
+      if(lb) lb.click();
+      const list=document.getElementById('mp594List'); if(list) list.click();
+      const pane=$('mp594learn');
+      if(pane&&pane.scrollIntoView) setTimeout(()=>pane.scrollIntoView({behavior:'smooth',block:'start'}),80);
+    });
+    paintGuru();
+  }
+  function paintGuru(){
+    if(!guruData||guruIdx<0) return;
+    const i=guruIdx%guruData.length, m=guruData[i]; if(!m) return;
+    $('mp882GuruCount').textContent=(i+1)+' / '+guruData.length;
+    $('mp882GuruName').textContent=m[1]||'';
+    $('mp882GuruStyle').textContent=m[3]||'';
+    $('mp882GuruLine').textContent=m[13]||'';
+    $('mp882GuruSrc').textContent=m[10]?('출처 · '+m[10]):'';
+    const card=$('mp882Guru'); if(card) card.setAttribute('aria-label','오늘의 거장 한 줄 원칙 · '+(m[1]||'')+' · '+(m[13]||''));
+  }
+
+  /* ── ④ 쉬운 AI+: 2×2 교육 미니 카드 + 바텀시트 ── */
+  const SVG_THUMB={
+    perf:'<svg viewBox="0 0 140 40" aria-hidden="true"><rect x="8" y="24" width="13" height="12" rx="3" fill="#A9DAC4"/><rect x="25" y="18" width="13" height="18" rx="3" fill="#6FC6A3"/><rect x="42" y="11" width="13" height="25" rx="3" fill="#1E6B4F"/><path d="M63 28 L82 21 L99 24 L124 9" fill="none" stroke="#1E6B4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="9" r="3.2" fill="#1E6B4F"/><rect x="8" y="5" width="30" height="13" rx="6.5" fill="#1E6B4F"/><text x="23" y="14.4" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">공시</text></svg>',
+    tax:'<svg viewBox="0 0 140 40" aria-hidden="true"><path d="M21 4 L36 9 V20 C36 28.5 29 33.5 21 36 C13 33.5 6 28.5 6 20 V9 Z" fill="#BFE6D2"/><path d="M14.5 19.5 l4.6 4.8 L27.5 15" fill="none" stroke="#1E6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="4" width="42" height="15" rx="7.5" fill="#1E6B4F"/><text x="67" y="14.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">ISA</text><rect x="46" y="22" width="42" height="15" rx="7.5" fill="#E3F2EB"/><text x="67" y="32.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E6B4F">IRP</text><rect x="96" y="7" width="36" height="12" rx="6" fill="#BFE6D2"/><rect x="96" y="22" width="36" height="12" rx="6" fill="#6FC6A3"/><rect x="102" y="11.5" width="24" height="3" rx="1.5" fill="#FFFFFF"/><rect x="102" y="26.5" width="16" height="3" rx="1.5" fill="#FFFFFF"/></svg>',
+    etf:'<svg viewBox="0 0 140 40" aria-hidden="true"><rect x="8" y="6" width="46" height="28" rx="9" fill="#E3F2EB"/><text x="31" y="24.3" text-anchor="middle" font-size="10" font-weight="800" fill="#1E6B4F">보수</text><path d="M60 20 H78 M72 14 L78 20 L72 26" fill="none" stroke="#1E6B4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="86" y="6" width="46" height="28" rx="9" fill="#1E6B4F"/><text x="109" y="24.6" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">괴리율</text></svg>',
+    rule:'<svg viewBox="0 0 140 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#BFE6D2"/><text x="20" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#1E6B4F">1</text><path d="M36 20 H50" stroke="#9CCFB8" stroke-width="2" stroke-linecap="round"/><circle cx="70" cy="20" r="12" fill="#6FC6A3"/><text x="70" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#0F4A38">2</text><path d="M86 20 H100" stroke="#9CCFB8" stroke-width="2" stroke-linecap="round"/><circle cx="120" cy="20" r="12" fill="#1E6B4F"/><text x="120" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">3</text></svg>'
+  };
+  const MINI=[
+    {k:'perf', t:'AI 운용성과 읽는 법', s:'기간·수수료·위험등급', sheetSub:'공시 기간·수수료·위험등급 확인 체크리스트',
+     body:'<p class="mp882-slead">공시 성과를 볼 때는 숫자보다 <b>기준과 조건</b>을 먼저 확인합니다.</p>'+
+      '<ol class="mp882-list">'+
+      '<li><b>공시 기간·기준일</b><span>1개월·3개월·6개월·1년·3년 중 어느 기간의 값인지, 기준일이 언제인지 확인합니다.</span></li>'+
+      '<li><b>시험운용 성과인지</b><span>코스콤 로보어드바이저 테스트베드 공시는 시험운용 성과이며, 실제 고객 계좌 수익률과 다를 수 있습니다.</span></li>'+
+      '<li><b>수수료·비용 반영 여부</b><span>운용·자문·판매 보수와 기타 거래비용이 성과에 반영됐는지 확인합니다.</span></li>'+
+      '<li><b>위험등급·최대낙폭(MDD)</b><span>같은 기간의 위험등급, 최대낙폭, 비교지수를 함께 비교합니다.</span></li>'+
+      '<li><b>비교 조건 맞추기</b><span>투자 유형·위험·기간이 같은 전략끼리 비교합니다.</span></li>'+
+      '</ol>'+
+      '<p class="mp882-edu">교육·참고용이며 특정 종목 추천이나 투자 자문이 아닙니다. 공시 성과는 과거 기록이며 실제 계좌·미래 수익을 보장하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>'},
+    {k:'tax', t:'ISA·IRP 절세 구조', s:'비과세·세액공제 개념', sheetSub:'비과세·세액공제 개념 요약',
+     body:'<p class="mp882-slead">계좌마다 <b>혜택의 방식</b>이 다릅니다. 개념과 주의점만 먼저 정리합니다.</p>'+
+      '<ol class="mp882-list">'+
+      '<li><b>ISA</b><span>여러 금융상품을 한 계좌에 담는 절세 계좌입니다. 이익 중 일정 한도까지 비과세, 초과분은 낮은 세율로 분리과세하는 구조입니다.</span></li>'+
+      '<li><b>IRP · 퇴직연금</b><span>퇴직금이나 여유자금을 넣어 운용하는 연금계좌입니다. 납입액 일부는 세액공제 대상이 될 수 있고, 인출·운용 조건이 따로 있습니다.</span></li>'+
+      '<li><b>연금저축</b><span>납입액 세액공제와 과세이연 구조입니다. 연금 수령 요건과 중도인출 제한을 확인합니다.</span></li>'+
+      '<li><b>함께 확인할 것</b><span>비과세·세액공제 한도, 가입·납입 조건, 중도해지 시 불이익은 소득·가입 시점·제도 변경에 따라 달라집니다.</span></li>'+
+      '</ol>'+
+      '<p class="mp882-callout">연간 한도·조건은 최신 국세청/금융사 기준 확인</p>'+
+      '<p class="mp882-edu">교육·참고용이며 세무 자문이 아닙니다. 계좌 유형·소득·가입 시점에 따라 세제 혜택이 달라질 수 있습니다.</p>'},
+    {k:'etf', t:'ETF 보수·괴리율', s:'기타비용·거래량 체크', sheetSub:'총보수 외 기타비용·거래량 체크 포인트',
+     body:'<p class="mp882-slead">같은 지수를 따라가도 <b>실제 비용과 거래 조건</b>은 다를 수 있습니다.</p>'+
+      '<ol class="mp882-list">'+
+      '<li><b>총보수(TRE)</b><span>운용사가 공시하는 기본 보수입니다. 여기에 기타비용이 더해질 수 있어 총비용으로 비교합니다.</span></li>'+
+      '<li><b>기타비용·추적오차</b><span>지수 사용료·거래비용 등 총보수 외 비용이 있는지, 지수와 수익률 차이(추적오차)가 큰지 확인합니다.</span></li>'+
+      '<li><b>괴리율</b><span>시장가격이 기준가격(NAV)과 얼마나 다른지를 보여 주는 값입니다. 거래량이 적거나 변동성이 클 때 커질 수 있습니다.</span></li>'+
+      '<li><b>거래량·호가</b><span>거래가 적으면 원하는 가격에 사고팔기 어려울 수 있습니다. 매매수수료·세금은 계좌 유형별로 함께 확인합니다.</span></li>'+
+      '</ol>'+
+      '<p class="mp882-edu">교육·참고용이며 특정 종목 추천이나 투자 자문이 아닙니다. 상품별 보수·구성은 운용사·증권사 공식 자료에서 확인하세요. 투자 판단과 책임은 본인에게 있습니다.</p>'},
+    {k:'rule', t:'AI 활용 3원칙', s:'검증·분산·본인 책임', sheetSub:'사실 검증 · 분산 참고 · 최종 판단은 본인',
+     body:'<p class="mp882-slead">AI 답변은 <b>요약·비교를 돕는 참고 자료</b>로만 사용합니다.</p>'+
+      '<ol class="mp882-list">'+
+      '<li><b>① 사실 검증</b><span>AI가 제시한 수치·날짜·출처는 공식 공시나 운용사·금융사 자료에서 다시 확인합니다.</span></li>'+
+      '<li><b>② 분산 참고</b><span>AI가 제안한 결과는 여러 대안 중 하나로 보고, 자산과 시간을 나누는 관점에서 참고합니다.</span></li>'+
+      '<li><b>③ 최종 판단은 본인 책임</b><span>손실·비용·유동성 위험을 직접 확인한 뒤 결정합니다.</span></li>'+
+      '</ol>'+
+      '<p class="mp882-edu">교육·참고용이며 특정 종목 추천이나 투자 자문이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>'}
+  ];
+  function buildMini(){
+    if($('mp882Mini')) return;
+    const tabs=$('mp622Tabs'); if(!tabs) return;
+    const host=document.createElement('div'); host.id='mp882Mini'; host.setAttribute('aria-label','쉬운 AI+ 교육 카드');
+    for(const it of MINI){
+      const b=document.createElement('button'); b.type='button'; b.className='mp882-mini'; b.dataset.mini=it.k;
+      b.innerHTML='<span class="mp882-mini-thumb">'+(SVG_THUMB[it.k]||'')+'</span>'+
+        '<span class="mp882-mini-row"><span class="mp882-mini-tt">'+it.t+'</span><span class="mp882-mini-chev" aria-hidden="true">›</span></span>'+
+        '<span class="mp882-mini-sub">'+it.s+'</span>';
+      host.append(b);
+    }
+    tabs.after(host);
+    host.addEventListener('click', e=>{ const b=e.target.closest('button[data-mini]'); if(!b) return; openSheet(b.dataset.mini); });
+  }
+  let sheet=null;
+  function ensureSheet(){
+    if(sheet) return sheet;
+    sheet=document.createElement('div'); sheet.id='mp882Sheet'; sheet.hidden=true;
+    sheet.innerHTML='<div class="mp882-back" data-close="1"></div><div class="mp882-panel" role="dialog" aria-modal="true" aria-labelledby="mp882SheetTitle">'+
+      '<div class="mp882-shead"><div class="mp882-stitle"><h2 id="mp882SheetTitle"></h2><p id="mp882SheetSub"></p></div>'+
+      '<button type="button" class="mp882-sclose" id="mp882SheetClose" aria-label="닫기">✕</button></div>'+
+      '<div class="mp882-sbody" id="mp882SheetBody"></div></div>';
+    document.body.append(sheet);
+    sheet.addEventListener('click', e=>{
+      if(e.target&&e.target.dataset&&e.target.dataset.close) closeSheet();
+      if(e.target&&e.target.id==='mp882SheetClose') closeSheet();
+    });
+    return sheet;
+  }
+  function openSheet(k){
+    const it=MINI.find(x=>x.k===k); if(!it) return;
+    const sh=ensureSheet();
+    $('mp882SheetTitle').textContent=it.t; $('mp882SheetSub').textContent=it.sheetSub; $('mp882SheetBody').innerHTML=it.body;
+    sh.hidden=false; document.documentElement.style.overflow='hidden'; $('mp882SheetBody').scrollTop=0;
+  }
+  function closeSheet(){ if(!sheet||sheet.hidden) return; sheet.hidden=true; document.documentElement.style.overflow=''; }
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'&&sheet&&!sheet.hidden) closeSheet(); });
+
+  /* ── 탭 클릭 시 기존 내용(패널)으로 스크롤 — 투자의 신+의 기존 동작과 같은 흐름 ── */
+  function hookTabs(){
+    const mt=$('mp594Tabs');
+    if(mt&&!mt.dataset.mp882h){ mt.dataset.mp882h='1';
+      mt.addEventListener('click', e=>{ const b=e.target.closest('button[data-tab594]'); if(!b) return; const k=b.dataset.tab594;
+        requestAnimationFrame(()=>{ const p=$('mp594'+k); if(p&&!p.hidden&&p.scrollIntoView) p.scrollIntoView({behavior:'smooth',block:'start'}); }); });
+    }
+    const et=$('mp622Tabs');
+    if(et&&!et.dataset.mp882h){ et.dataset.mp882h='1';
+      et.addEventListener('click', e=>{ const b=e.target.closest('button[id^="mp622Tab"]'); if(!b) return; const k=b.id.replace('mp622Tab','');
+        requestAnimationFrame(()=>{ const p=$('mp622'+k); if(p&&!p.hidden&&p.scrollIntoView) p.scrollIntoView({behavior:'smooth',block:'start'}); }); });
+    }
+  }
+
+  /* ── ⑤ 행 높이: 메뉴 카드 + 아래 카드가 페이지 이동 바 위에 들어오게 ── */
+  function pagerTop(){
+    const p=$('mp819MainPager');
+    if(p&&!p.hidden){ const r=p.getBoundingClientRect(); if(r.height>0) return r.top; }
+    if(bottom){ const r=bottom.getBoundingClientRect(); if(r.height>0) return r.top; }
+    return window.innerHeight-74;
+  }
+  function layout(){
+    const m=screen(); if(!m) return;
+    const tabs=m==='mentor'?$('mp594Tabs'):$('mp622Tabs'); if(!tabs) return;
+    const tr=tabs.getBoundingClientRect(); if(!tr.width) return;
+    const tabsDoc=tr.top+window.scrollY;
+    const lowerEl=m==='mentor'?$('mp882Guru'):$('mp882Mini');
+    const lower=lowerEl?lowerEl.getBoundingClientRect().height:0;
+    const n=tabs.children.length||(m==='mentor'?6:4);
+    if(!n) return;
+    const avail=pagerTop()-8-tabsDoc-(lower>0?(8+lower):0);
+    let row=Math.floor(avail/n);
+    row=Math.max(50, Math.min(66, row));
+    const val=row+'px';
+    if(tabs.style.getPropertyValue('--mp882-row')!==val) tabs.style.setProperty('--mp882-row', val);
+  }
+
+  let raf=0;
+  function schedule(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; sync(); }); }
+  function sync(){
+    const m=screen();
+    if(m){
+      decorate();
+      if(m==='mentor') buildGuru(); else buildMini();
+      hookTabs();
+    }
+    syncTick(m);
+    layout();
+  }
+  if(typeof MutationObserver!=='undefined'){
+    const mo=new MutationObserver(schedule);
+    mo.observe(body,{attributes:true,attributeFilter:['class']});
+    mo.observe(MENTOR,{attributes:true,attributeFilter:['hidden','class']});
+    mo.observe(EASY,{attributes:true,attributeFilter:['hidden','class']});
+    const panels=$('panels'); if(panels) mo.observe(panels,{childList:true,attributes:true,attributeFilter:['hidden']});
+  }
+  window.addEventListener('resize', schedule, {passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(schedule).catch(()=>{});
+  setInterval(()=>{ try{ sync(); }catch(e){} }, 700);
+  sync(); requestAnimationFrame(sync); setTimeout(sync,120); setTimeout(sync,500); setTimeout(sync,1200);
+  window.mp882OpenSheet=openSheet; window.mp882CloseSheet=closeSheet;
+}catch(e){ console.error('mp882',e); }
+})();
+</script>
+
 </body></html>

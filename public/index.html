@@ -9110,9 +9110,9 @@ try{
   };
   const THEMES=[
     {id:'compound', tone:'#6E5EB0', title:'복리마법', sub:'시간이 만드는 자산의 기적', bg:'linear-gradient(135deg,#F1EEFF 0%,#E9F6F0 100%)', svg:SVG.compound, video:true},
-    {id:'rule72', tone:'#0E7B5A', title:'72의 법칙', sub:'내 돈 2배 되는 해', bg:'linear-gradient(135deg,#E7F6EF 0%,#F3FAF6 100%)', svg:SVG.rule72},
-    {id:'loss', tone:'#C2711A', title:'손실·회복의 마법', sub:'−50%면 +100%가 필요', bg:'linear-gradient(135deg,#FDF3E4 0%,#FFF9F0 100%)', svg:SVG.loss},
-    {id:'real', tone:'#2F6FB0', title:'진짜 수익률', sub:'물가·세금 뺀 실질 가치', bg:'linear-gradient(135deg,#EAF3FB 0%,#F4F9FD 100%)', svg:SVG.real}
+    {id:'rule72', tone:'#0E7B5A', title:'72의 법칙', sub:'내 돈 2배 되는 해', bg:'linear-gradient(135deg,#E7F6EF 0%,#F3FAF6 100%)', svg:SVG.rule72, video:true},
+    {id:'loss', tone:'#C2711A', title:'손실·회복의 마법', sub:'−50%면 +100%가 필요', bg:'linear-gradient(135deg,#FDF3E4 0%,#FFF9F0 100%)', svg:SVG.loss, video:true},
+    {id:'real', tone:'#2F6FB0', title:'진짜 수익률', sub:'물가·세금 뺀 실질 가치', bg:'linear-gradient(135deg,#EAF3FB 0%,#F4F9FD 100%)', svg:SVG.real, video:true}
   ];
   let themesHost=null;
   function buildThemes(){
@@ -9131,7 +9131,7 @@ try{
     themesHost.addEventListener('click', e=>{
       const b=e.target.closest('button[data-act]'); if(!b) return;
       const card=b.closest('.mp881-card'); const id=card&&card.dataset.theme;
-      if(b.dataset.act==='try') openTheme(id); else if(b.dataset.act==='video') openSheet('video');
+      if(b.dataset.act==='try') openTheme(id); else if(b.dataset.act==='video') openSheet('video', id);
     });
     coreSub.after(themesHost);
     schedule();
@@ -9167,12 +9167,12 @@ try{
     });
     return sheet;
   }
-  function openSheet(kind){
+  function openSheet(kind, theme){
     const sh=ensureSheet(); const bd=$('mp881SheetBody'), tt=$('mp881SheetTitle'), sb=$('mp881SheetSub');
     if(kind==='rule72'){ tt.textContent='72의 법칙'; sb.textContent='내 돈이 2배가 되기까지 걸리는 해'; bd.innerHTML=HTML72; init72(); }
     else if(kind==='loss'){ tt.textContent='손실·회복의 마법'; sb.textContent='하락 뒤 본전까지 얼마나 올라야 할까'; bd.innerHTML=HTMLLOSS; initLoss(); }
     else if(kind==='real'){ tt.textContent='진짜 수익률'; sb.textContent='세금과 물가를 뺀 내 돈의 실제 가치'; bd.innerHTML=HTMLREAL; initReal(); }
-    else if(kind==='video'){ tt.textContent='복리마법 설명영상'; sb.textContent='복리를 쉽게 이해할 수 있는 영상 안내'; bd.innerHTML=HTMLVIDEO; }
+    else if(kind==='video'){ const t=THEMES.find(x=>x.id===theme)||THEMES[0]; tt.textContent=t.title+' 설명영상'; sb.textContent='누르면 유튜브가 새 창으로 열립니다'; bd.innerHTML=videoHTML(t.id); }
     sh.hidden=false; document.documentElement.style.overflow='hidden';
     bd.scrollTop=0;
   }
@@ -9278,15 +9278,18 @@ try{
     R.addEventListener('input', paint); T.addEventListener('input', paint); I.addEventListener('input', paint); paint();
   }
 
-  /* 설명영상 안내 (복리 전용 영상이 없어 검증된 앱 연결 영상 + 유튜브 검색으로 정직하게 안내) */
-  const VIDEO_URL='https://www.youtube.com/watch?v=Ii7uH8z_YZg'; /* public/moneytalk.json KTV 국민방송 「분배금, 진짜 공짜일까?」 */
-  const SEARCH_URL='https://www.youtube.com/results?search_query='+encodeURIComponent('복리 72의 법칙 계산 설명');
-  const HTMLVIDEO='<div class="mp881-calc" style="--tone:#6E5EB0">'+
-    '<p class="mp881-vlead">복리마법 전용 설명 영상은 아직 없어서, 앱에 이미 연결된 검증된 교육 영상과 유튜브 검색으로 안내합니다.</p>'+
-    '<a class="mp881-vrow" href="'+VIDEO_URL+'" target="_blank" rel="noopener noreferrer"><span class="mp881-vtag">KTV 국민방송 · 2:06</span>'+
-    '<strong>분배금, 진짜 공짜일까?</strong><small>배당·분배금이 내 자산에서 나오는 원리 — 복리와 함께 알아두면 좋은 공식 방송 영상</small></a>'+
-    '<a class="mp881-vrow" href="'+SEARCH_URL+'" target="_blank" rel="noopener noreferrer"><span class="mp881-vtag">유튜브 검색</span>'+
-    '<strong>복리 · 72의 법칙 설명 영상 찾아보기</strong><small>유튜브에서 「복리 72의 법칙 계산 설명」 검색 결과를 새 창으로 엽니다</small></a>'+
+  /* 설명영상: 외부 링크만 사용(임베드 없음). [출처·길이, 제목, URL] */
+  const YT='https://www.youtube.com/watch?v=';
+  const VIDEOS={
+    compound:[['BNK경남은행 · 0:36','복리 투자 무조건 해야하는 이유',YT+'IOMCX0pVxd8']],
+    rule72:[['투자공식 · 12:25','같은 공식이 돈을 2배로, 반토막으로 만드는 72의 법칙',YT+'0l7VyHI4Vbs'],
+      ['보조 · 2:26','만화로 보는 맨큐의 경제학',YT+'63CE5_tecWg']],
+    loss:[['유튜브 검색','손실 회복률 영상 찾아보기 (검증된 전용 영상 없음)','https://www.youtube.com/results?search_query='+encodeURIComponent('손실 회복률 50% 100% 투자 수학')]],
+    real:[['한국은행 · 3:35','기초편3(금리)',YT+'fI_u8STJtAc'],
+      ['보조 · EBS 돈의얼굴 · 4:14','금리가 우리 삶에 미치는 영향',YT+'7MgqjeYVmls']]
+  };
+  const videoHTML=id=>'<div class="mp881-calc" style="--tone:#6E5EB0">'+
+    VIDEOS[id].map(([tag,title,url])=>'<a class="mp881-vrow" href="'+url+'" target="_blank" rel="noopener noreferrer"><span class="mp881-vtag">'+tag+'</span><strong>'+title+'</strong></a>').join('')+
     '<button type="button" class="mp881-vmore" id="mp881VMore">머니톡톡 영상 더 보기 ›</button>'+
     '<p class="mp881-note">외부 영상은 광고·추천 종목이 포함될 수 있습니다. 앱은 특정 종목을 추천하지 않으며, 투자 판단과 책임은 본인에게 있습니다.</p></div>';
 

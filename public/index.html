@@ -8416,4 +8416,340 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile .m
 #mp622Easy .mp622-note.mp-edu-legal{margin-top:4px!important;line-height:1.45!important}
 #mp592Income .mp592note.mp-edu-legal{margin:4px 1px!important;font-size:11px!important;line-height:1.45!important;color:#5b6f66!important;letter-spacing:-.02em;word-break:keep-all}
 </style>
+
+<style id="mp880-home-toss-css">
+/* 2026-12-28 (mp880): 머플 홈 '토스형'(한우플러스 토스 런처와 쌍둥이) 개편.
+   사용자 확정: 1줄 뉴스라인(위) → 카드1 5대 메뉴 토스형 1열 리스트 → 카드2 시돈시 영상 썸 → 카드3 머플뉴스 2줄 → 한플›·행플›·의견함› → 하단 내비.
+   - 홈 바탕 #F2F4F6 · 모든 섹션 카드 #FFFFFF · border-radius 18px · border 0 · box-shadow none · 내부 구분선 0.
+   - 5대 메뉴는 기존 버튼(#nav > button.mp618Home)을 그대로 쓰고 겉모양만 토스형 [파스텔 아이콘 34px | 메뉴명 15px + 부제목 12px | 보기].
+     클릭 핸들러·ID·aria·선택 로직은 건드리지 않는다(보기 배지 .mp880-go 만 JS가 추가).
+   - 행 높이는 fitHome(mp811)의 --mp618-row 대신 이 블록 전용 --mp880-row(JS가 남는 높이/5 로 계산, 56~72px)를 쓴다.
+   - 뉴스라인 4.5초·영상 6.5초 로테이션, 클릭 이동, 링크는 그대로 둔다. */
+
+/* ① 홈 바탕 */
+html body:not(.detail-page):not(.mp554-core){background:#F2F4F6!important}
+
+/* ② #mp595QuickRow — 5행 그리드(1 뉴스라인 · 2 영상 썸 · 3 5대 메뉴 · 4 머플뉴스 2줄 · 5 링크 줄), 카드 사이 10px */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav){
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:none!important;
+  grid-auto-rows:auto!important;
+  gap:10px 0!important;
+  align-items:start!important;
+  margin:0!important;padding:0!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+
+/* ③ 1행 — 1줄 뉴스라인(흰 둥근 카드 14px · 46px · 기존 4.5초 순환·클릭 그대로) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp831Ticker{
+  grid-area:1 / 1 / auto / -1!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;
+  gap:7px!important;
+  width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+  margin:0!important;padding:0 12px 0 10px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:14px!important;
+  background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
+  overflow:hidden!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker[hidden]{display:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-meta{display:contents!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-badge{
+  order:1!important;flex:0 0 auto!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;height:20px!important;padding:0 7px!important;border-radius:6px!important;
+  font-size:10.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-dot,html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-label{display:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title{
+  order:2!important;flex:1 1 auto!important;display:block!important;
+  width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  font-size:clamp(12.8px,3.5vw,13.5px)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.025em!important;
+  color:#191F28!important;text-align:left!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  word-break:normal!important;overflow-wrap:normal!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-title > .mp831-title-in{
+  display:block!important;-webkit-line-clamp:unset!important;
+  width:auto!important;max-height:none!important;text-align:left!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  text-wrap:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp831-count{
+  order:3!important;flex:0 0 auto!important;margin-left:2px!important;
+  font-size:11px!important;font-weight:750!important;line-height:1!important;color:#8B95A1!important;letter-spacing:0!important;
+}
+
+/* ④ 2행 — 시돈시 영상 썸네일 바(흰 둥근 카드 18px · 88px · 16:9 썸네일 128×72 · 2개 로테이션 그대로) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile{
+  grid-area:2 / 1 / auto / -1!important;
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;
+  column-gap:12px!important;
+  width:100%!important;height:88px!important;min-height:88px!important;max-height:88px!important;
+  margin:0!important;padding:8px 14px 8px 8px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:18px!important;
+  background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
+  overflow:hidden!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile[hidden]{display:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile:active{background:#F7F8FA!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important;border-radius:18px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb{
+  width:128px!important;height:72px!important;aspect-ratio:auto!important;border-radius:11px!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb::after{border-radius:11px!important;box-shadow:inset 0 0 0 1px rgba(141,196,165,.45)!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-play{width:24px!important;height:24px!important;font-size:9px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-copy{gap:2px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-copy strong{
+  font-size:14.5px!important;font-weight:800!important;line-height:1.25!important;letter-spacing:-.03em!important;color:#191F28!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-go{font-size:19px!important;color:#C4CBD3!important;margin:0 2px 0 0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile > .mp862-count{right:27px!important;font-size:9.5px!important;color:#A9B4BE!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp862-art{padding:5px 8px 6px!important;justify-content:flex-end!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp862-word{font-size:clamp(11px,3.2vw,12.5px)!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp862-won{font-size:clamp(30px,8.4vw,36px)!important;right:-1px!important}
+
+/* ⑤ 3행 — 카드1: 5대 메뉴 토스형 1열 리스트(흰 둥근 카드 18px · 내부 구분선 0 · 행 높이 --mp880-row) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #nav.grid.core-nav{
+  grid-area:3 / 1 / auto / -1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-rows:var(--mp880-row,60px)!important;
+  gap:0!important;row-gap:0!important;column-gap:0!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+  background:#FFFFFF!important;border:0!important;border-radius:18px!important;box-shadow:none!important;filter:none!important;
+  overflow:hidden!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr) auto!important;
+  grid-template-rows:1fr!important;
+  align-items:center!important;align-content:center!important;
+  justify-items:start!important;justify-content:stretch!important;
+  column-gap:12px!important;row-gap:0!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:var(--mp880-row,60px)!important;min-height:var(--mp880-row,60px)!important;max-height:var(--mp880-row,60px)!important;
+  margin:0!important;padding:0 14px 0 16px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;
+  text-align:left!important;overflow:hidden!important;
+  -webkit-tap-highlight-color:transparent;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):active{background:#F7F8FA!important;background-color:#F7F8FA!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+/* 파스텔 아이콘 34px (기존 S+/I+/MM+/G+/A+ 컬러 재사용) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]) > .mp618HomeIcon{
+  grid-column:1!important;grid-row:1!important;align-self:center!important;justify-self:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;
+  --mp606-size:34px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:11px!important;box-shadow:none!important;background:#E8F3EE!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home[data-core="build"]:not([hidden]) > .mp618HomeIcon{background:#E3F2EB!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home[data-core="grow"]:not([hidden]) > .mp618HomeIcon{background:#ECE8F9!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) > .mp618HomeIcon{background:#E4EFE9!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp595MentorTile:not([hidden]) > .mp618HomeIcon{background:#F4EEDD!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp622EasyTile:not([hidden]) > .mp618HomeIcon{background:#E2EDEA!important}
+/* 이름 15px + 1줄 부제목 12px */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]) > .mp602TileCopy{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  justify-self:stretch!important;align-self:center!important;
+  gap:1px!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;text-align:left!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]) > .mp602TileCopy > strong{align-self:flex-start!important;justify-self:start!important;
+  display:block!important;
+  font-size:15px!important;line-height:1.22!important;font-weight:800!important;letter-spacing:-.03em!important;
+  color:#191F28!important;margin:0!important;padding:0!important;transform:none!important;
+  white-space:nowrap!important;text-align:left!important;max-width:100%!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]) > .mp602TileCopy > small{align-self:flex-start!important;justify-self:start!important;
+  display:block!important;
+  font-size:12px!important;line-height:1.25!important;font-weight:600!important;letter-spacing:-.015em!important;
+  color:#8B95A1!important;margin:0!important;padding:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;text-align:left!important;
+}
+/* 합성 워드마크(돈이 돈을 버는 삶+ · 투자의 신+ · 쉬운 AI+) — 15px 기준으로 축소, 큰 낱말 진회색 · 연결어 회색 */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) > .mp602TileCopy > strong.mp603IncomeWord{display:flex!important;align-items:baseline!important;flex-wrap:nowrap!important;transform:none!important;justify-content:flex-start!important;gap:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) > .mp602TileCopy > strong.mp603IncomeWord :is(.mp603Money,.mp605Life){font-size:15px!important;line-height:1.22!important;color:#191F28!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) > .mp602TileCopy > strong.mp603IncomeWord :is(.mp605GoldSmall,.mp605GreenSmall){font-size:15px!important;line-height:1.22!important;color:#191F28!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) > .mp602TileCopy > strong.mp603IncomeWord .mp612LifePlus{font-size:11px!important;line-height:1!important;color:#6B7684!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) > .mp602TileCopy > small.mp603IncomeSub{display:block!important;line-height:1.25!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) .mp603IncomeSub .mp603English{display:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp592IncomeTile:not([hidden]) .mp603IncomeSub .mp603IncomeCaption{
+  display:inline!important;font-size:12px!important;line-height:1.25!important;font-weight:600!important;letter-spacing:-.015em!important;color:#8B95A1!important;text-align:left!important;white-space:nowrap!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp595MentorTile:not([hidden]) > .mp602TileCopy > strong.mp599DNAWord{display:flex!important;flex-wrap:nowrap!important;transform:none!important;justify-content:flex-start!important;align-items:baseline!important;gap:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp595MentorTile:not([hidden]) > .mp602TileCopy > strong.mp599DNAWord .mp599DNABig{font-size:15px!important;line-height:1.22!important;color:#191F28!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp595MentorTile:not([hidden]) > .mp602TileCopy > strong.mp599DNAWord .mp599DNAMid{font-size:15px!important;line-height:1.22!important;color:#191F28!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp595MentorTile:not([hidden]) > .mp602TileCopy > strong.mp599DNAWord .mp601Plus{font-size:11px!important;line-height:1!important;color:#6B7684!important;transform:none!important;align-self:flex-start!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp622EasyTile:not([hidden]) > .mp602TileCopy > strong.mp622-word{font-size:15px!important;line-height:1.22!important;letter-spacing:-.03em!important;color:#191F28!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp622EasyTile:not([hidden]) > .mp602TileCopy > strong.mp622-word b{font-size:inherit!important;color:#191F28!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home#mp622EasyTile:not([hidden]) > .mp602TileCopy > strong.mp622-word sup{font-size:11px!important;line-height:1!important;color:#6B7684!important}
+/* [보기] — 연회색 라운드 버튼(JS가 넣는 .mp880-go) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]) > .mp880-go{
+  grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:30px!important;min-width:44px!important;padding:0 10px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:9px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:12px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):active > .mp880-go{background:#E5E8EB!important}
+
+/* ⑥ 4행 — 카드3: 머플뉴스 최신 2줄(실데이터 news.json · 흰 둥근 카드 18px) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp880News{
+  grid-area:4 / 1 / auto / -1!important;
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;margin:0!important;padding:0 0 6px!important;
+  background:#FFFFFF!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp880News[hidden]{display:none!important}
+#mp880News .mp880-nhead{display:flex!important;align-items:center!important;justify-content:space-between!important;height:30px!important;padding:2px 12px 0 16px!important;box-sizing:border-box!important}
+#mp880News .mp880-nhead strong{font-size:13px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#191F28!important}
+#mp880News .mp880-more{appearance:none;-webkit-appearance:none;min-height:0!important;height:26px!important;margin:0!important;padding:0 2px!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;font-size:11.5px!important;font-weight:650!important;line-height:1!important;color:#8B95A1!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mp880News .mp880-more:active{color:#4E5968!important}
+#mp880News .mp880-more:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+#mp880News .mp880-nlist{display:flex!important;flex-direction:column!important}
+#mp880News .mp880-nrow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:8px!important;width:100%!important;height:36px!important;margin:0!important;padding:0 12px 0 16px!important;box-sizing:border-box!important;text-decoration:none!important;color:inherit!important;-webkit-tap-highlight-color:transparent}
+#mp880News .mp880-nrow:active{background:#F7F8FA!important}
+#mp880News .mp880-nrow:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+#mp880News .mp880-chip{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:40px!important;height:20px!important;padding:0 6px!important;box-sizing:border-box!important;border-radius:6px!important;background:var(--bg,#EAF2FE)!important;color:var(--c,#2563eb)!important;font-size:10px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important}
+#mp880News .mp880-ntitle{display:block!important;min-width:0!important;font-size:13.2px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.025em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mp880News .mp880-nchev{display:block!important;font-size:15px!important;font-weight:600!important;line-height:1!important;color:#C4CBD3!important}
+
+/* ⑦ 5행 — 한플 › · 행플 › · 의견함 › (초슬림 32px 유지 · 흰 둥근 바로) */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp611HanTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp612HappyTile,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp850FeedbackTile{
+  grid-row:5!important;margin:0!important;
+  background:#FFFFFF!important;background-color:#FFFFFF!important;border:0!important;box-shadow:none!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp611HanTile{grid-column:1!important;border-radius:14px 0 0 14px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp612HappyTile{grid-column:2!important;border-radius:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp850FeedbackTile{grid-column:3!important;border-radius:0 14px 14px 0!important}
+
+/* ⑧ 작은 폰(≤370px) — 뉴스라인 44 · 영상 84(썸 120×68) · 간격 8 · 카드 16px */
+@media (max-width:370px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav){gap:8px 0!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp831Ticker{height:44px!important;min-height:44px!important;max-height:44px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile{height:84px!important;min-height:84px!important;max-height:84px!important;padding:7px 12px 7px 7px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb{width:120px!important;height:68px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-copy strong{font-size:14px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){padding:0 12px 0 14px!important;column-gap:11px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]) > .mp602TileCopy > strong{font-size:14.5px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]) > .mp602TileCopy > small{font-size:11.5px!important}
+  #mp880News .mp880-nrow{padding:0 10px 0 14px!important}
+  #mp880News .mp880-nhead{padding-left:14px!important}
+  #mp880News .mp880-ntitle{font-size:12.8px!important}
+}
+@media (max-width:340px){
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-copy strong{font-size:12.5px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile > .mp862-count{display:none!important}
+}
+</style>
+<script id="mp880-home-toss-js">
+/* 2026-12-28 (mp880): 홈 토스형 개편 JS —
+   ① 5대 메뉴 버튼에 [보기] 배지(.mp880-go) 추가(클릭 핸들러·ID·aria는 그대로)
+   ② 머플뉴스 최신 2건 카드(#mp880News)를 news.json 실데이터(맞춤복지·생활비 절약·금융·저축·투자정보·생활 꿀팁·미래자산)로 채움 — 하드코딩 없음
+   ③ 남는 높이를 5등분해 메뉴 행 높이(--mp880-row, 56~72px)를 계산(fitHome 과 별개 변수) */
+(()=>{
+'use strict';
+try{
+  const row=document.getElementById('mp595QuickRow'),nav=document.getElementById('nav'),bottom=document.querySelector('.bottom');
+  if(!row||!nav) return;
+  const NAVSEL='button.mp618Home:not([hidden])';
+  let raf=0;
+
+  /* ① [보기] 배지 */
+  function decorate(){
+    for(const b of nav.querySelectorAll(':scope > '+NAVSEL)){
+      if(b.querySelector(':scope > .mp880-go')) continue;
+      const go=document.createElement('span'); go.className='mp880-go'; go.textContent='보기'; go.setAttribute('aria-hidden','true'); b.append(go);
+    }
+  }
+  decorate();
+  if(typeof MutationObserver!=='undefined') new MutationObserver(decorate).observe(nav,{childList:true});
+
+  /* ② 머플뉴스 최신 2건 카드 (news.json 실데이터) */
+  const NC={'맞춤복지':['#2563eb','#EAF2FE'],'생활비 절약':['#047857','#E7F5EE'],'금융·저축':['#92400e','#F8F0E4'],'투자정보':['#6d28d9','#F1ECFD'],'생활 꿀팁':['#0e7490','#E6F4F7'],'미래자산':['#047857','#E7F5EE']};
+  const NS={'맞춤복지':'복지','생활비 절약':'절약','금융·저축':'저축','투자정보':'투자','생활 꿀팁':'꿀팁','미래자산':'미래'};
+  let card=null;
+  function getCard(){
+    if(card) return card;
+    card=document.createElement('section'); card.id='mp880News'; card.className='mp880-news'; card.hidden=true;
+    card.setAttribute('aria-label','머플뉴스 최신 2건');
+    const head=document.createElement('div'); head.className='mp880-nhead';
+    const h=document.createElement('strong'); h.textContent='머플뉴스';
+    const more=document.createElement('button'); more.type='button'; more.className='mp880-more'; more.textContent='전체보기 ›'; more.setAttribute('aria-label','머플뉴스 전체보기');
+    more.addEventListener('click',()=>{ const t=document.querySelector('.bottom button[data-tab="news"]'); if(t)t.click(); });
+    head.append(h,more);
+    const list=document.createElement('div'); list.className='mp880-nlist';
+    card.append(head,list);
+    nav.after(card);
+    return card;
+  }
+  function renderNews(items){
+    const c=getCard(), list=c.querySelector('.mp880-nlist');
+    const arr=(Array.isArray(items)?items:[]).filter(n=>n&&typeof n.title==='string'&&n.title.trim()&&typeof n.link==='string'&&/^https?:\/\//.test(n.link));
+    arr.sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||'')));
+    list.replaceChildren();
+    if(!arr.length){ c.hidden=true; layout(); return; }
+    for(const n of arr.slice(0,2)){
+      const a=document.createElement('a'); a.className='mp880-nrow'; a.href=n.link; a.target='_blank'; a.rel='noopener noreferrer';
+      const chip=document.createElement('span'); chip.className='mp880-chip';
+      const col=NC[n.category]||['#2563eb','#EAF2FE'];
+      chip.textContent=NS[n.category]||n.category||'뉴스'; chip.style.setProperty('--c',col[0]); chip.style.setProperty('--bg',col[1]);
+      const t=document.createElement('span'); t.className='mp880-ntitle'; t.textContent=n.title;
+      const ch=document.createElement('span'); ch.className='mp880-nchev'; ch.setAttribute('aria-hidden','true'); ch.textContent='›';
+      a.append(chip,t,ch);
+      a.setAttribute('aria-label',chip.textContent+' · '+n.title+' · 새 창에서 기사 열기');
+      list.append(a);
+    }
+    c.hidden=false; layout();
+  }
+  const prev=window.mp831Ticker;
+  if(typeof prev==='function'&&!prev.__mp880){ const wrap=function(items){ try{ renderNews(items); }catch(e){ console.error('mp880',e); } return prev.apply(this,arguments); }; wrap.__mp880=true; window.mp831Ticker=wrap; }
+  if(Array.isArray(window.mp831NewsItems)) renderNews(window.mp831NewsItems);
+
+  /* ③ 남는 높이 5등분 → 메뉴 행 높이(56~72px) */
+  function isHome(){
+    const cl=document.body.classList;
+    return !cl.contains('detail-page')&&!cl.contains('mp554-core')&&!cl.contains('mp560-profile')&&!cl.contains('mp560-media')&&row.getClientRects().length>0;
+  }
+  function layout(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; apply(); }); }
+  function apply(){
+    try{
+      if(!isHome()){ row.style.removeProperty('--mp880-row'); return; }
+      const rowTop=row.getBoundingClientRect().top;
+      const botTop=bottom?bottom.getBoundingClientRect().top:window.innerHeight;
+      if(!(botTop>0)||!(rowTop>=0)) return;
+      const gap=parseFloat(getComputedStyle(row).rowGap)||0;
+      const groups=[];
+      for(const el of row.children){
+        if(el.hidden||!el.getClientRects().length) continue;
+        const r=el.getBoundingClientRect();
+        let g=groups.find(x=>Math.abs(x.top-r.top)<3);
+        if(!g){ g={top:r.top,bottom:r.bottom,hasNav:false}; groups.push(g); }
+        g.bottom=Math.max(g.bottom,r.bottom);
+        if(el===nav) g.hasNav=true;
+      }
+      if(!groups.some(g=>g.hasNav)) return;
+      let others=0; for(const g of groups) if(!g.hasNav) others+=g.bottom-g.top;
+      const n=groups.length;
+      const avail=botTop-rowTop-others-gap*Math.max(0,n-1);
+      const h=Math.max(56,Math.min(72,Math.floor(avail/5)));
+      const val=h+'px';
+      if(row.style.getPropertyValue('--mp880-row')!==val) row.style.setProperty('--mp880-row',val);
+    }catch(e){ console.error('mp880',e); }
+  }
+  window.addEventListener('resize',layout,{passive:true});
+  if(typeof MutationObserver!=='undefined') new MutationObserver(layout).observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(typeof MutationObserver!=='undefined') new MutationObserver(layout).observe(row,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout).catch(()=>{});
+  layout(); requestAnimationFrame(layout); setTimeout(layout,80); setTimeout(layout,400); setTimeout(layout,1200); setTimeout(layout,2500);
+}catch(e){ console.error('mp880',e); }
+})();
+</script>
+
 </body></html>

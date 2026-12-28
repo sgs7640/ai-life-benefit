@@ -9068,7 +9068,7 @@ try{
     {b:'분산', bg:'#E3F2EB', fg:'#0E7B5A', t:'한 곳에 몰기보다 시간·자산을 나누는 원칙', go:()=>clickBtn('포트폴리오')},
     {b:'물가', bg:'#F4EEDD', fg:'#8A6A1F', t:'물가 3%면 통장 현금의 구매력은 해마다 감소', go:()=>openTheme('real')}
   ];
-  function makeTicker(id, items, label){
+  function makeTicker(id, items, label, scope){
     const host=$(id); if(!host||host.querySelector('.mp881-tick')) return;
     host.setAttribute('aria-label', label+' 1줄 요약');
     const btn=document.createElement('button'); btn.type='button'; btn.className='mp881-tick';
@@ -9087,7 +9087,7 @@ try{
     btn.addEventListener('pointerdown', ()=>{ st.paused=true; });
     ['pointerup','pointercancel','pointerleave','touchend','touchcancel','blur'].forEach(ev=>btn.addEventListener(ev, ()=>{ st.paused=false; }));
     paint();
-    setInterval(()=>{ if(st.paused) return; if(host.hidden||!host.offsetParent) return; next(); }, 6000);
+    setInterval(()=>{ if(st.paused) return; if(host.hidden||!host.offsetParent) return; if(scope&&!body.classList.contains(scope)) return; next(); }, 6000);
     return {host, items, st};
   }
 
@@ -9291,8 +9291,8 @@ try{
     '<p class="mp881-note">외부 영상은 광고·추천 종목이 포함될 수 있습니다. 앱은 특정 종목을 추천하지 않으며, 투자 판단과 책임은 본인에게 있습니다.</p></div>';
 
   /* ── 부트 ── */
-  makeTicker('mp770SaveBubble', GATHER_ITEMS, '모으다');
-  makeTicker('mp770GrowBubble', GROW_ITEMS, '불리다');
+  makeTicker('mp770SaveBubble', GATHER_ITEMS, '모으다', 'mp881-gather');
+  makeTicker('mp770GrowBubble', GROW_ITEMS, '불리다', 'mp881-grow');
   if(typeof MutationObserver!=='undefined'){
     new MutationObserver(schedule).observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
   }

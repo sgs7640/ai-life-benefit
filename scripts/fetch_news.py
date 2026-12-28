@@ -31,7 +31,7 @@ NEWS_FILE = ROOT / "public" / "news.json"
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(dt.timezone.utc)
 MAX_AGE_DAYS = 14
-PER_CATEGORY = 6          # 카테고리별 최대 건수 (6개 × 6 = 최대 36건)
+PER_CATEGORY = 6          # 카테고리별 최대 건수 (7개 × 6 = 최대 42건)
 MAX_PER_PUBLISHER = 2     # 같은 언론사가 한 카테고리를 독점하지 않도록
 MIN_ITEMS = 18
 MIN_CATEGORIES = 5
@@ -41,7 +41,7 @@ MAX_DEADLINES = 5
 # tistory benefits.json 위치: CI 빌드 산출물(public/data/benefits.json) 또는 환경변수 BENEFITS_JSON
 BENEFITS_JSON = os.environ.get("BENEFITS_JSON") or str(ROOT / "public" / "data" / "benefits.json")
 
-CATEGORIES = ["맞춤복지", "생활비 절약", "금융·저축", "투자정보", "생활 꿀팁", "미래자산"]
+CATEGORIES = ["맞춤복지", "생활비 절약", "금융·저축", "투자정보", "생활 꿀팁", "미래자산", "세계·지정학"]
 
 UA = "Mozilla/5.0 (compatible; MoneyPlusNewsBot/1.0; +https://sgs7640.github.io/ai-life-benefit/)"
 
@@ -79,14 +79,35 @@ KEYWORDS = {
         "노후", "연금", "퇴직연금", "자산관리", "재테크", "은퇴", "상속", "증여", "노후자금",
         "부자", "자산가", "연금저축", "평생직장", "파이어족",
     ],
+    "세계·지정학": [
+        "세계경제", "세계 경제", "글로벌경제", "글로벌 경제", "국제경제", "국제 경제",
+        "지정학", "국제정세", "국제 정세", "세계정세", "미중", "미·중",
+        "국제유가", "국제 유가", "유가", "원유", "천연가스",
+        "환율", "달러강세", "달러 약세", "엔/달러", "원/달러", "엔화",
+        "연준", "금리", "국채", "물가", "인플레이션", "경제성장률", "성장률",
+        "관세", "무역", "수출통제", "수출 통제", "칩통제", "공급망", "제재", "무역전쟁", "휴전",
+        "트럼프", "백악관", "대만", "중국", "러시아", "우크라", "이스라엘", "이란", "중동",
+        "쿠바", "사우디", "유럽", "유럽연합", "NATO", "나토", "일본은행",
+        "공습", "군사", "전쟁", "외교", "정상회담", "정상회의", "경제단절", "세계 국채",
+        "아시아 주가", "미증시", "美증시", "월가",
+    ],
 }
+
+# 세계·지정학 전용: 광고·낚시·투자 권유(종목 추천·매수/매도 지시) 제목 제외
+WORLD_BLOCK = re.compile(
+    r"(종목\s*추천|매수\s*(추천|의견|타이밍|권유)|매도\s*(추천|타이밍|권유)|리딩방|급등주|"
+    r"대박\s*종목|목표주가|유료\s*방송|주식\s*추천|비대면\s*계좌\s*개설|수익률\s*보장|"
+    r"무료\s*체험|상품권\s*증정|이벤트|협찬|브런치|검역|방역|감염|확진|예방접종|백신|"
+    r"의장|회장|총회|협의회|동포|선임|임명|시상|축제|박람회|콘서트|팬미팅|공연|전시회)"
+)
+WORLD_PUBLISHER_BLOCK = {"브런치", "네이버 프리미엄콘텐츠", "네이버 프리미엄 콘텐츠"}
 
 # 카테고리와 무관하게 버리는 제목/언론사 패턴
 TITLE_BLOCK = re.compile(
     r"(부고|인사\s*\[|인사말|\[포토\]|\[사진\]|화보|오늘의 운세|운세|로또|채용|"
     r"인사이동|동정|신간|베스트셀러|드라마|예능|아이돌|배우|가수|결혼|열애|이혼|"
     r"스포츠|야구|축구|농구|배구|골프|올림픽|월드컵|프로야구|KBO|MLB|EPL|"
-    r"해킹|유출|화재|숨진|사망|부상|검거|구속|기소|재판|선고|집행유예|사기|횡령|"
+    r"해킹|유출|화재|숨진|숨져|숨졌|사망|부상|검거|구속|기소|재판|선고|집행유예|사기|횡령|"
     r"논란|갈등|파업|시위|집회|폭행|음주|마약|살인|유괴|실종|체포|송치)"
 )
 PUBLISHER_BLOCK = {"dosya haber", "블로그차트", "갤러리"}
@@ -125,6 +146,13 @@ GOOGLE_QUERIES = {
         "노후 연금 자산관리 when:14d",
         "퇴직연금 재테크 when:14d",
     ],
+    "세계·지정학": [
+        "국제유가 환율 금리 when:7d",
+        "미국 연준 금리 인상 인하 when:7d",
+        "트럼프 관세 무역 when:7d",
+        "세계 경제 전망 when:7d",
+        "국제 정세 when:7d",
+    ],
 }
 
 # 공식 언론사 RSS (직접 링크 + 요약 제공). 카테고리는 제목 키워드로 분류한다.
@@ -134,6 +162,7 @@ DIRECT_FEEDS = [
     ("연합뉴스", "산업", "https://www.yna.co.kr/rss/industry.xml"),
     ("연합뉴스", "건강", "https://www.yna.co.kr/rss/health.xml"),
     ("연합뉴스", "정치", "https://www.yna.co.kr/rss/politics.xml"),
+    ("연합뉴스", "국제", "https://www.yna.co.kr/rss/international.xml"),
     ("경향신문", "경제", "https://www.khan.co.kr/rss/rssdata/economy_news.xml"),
     ("경향신문", "사회", "https://www.khan.co.kr/rss/rssdata/society_news.xml"),
 ]
@@ -222,21 +251,34 @@ def valid_publisher(name: str) -> bool:
     low = name.lower()
     if low in PUBLISHER_BLOCK:
         return False
-    if "://" in name or "www." in low or re.search(r"\.(com|kr|net|org|co\.kr)$", low):
+    if "://" in name or "www." in low or re.search(r"\.(com|kr|net|org|co\.kr|[a-z]{2})$", low):
         return False
     if not re.search(r"[가-힣A-Za-z]", name):
         return False
     return True
 
 
+# 부분 문자열 오탐 방지: '청소'가 '청소년·청소차'에 걸리지 않도록 경계를 확인한다.
+KEYWORD_GUARD = {
+    "청소": re.compile(r"청소(?!년|차)"),
+}
+
+
 def title_matches(title: str, category: str) -> bool:
     t = title.lower()
-    return any(k.lower() in t for k in KEYWORDS[category])
+    for k in KEYWORDS[category]:
+        guard = KEYWORD_GUARD.get(k)
+        if guard is not None:
+            if guard.search(t):
+                return True
+        elif k.lower() in t:
+            return True
+    return False
 
 
 def classify(title: str) -> str | None:
     """직접 RSS 기사 제목을 카테고리로 분류 (키워드 점수 최고)."""
-    for c in ["맞춤복지", "생활비 절약", "금융·저축", "투자정보", "미래자산", "생활 꿀팁"]:
+    for c in ["맞춤복지", "생활비 절약", "금융·저축", "투자정보", "미래자산", "생활 꿀팁", "세계·지정학"]:
         if title_matches(title, c):
             return c
     return None
@@ -291,11 +333,13 @@ def collect_google(category: str, items: list[dict], feed_errors: list[str]) -> 
                 continue
             if TITLE_BLOCK.search(title) or not valid_publisher(publisher):
                 continue
+            if category == "세계·지정학" and (WORLD_BLOCK.search(title) or publisher in WORLD_PUBLISHER_BLOCK):
+                continue
             if not title_matches(title, category):
                 continue
             items.append(make_item(category, title, publisher, pub, link, ""))
             added += 1
-        time.sleep(0.3)
+        time.sleep(0.9)  # Google 뉴스 검색 피드 429 예방(2026-12-28 세계·지정학 쿼리 추가 후 여유를 둠)
     return added
 
 
@@ -322,6 +366,8 @@ def collect_direct(items: list[dict], feed_errors: list[str], used_sources: set[
                 continue
             category = classify(title)
             if not category:
+                continue
+            if category == "세계·지정학" and (WORLD_BLOCK.search(title) or name in WORLD_PUBLISHER_BLOCK):
                 continue
             summary = clean_text(el.findtext("description"))
             summary = re.sub(r"^(\([^)]{1,30}\)\s*)?[가-힣]{2,4}\s*(기자|특파원)\s*=\s*", "", summary)
@@ -524,7 +570,15 @@ def main() -> int:
     payload["publishers"] = publishers
     payload["items"] = final
     today_kst = now_kst.date()
-    payload["deadlines"] = build_deadlines(today_kst)
+    new_deadlines = build_deadlines(today_kst)
+    old_deadlines = existing.get("deadlines") if isinstance(existing.get("deadlines"), list) else []
+    if not pathlib.Path(BENEFITS_JSON).exists() and old_deadlines:
+        # 로컬 실행처럼 정부24 데이터(benefits.json)가 없을 때는 기존 마감 일정을 보존한다(CI 빌드에서는 재계산).
+        kept = [x for x in old_deadlines if isinstance(x, dict) and isinstance(x.get("deadline"), str) and x["deadline"] >= today_kst.isoformat()]
+        if kept:
+            new_deadlines = kept
+            log(f"[info] benefits.json 없음 → 기존 deadlines {len(kept)}건 유지")
+    payload["deadlines"] = new_deadlines
     log(f"deadlines: {len(payload['deadlines'])}건")
 
     NEWS_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

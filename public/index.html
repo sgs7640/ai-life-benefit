@@ -468,6 +468,7 @@ function open(a){current=a||null;idx=0;cat='전체';newsShowAll=false;document.q
   box.append(row);
   live.append(box);
  }
+ if(typeof window.mp885GlobalVideos==='function'){ try{ const gv=window.mp885GlobalVideos(cat); if(gv) live.append(gv); }catch(e){} }
  const pool=cat==='저장한 뉴스'?bookmarks:(cat==='전체'?newsItems:newsItems.filter(n=>n.category===cat));
  const lh=el('div','','mp-live-sech mp-live-head');
  lh.append(el('strong','최신 뉴스'));
@@ -6152,6 +6153,109 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:n
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp611HanTile{grid-row:4!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #mp831Ticker:not([hidden])) > #mp612HappyTile{grid-row:4!important}
 </style>
+<script id="mp884-ticker-hook-js">
+/* 2026-12-29 (mp884): 머플 홈 1줄 뉴스라인(#mp831Ticker) 전용 '훅 제목' 경량 포매터.
+   - 원문 제목(cur.n.title)은 절대 바꾸지 않는다 → 머플뉴스 목록·카드뉴스·외부 원문 링크는 원문 그대로.
+   - 없는 숫자·거짓 사실·수익 보장·종목 추천/매수·매도 지시 금지. 원문에 실제로 있는 수치·주제만 사용해 질문형·핵심 포인트형으로 바꾼다.
+   - 18~24자 이내(360px·390px에서 말줄임 최소화). */
+(()=>{
+'use strict';
+try{
+  function cleanTitle(t){
+    t=String(t||'').replace(/\s+/g,' ').trim();
+    t=t.replace(/^\[[^\]]{1,16}\]\s*/,'');
+    t=t.replace(/\s*\(종합\)\s*$/,'').trim();
+    return t;
+  }
+  function hook(title, category){
+    const t=cleanTitle(title);
+    if(!t) return '';
+    let m;
+    /* 1) 연금·세액공제 */
+    if(/세액공제|연금저축|ISA|IRP/.test(t)) return '연금·세액공제, 놓친 것 없을까?';
+    if(/퇴직연금/.test(t)) return /AI|로보/.test(t) ? 'AI가 굴리는 퇴직연금, 뭐가 다를까?' : '퇴직연금, 어떻게 관리할까?';
+    /* 2) 연준 */
+    if(/연준/.test(t)) return '연준 금리, 어디로 갈까?';
+    /* 3) 금리 %p 수치 (원문 수치 그대로) */
+    m=t.match(/금리\s?(?:최대\s?)?(\d+(?:\.\d+)?%p)\s?(인하|오르면|인상)/);
+    if(m) return (m[2]==='인하') ? ('금리 '+m[1]+' 인하, 나도 될까?') : ('금리 '+m[1]+' 오르면 내 이자는?');
+    /* 4) 금리·환율 */
+    if(/금리|환율/.test(t)){
+      if(/환율/.test(t)){ m=t.match(/(\d+(?:\.\d+)?엔)/); if(m) return '환율 '+m[1]+'…내 생활비 영향은?'; }
+      return '금리·환율 흔들릴 때 꼭 볼 포인트';
+    }
+    /* 5) 국제 이슈 */
+    const geo=t.match(/관세|쿠바|제재|중국|트럼프/);
+    if(geo){
+      const g=(geo[0]==='트럼프'&&/관세/.test(t))?'관세':geo[0];
+      if(/투자|증시|코스피|주식|경제/.test(t)) return g+' 이슈, 내 투자 영향은?';
+      m=t.match(/(\d+(?:\.\d+)?%)/);
+      if(/관세/.test(t)&&m) return '관세 '+m[1]+'…내 생활비 영향은?';
+      return '글로벌 이슈, 내 생활비 영향은?';
+    }
+    /* 6) ETF·증시·투자 */
+    if(/ETF|수익률|코스피|코스닥|증시|반도체주|비트코인|주가|서학개미|주식/.test(t)){
+      if(/코스피/.test(t)&&/(\d+(?:\.\d+)?%[↑↓]?)/.test(t)) return '코스피 '+t.match(/(\d+(?:\.\d+)?%[↑↓]?)/)[1]+', 무슨 일일까?';
+      if(/ETF/.test(t)&&/(\d+(?:\.\d+)?%)/.test(t)) return 'ETF '+t.match(/(\d+(?:\.\d+)?%)/)[1]+' 수익률, 이유는?';
+      return '숫자 뒤에 숨은 구조, 꼭 체크하세요';
+    }
+    /* 7) 캐시백·지역화폐 (원문 수치 그대로) */
+    m=t.match(/(\d[\d,]*만원)\s?쓰면\s?(\d[\d,]*원)/);
+    if(m&&/캐시백|상품권|돌려/.test(t)) return m[1]+' 쓰면 '+m[2]+' 돌려받는다고?';
+    /* 8) 통신비·인터넷 */
+    if(/통신비|인터넷가입|인터넷/.test(t)){
+      m=t.match(/(\d+년)\s?총통신비/);
+      if(m) return '인터넷 '+m[1]+' 통신비, 어디가 쌀까?';
+      return '통신비·인터넷, 어디가 유리할까?';
+    }
+    /* 9) 세일·절약 */
+    if(/세일|할인/.test(t)&&/(\d+개 품목)/.test(t)) return '세일 '+t.match(/(\d+개 품목)/)[1]+', 뭐가 있나?';
+    if(/지역사랑상품권|상품권|캐시백|세일|할인|사은품|절약/.test(t)) return '생활비 아끼는 알짜 소식, 확인했나요?';
+    /* 10) 복지용 현미 */
+    if(/현미/.test(t)){
+      const kg=t.match(/(\d+kg)/), won=t.match(/(\d[\d,]*원)/);
+      if(kg&&won) return '현미 '+kg[1]+' 최저 '+won[1]+', 어디서?';
+      return '현미 복지 공급, 어떻게 받지?';
+    }
+    /* 11) 출산·양육 */
+    if(/출산|양육/.test(t)) return '출산·양육 지원, 우리 가족은 언제부터?';
+    /* 12) 복지·지원금 */
+    if(/지원금|지원사업|보조금|수당|환급|바우처|정착지원/.test(t)){
+      m=t.match(/최대\s?(\d+(?:\.\d+)?(?:억|만원|원))/);
+      if(m&&/대출/.test(t)) return '최대 '+m[1]+' 대출, 나도 될까?';
+      if(m) return '최대 '+m[1]+' 지원, 나도 될까?';
+      if(/지원사업/.test(t)&&!/지원금|보조금|수당|환급|바우처/.test(t)) return '우리 지역도 지원 대상? 조건 확인';
+      return '받을 수 있는 돈 있을까? 조건 확인';
+    }
+    if(/태권도/.test(t)) return '장애인도 성인도 태권도, 문턱 낮아졌다';
+    if(/복지|돌봄/.test(t)) return '내게 해당되는 복지, 확인해 볼까?';
+    /* 13) 빚·대출 */
+    if(/빚|대출/.test(t)){
+      m=t.match(/(\d[\d,]*\s?(?:조원|억원))/);
+      if(m&&/빚/.test(t)) return '자영업자 빚 '+m[1]+', 괜찮을까?';
+      return '대출 조건·금리, 지금 유리할까?';
+    }
+    /* 14) 외환 스와프 */
+    if(/스와프/.test(t)) return '외환 스와프 연장, 무슨 뜻일까?';
+    /* 15) 은퇴·노후 */
+    if(/조기은퇴|은퇴|노후|현금흐름/.test(t)) return '조기은퇴·노후, 뭐부터 준비할까?';
+    /* 16) 생활 꿀팁·물가 */
+    if(/치킨|피자|숙박|음식점/.test(t)){
+      m=t.match(/(\d[\d,천만]*개)/);
+      if(m) return '치킨·피자집 '+m[1]+' 줄었다는데?';
+      return '생활 물가, 얼마나 올랐을까?';
+    }
+    if(/꿀팁|난방비|보일러|휴지심|달걀|짠테크|외출 모드/.test(t)) return '생활비 아끼는 꿀팁, 지금 확인';
+    /* 17) 분류가 어긋난 정치·기관 기사는 중립 문구 */
+    if(/보훈|장관|국회|여당|야당|국가보안법|유공자/.test(t)) return '지금 많이 보는 뉴스, 확인해 볼까?';
+    /* 18) 카테고리 기본 문구 */
+    const fb={'맞춤복지':'내게 해당되는 복지, 확인해 볼까?','생활비 절약':'생활비 아끼는 알짜 소식, 확인했나요?','투자정보':'숫자 뒤에 숨은 구조, 꼭 체크하세요','금융·저축':'금리·환율 흔들릴 때 꼭 볼 포인트','미래자산':'노후 준비, 지금 점검해 볼까?','생활 꿀팁':'생활비 아끼는 꿀팁, 지금 확인','세계·지정학':'글로벌 이슈, 내 생활비 영향은?'};
+    return fb[category]||'지금 많이 보는 뉴스, 확인해 볼까?';
+  }
+  window.mp884TickerHook=hook;
+}catch(e){ console.error('mp884',e); }
+})();
+</script>
 <script id="mp831-home-news-ticker-js">
 /* 2026-12-26 (mp831 → mp833): 홈 머플뉴스 강조 카드 — news.json items에서 맞춤복지·생활비 절약·투자정보 각 1건(머플뉴스 '오늘의 핵심 3선'과 같은 선정 로직).
    네트워크 지연·오류·3건 미만이면 표시하지 않는다(가짜 문구 없음). 제목은 textContent로만 넣는다.
@@ -6181,12 +6285,14 @@ try{
   if(!picks.length)return;
   const cur=picks[index];
   badge.textContent=cur.label; badge.style.setProperty('--c',cur.color);
-  if(titleIn.textContent!==cur.n.title){
-   titleIn.textContent=cur.n.title;
+  const hookTitle=(typeof window.mp884TickerHook==='function'&&window.mp884TickerHook(cur.n.title,cur.n.category||cur.label))||cur.n.title;
+  if(titleIn.textContent!==hookTitle||button.dataset.hook!==hookTitle){
+   titleIn.textContent=hookTitle;
+   button.dataset.hook=hookTitle; button.dataset.hookOrig=cur.n.title;
    if(animate){ titleIn.classList.remove('mp831-anim'); void titleIn.offsetWidth; titleIn.classList.add('mp831-anim'); }
   }
   count.textContent=(index+1)+'/'+picks.length+' ›';
-  button.setAttribute('aria-label','오늘의 핵심 3선 '+(index+1)+'/'+picks.length+' · '+cur.label+' · '+cur.n.title+' · 누르면 머플뉴스 열기');
+  button.setAttribute('aria-label','오늘의 핵심 3선 '+(index+1)+'/'+picks.length+' · '+cur.label+' · '+hookTitle+' · 누르면 머플뉴스 열기');
  }
  function stop(){ if(timer){clearInterval(timer);timer=0} }
  function canRun(){ return picks.length>1 && !hovered && !pressed && !document.hidden && !(reduce&&reduce.matches) }
@@ -9725,16 +9831,6 @@ try{
       '<li><b>비교 조건 맞추기</b><span>투자 유형·위험·기간이 같은 전략끼리 비교합니다.</span></li>'+
       '</ol>'+
       '<p class="mp882-edu">교육·참고용이며 특정 종목 추천이나 투자 자문이 아닙니다. 공시 성과는 과거 기록이며 실제 계좌·미래 수익을 보장하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>'},
-    {k:'tax', t:'ISA·IRP 절세 구조', s:'비과세·세액공제 개념', sheetSub:'비과세·세액공제 개념 요약',
-     body:'<p class="mp882-slead">계좌마다 <b>혜택의 방식</b>이 다릅니다. 개념과 주의점만 먼저 정리합니다.</p>'+
-      '<ol class="mp882-list">'+
-      '<li><b>ISA</b><span>여러 금융상품을 한 계좌에 담는 절세 계좌입니다. 이익 중 일정 한도까지 비과세, 초과분은 낮은 세율로 분리과세하는 구조입니다.</span></li>'+
-      '<li><b>IRP · 퇴직연금</b><span>퇴직금이나 여유자금을 넣어 운용하는 연금계좌입니다. 납입액 일부는 세액공제 대상이 될 수 있고, 인출·운용 조건이 따로 있습니다.</span></li>'+
-      '<li><b>연금저축</b><span>납입액 세액공제와 과세이연 구조입니다. 연금 수령 요건과 중도인출 제한을 확인합니다.</span></li>'+
-      '<li><b>함께 확인할 것</b><span>비과세·세액공제 한도, 가입·납입 조건, 중도해지 시 불이익은 소득·가입 시점·제도 변경에 따라 달라집니다.</span></li>'+
-      '</ol>'+
-      '<p class="mp882-callout">연간 한도·조건은 최신 국세청/금융사 기준 확인</p>'+
-      '<p class="mp882-edu">교육·참고용이며 세무 자문이 아닙니다. 계좌 유형·소득·가입 시점에 따라 세제 혜택이 달라질 수 있습니다.</p>'},
     {k:'etf', t:'ETF 보수·괴리율', s:'기타비용·거래량 체크', sheetSub:'총보수 외 기타비용·거래량 체크 포인트',
      body:'<p class="mp882-slead">같은 지수를 따라가도 <b>실제 비용과 거래 조건</b>은 다를 수 있습니다.</p>'+
       '<ol class="mp882-list">'+
@@ -9753,19 +9849,104 @@ try{
       '</ol>'+
       '<p class="mp882-edu">교육·참고용이며 특정 종목 추천이나 투자 자문이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>'}
   ];
+  const AI_VIDEOS=[
+    {id:'4fA8EE1FlIM', ch:'홍아린 AI', title:'AI 3개 한 곳에서 쓰는 법', full:'AI 3개 따로 쓰지 마세요! 클로드·챗GPT·제미나이 한 곳에서 쓰는 방법 | AI 에이전트 활용법'},
+    {id:'VbWMzLb8QQk', ch:'AI놀자', title:'클로드 하나로 AI 3개 쓰기', full:'AI 3개, 따로 결제하지 말고 한 팀으로 | 클로드·챗GPT·제미나이 한 곳에서 쓰는 법'}
+  ];
+  const RAIL_MS=6000;
+  let railIdx=0, railTimer=0, railPaused=false, railHover=false;
+  function stopRail(){ if(railTimer){ clearTimeout(railTimer); railTimer=0; } }
+  function canRail(){
+    const rail=$('mp882Rail');
+    if(!rail||!vis(EASY)||railPaused||railHover||document.hidden) return false;
+    if(sheet&&!sheet.hidden) return false;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    return true;
+  }
+  function armRail(){
+    stopRail();
+    if(!canRail()) return;
+    railTimer=setTimeout(()=>{
+      railTimer=0;
+      if(canRail()){ railIdx=(railIdx+1)%MINI.length; paintRail(); }
+      armRail();
+    }, RAIL_MS);
+  }
+  function paintRail(){
+    const track=$('mp882Track'); if(!track) return;
+    track.style.transform='translateX(-'+(railIdx*100)+'%)';
+    const rail=$('mp882Rail'); if(!rail) return;
+    rail.dataset.idx=String(railIdx);
+    [...rail.querySelectorAll('.mp882-dot')].forEach((d,di)=>{ d.setAttribute('aria-pressed', String(di===railIdx)); });
+    const c=$('mp882Count'); if(c) c.textContent=(railIdx+1)+'/'+MINI.length;
+    [...track.children].forEach((sl,si)=>{ sl.tabIndex=(si===railIdx)?0:-1; sl.setAttribute('aria-hidden', String(si!==railIdx)); });
+  }
   function buildMini(){
     if($('mp882Mini')) return;
     const tabs=$('mp622Tabs'); if(!tabs) return;
     const host=document.createElement('div'); host.id='mp882Mini'; host.setAttribute('aria-label','쉬운 AI+ 교육 카드');
-    for(const it of MINI){
-      const b=document.createElement('button'); b.type='button'; b.className='mp882-mini'; b.dataset.mini=it.k;
-      b.innerHTML='<span class="mp882-mini-thumb">'+(SVG_THUMB[it.k]||'')+'</span>'+
-        '<span class="mp882-mini-row"><span class="mp882-mini-tt">'+it.t+'</span><span class="mp882-mini-chev" aria-hidden="true">›</span></span>'+
-        '<span class="mp882-mini-sub">'+it.s+'</span>';
-      host.append(b);
+    /* ① 3장 6초 자동 순환 풀폭 슬라이더 (ISA 절세 썸 카드는 삭제됨) */
+    const rail=document.createElement('section'); rail.id='mp882Rail'; rail.className='mp882-rail';
+    rail.setAttribute('role','group'); rail.setAttribute('aria-roledescription','캐러셀');
+    rail.setAttribute('aria-label','쉬운 AI+ 교육 카드 3장 · 6초마다 자동으로 넘어갑니다');
+    const track=document.createElement('div'); track.id='mp882Track'; track.className='mp882-track';
+    MINI.forEach((it,si)=>{
+      const sl=document.createElement('button'); sl.type='button'; sl.className='mp882-slide'; sl.dataset.mini=it.k; sl.dataset.idx=String(si);
+      sl.setAttribute('aria-label', it.t+' · '+it.s+' · 상세 설명 열기');
+      sl.innerHTML='<span class="mp882-slide-thumb">'+(SVG_THUMB[it.k]||'')+'</span>'+
+        '<span class="mp882-slide-txt"><strong class="mp882-slide-tt">'+it.t+'</strong><small class="mp882-slide-sub">'+it.s+'</small></span>'+
+        '<span class="mp882-slide-chev" aria-hidden="true">›</span>';
+      sl.addEventListener('click',()=>openSheet(it.k));
+      track.append(sl);
+    });
+    rail.append(track);
+    const bar=document.createElement('div'); bar.className='mp882-railbar';
+    const dots=document.createElement('span'); dots.className='mp882-dots'; dots.setAttribute('aria-label','교육 카드 선택');
+    MINI.forEach((it,si)=>{
+      const d=document.createElement('button'); d.type='button'; d.className='mp882-dot'; d.dataset.go=String(si);
+      d.setAttribute('aria-label','('+(si+1)+'/'+MINI.length+') '+it.t);
+      d.addEventListener('click',()=>{ railIdx=si; paintRail(); armRail(); });
+      dots.append(d);
+    });
+    const prev=document.createElement('button'); prev.type='button'; prev.className='mp882-arrow'; prev.id='mp882Prev'; prev.setAttribute('aria-label','이전 카드'); prev.textContent='‹';
+    prev.addEventListener('click',()=>{ railIdx=(railIdx-1+MINI.length)%MINI.length; paintRail(); armRail(); });
+    const count=document.createElement('button'); count.type='button'; count.className='mp882-railcount'; count.id='mp882Count'; count.setAttribute('aria-label','다음 카드 보기'); count.textContent='1/'+MINI.length;
+    count.addEventListener('click',()=>{ railIdx=(railIdx+1)%MINI.length; paintRail(); armRail(); });
+    const next=document.createElement('button'); next.type='button'; next.className='mp882-arrow'; next.id='mp882Next'; next.setAttribute('aria-label','다음 카드'); next.textContent='›';
+    next.addEventListener('click',()=>{ railIdx=(railIdx+1)%MINI.length; paintRail(); armRail(); });
+    bar.append(dots, count, prev, next);
+    rail.append(bar);
+    rail.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch'){ railHover=true; stopRail(); } });
+    rail.addEventListener('pointerleave',()=>{ railHover=false; railPaused=false; armRail(); });
+    rail.addEventListener('pointerdown',()=>{ railPaused=true; stopRail(); });
+    ['pointerup','pointercancel'].forEach(ev=>rail.addEventListener(ev,()=>{ railPaused=false; armRail(); }));
+    let sx=null, sy=null;
+    track.addEventListener('touchstart',e=>{ const t=e.changedTouches&&e.changedTouches[0]; if(t){ sx=t.clientX; sy=t.clientY; } },{passive:true});
+    track.addEventListener('touchend',e=>{ const t=e.changedTouches&&e.changedTouches[0]; if(!t||sx===null) return; const dx=t.clientX-sx, dy=t.clientY-sy; sx=null; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ railIdx=(railIdx+(dx<0?1:MINI.length-1))%MINI.length; paintRail(); armRail(); } },{passive:true});
+    host.append(rail);
+    /* ② 실전 AI 활용 유튜브 영상 2장 (외부 링크 새 창 · hqdefault + onerror 폴백) */
+    const vs=document.createElement('section'); vs.id='mp884Videos'; vs.className='mp884-videos'; vs.setAttribute('aria-label','실전 AI 활용 유튜브 영상');
+    vs.innerHTML='<div class="mp884-vhead"><strong>실전 AI 활용 영상</strong><small>유튜브 새 창 · 최신</small></div>';
+    const vlist=document.createElement('div'); vlist.className='mp884-vlist';
+    for(const v of AI_VIDEOS){
+      const a=document.createElement('a'); a.className='mp884-vcard'; a.dataset.yt=v.id;
+      a.href='https://www.youtube.com/watch?v='+v.id; a.target='_blank'; a.rel='noopener noreferrer';
+      a.title=v.full+' · '+v.ch; a.setAttribute('aria-label',v.full+' · '+v.ch+' · 유튜브 새 창');
+      a.innerHTML='<span class="mp884-vthumb"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'+
+        '<span class="mp884-vtxt"><span class="mp884-vch">'+v.ch+'</span><strong class="mp884-vtt">'+v.title+'</strong></span>'+
+        '<span class="mp884-vgo" aria-hidden="true">보기 ›</span>';
+      const img=a.querySelector('img');
+      if(img){
+        img.addEventListener('error',()=>{ const th=a.querySelector('.mp884-vthumb'); if(th&&th.firstChild){ th.classList.add('is-fallback'); th.innerHTML='<span class="mp884-vfall" aria-hidden="true">▶</span>'; } });
+        img.addEventListener('load',()=>{ if(img.naturalWidth===0) img.dispatchEvent(new Event('error')); });
+      }
+      vlist.append(a);
     }
+    vs.append(vlist);
+    host.append(vs);
     tabs.after(host);
-    host.addEventListener('click', e=>{ const b=e.target.closest('button[data-mini]'); if(!b) return; openSheet(b.dataset.mini); });
+    paintRail();
+    armRail();
   }
   let sheet=null;
   function ensureSheet(){
@@ -9788,7 +9969,7 @@ try{
     $('mp882SheetTitle').textContent=it.t; $('mp882SheetSub').textContent=it.sheetSub; $('mp882SheetBody').innerHTML=it.body;
     sh.hidden=false; document.documentElement.style.overflow='hidden'; $('mp882SheetBody').scrollTop=0;
   }
-  function closeSheet(){ if(!sheet||sheet.hidden) return; sheet.hidden=true; document.documentElement.style.overflow=''; }
+  function closeSheet(){ if(!sheet||sheet.hidden) return; sheet.hidden=true; document.documentElement.style.overflow=''; try{ armRail(); }catch(e){} }
   document.addEventListener('keydown', e=>{ if(e.key==='Escape'&&sheet&&!sheet.hidden) closeSheet(); });
 
   /* ── 탭 클릭 시 기존 내용(패널)으로 스크롤 — 투자의 신+의 기존 동작과 같은 흐름 ── */
@@ -9838,6 +10019,7 @@ try{
       hookTabs();
     }
     syncTick(m);
+    if(m==='easy'){ try{ if(!railTimer) armRail(); }catch(e){} } else { try{ stopRail(); }catch(e){} }
     layout();
   }
   if(typeof MutationObserver!=='undefined'){
@@ -9849,6 +10031,7 @@ try{
   }
   window.addEventListener('resize', schedule, {passive:true});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(schedule).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{ try{ if(document.hidden) stopRail(); else armRail(); }catch(e){} });
   setInterval(()=>{ try{ sync(); }catch(e){} }, 700);
   sync(); requestAnimationFrame(sync); setTimeout(sync,120); setTimeout(sync,500); setTimeout(sync,1200);
   window.mp882OpenSheet=openSheet; window.mp882CloseSheet=closeSheet;
@@ -9856,6 +10039,116 @@ try{
 })();
 </script>
 
+
+<style id="mp885-easyai-css">
+/* 2026-12-29 (mp885): 쉬운 AI+ — ISA 절세 썸 삭제 · 남은 3장을 6초마다 자동 순환하는 풀폭 슬라이더(#mp882Rail)로 교체 + 아래 실전 AI 유튜브 영상 2장(#mp884Videos).
+   기존 바텀시트(#mp882Sheet)·교육 고지·탭 4메뉴·상단 확인 뱃지는 그대로. */
+#mp882Mini#mp882Mini{
+  display:flex!important;flex-direction:column!important;gap:8px!important;grid-template-columns:none!important;
+  width:100%!important;min-width:0!important;margin:8px 0 0!important;padding:0!important;box-sizing:border-box!important;
+}
+#mp882Rail{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+}
+#mp882Track{
+  display:flex!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important;
+  transition:transform .42s cubic-bezier(.22,.61,.36,1)!important;will-change:transform;
+}
+@media (prefers-reduced-motion: reduce){#mp882Track{transition:none!important}}
+#mp882Track > .mp882-slide{
+  appearance:none;-webkit-appearance:none;
+  flex:0 0 100%!important;width:100%!important;min-width:0!important;
+  display:grid!important;grid-template-columns:minmax(0,128px) minmax(0,1fr) auto!important;align-items:center!important;column-gap:11px!important;
+  margin:0!important;padding:11px 12px 9px 13px!important;box-sizing:border-box!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  text-align:left!important;font:inherit!important;color:#191F28!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#mp882Track > .mp882-slide:active{background:#F7F8FA!important}
+#mp882Track > .mp882-slide:focus-visible{outline:2px solid #1E6B4F!important;outline-offset:-2px!important}
+#mp882Track .mp882-slide-thumb{
+  display:block!important;width:100%!important;min-width:0!important;height:40px!important;border-radius:11px!important;overflow:hidden!important;
+  background:linear-gradient(135deg,#E7F6EF 0%,#F3FAF6 100%)!important;box-sizing:border-box!important;
+}
+#mp882Track .mp882-slide-thumb svg{display:block!important;width:100%!important;height:100%!important}
+#mp882Track .mp882-slide-txt{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+#mp882Track .mp882-slide-tt{
+  display:block!important;min-width:0!important;font-size:15px!important;line-height:1.22!important;font-weight:800!important;
+  letter-spacing:-.035em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#mp882Track .mp882-slide-sub{
+  display:block!important;min-width:0!important;font-size:12px!important;line-height:1.25!important;font-weight:600!important;
+  letter-spacing:-.015em!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#mp882Track .mp882-slide-chev{flex:none!important;font-size:19px!important;font-weight:800!important;line-height:1!important;color:#B0B8C1!important}
+#mp882Rail .mp882-railbar{display:flex!important;align-items:center!important;gap:6px!important;padding:0 10px 9px 13px!important;box-sizing:border-box!important}
+#mp882Rail .mp882-dots{display:inline-flex!important;align-items:center!important;gap:4px!important;flex:1 1 auto!important;min-width:0!important}
+#mp882Rail .mp882-dot{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto!important;width:22px!important;height:22px!important;min-height:0!important;margin:0!important;padding:5px 0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#mp882Rail .mp882-dot::before{content:'';display:block;width:100%;height:3px;border-radius:2px;background:#E5E8EB}
+#mp882Rail .mp882-dot[aria-pressed="true"]::before{background:#1E6B4F}
+#mp882Rail .mp882-dot:focus-visible{outline:2px solid #1E6B4F!important;outline-offset:0!important;border-radius:4px!important}
+#mp882Rail .mp882-railcount{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:24px!important;min-height:24px!important;margin:0!important;padding:0 7px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:7px!important;background:#F2F4F6!important;box-shadow:none!important;
+  font-size:10.5px!important;font-weight:800!important;line-height:1!important;color:#1E6B4F!important;letter-spacing:0!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap!important;
+}
+#mp882Rail .mp882-arrow{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:8px!important;background:#F2F4F6!important;box-shadow:none!important;
+  font-size:15px!important;font-weight:800!important;line-height:1!important;color:#4E5968!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#mp882Rail .mp882-arrow:active,#mp882Rail .mp882-railcount:active{background:#E5E8EB!important}
+#mp882Rail .mp882-arrow:focus-visible,#mp882Rail .mp882-railcount:focus-visible{outline:2px solid #1E6B4F!important;outline-offset:1px!important}
+
+/* ② 실전 AI 활용 유튜브 영상 2장 */
+#mp884Videos{display:flex!important;flex-direction:column!important;gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#mp884Videos .mp884-vhead{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:6px!important;padding:0 4px!important}
+#mp884Videos .mp884-vhead strong{font-size:12px!important;font-weight:800!important;letter-spacing:-.02em!important;color:#14513C!important;white-space:nowrap!important}
+#mp884Videos .mp884-vhead small{font-size:10.5px!important;font-weight:600!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mp884Videos .mp884-vlist{display:flex!important;flex-direction:column!important;gap:6px!important}
+#mp884Videos .mp884-vcard{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  height:56px!important;min-height:56px!important;max-height:56px!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:7px 9px 7px 8px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;border:0!important;border-radius:16px!important;box-shadow:none!important;
+  text-decoration:none!important;color:#191F28!important;overflow:hidden!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#mp884Videos .mp884-vcard:active{background:#F7F8FA!important}
+#mp884Videos .mp884-vcard:focus-visible{outline:2px solid #1E6B4F!important;outline-offset:-2px!important}
+#mp884Videos .mp884-vthumb{
+  position:relative!important;flex:0 0 66px!important;width:66px!important;height:38px!important;border-radius:9px!important;overflow:hidden!important;
+  background:linear-gradient(135deg,#E7F6EF 0%,#D8EFE5 100%)!important;box-sizing:border-box!important;display:block!important;
+}
+#mp884Videos .mp884-vthumb img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important}
+#mp884Videos .mp884-vthumb.is-fallback{display:flex!important;align-items:center!important;justify-content:center!important}
+#mp884Videos .mp884-vfall{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;font-size:15px!important;color:#1E6B4F!important;font-weight:800!important}
+#mp884Videos .mp884-vtxt{flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:2px!important}
+#mp884Videos .mp884-vch{
+  display:inline-block!important;align-self:flex-start!important;max-width:100%!important;
+  font-size:10px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.01em!important;
+  color:#1E6B4F!important;background:#E3F2EB!important;border-radius:5px!important;padding:1px 5px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#mp884Videos .mp884-vtt{
+  display:block!important;min-width:0!important;font-size:12.5px!important;line-height:1.25!important;font-weight:750!important;
+  letter-spacing:-.03em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#mp884Videos .mp884-vgo{
+  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:26px!important;padding:0 8px!important;border-radius:8px!important;background:#E3F2EB!important;color:#1E6B4F!important;
+  font-size:11px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+}
+</style>
 
 <style id="mp883-travel-toss-css">
 /* 2026-12-28 (mp883): 머플 '여행·생활정보' 화면을 '모으다·불리다·투자의 신+·쉬운 AI+'와 같은 토스형으로 통일.
@@ -10136,6 +10429,103 @@ try{
   sync(); requestAnimationFrame(sync); setTimeout(sync,120); setTimeout(sync,500); setTimeout(sync,1200);
   window.mp883={sync,openSub};
 }catch(e){ console.error('mp883',e); }
+})();
+</script>
+<style id="mp885-news-global-css">
+/* 2026-12-29 (mp885): 머플뉴스 — '세계 흐름 해설 영상'(박종훈의 지식한방·삼프로TV 3PROTV) 가로 스와이프 카드 3장.
+   '오늘의 핵심 3선'·'이번 주 마감 일정' 아래, '최신 뉴스' 위. '전체'와 '세계·지정학' 칩에서 표시. 원문 뉴스·교육 고지 8곳은 그대로. */
+html body #mpNewsPage #mpGlobalVideos{display:flex!important;flex-direction:column!important;gap:5px!important;margin:2px 0 0!important;padding:0!important;background:transparent!important}
+html body #mpNewsPage #mpGlobalVideos .mp-live-sech strong{color:#2B4C7E!important}
+html body #mpNewsPage #mpGlobalVideos .mp-live-sech small{color:#6B7F99!important}
+html body #mpNewsPage .mp885-gvrow{
+  display:flex!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:1px 2px 4px!important;margin:0 -2px!important;scroll-snap-type:x mandatory!important;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+}
+html body #mpNewsPage .mp885-gvrow::-webkit-scrollbar{display:none}
+html body #mpNewsPage .mp885-gvcard{
+  flex:0 0 216px!important;width:216px!important;min-width:0!important;display:flex!important;flex-direction:column!important;
+  background:#F7FAF8!important;border:0!important;border-radius:14px!important;overflow:hidden!important;
+  text-decoration:none!important;color:#172b4d!important;scroll-snap-align:start!important;box-sizing:border-box!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+html body #mpNewsPage .mp885-gvcard:active{background:#EFF5F2!important}
+html body #mpNewsPage .mp885-gvcard:focus-visible{outline:2px solid #2B4C7E!important;outline-offset:1px!important}
+html body #mpNewsPage .mp885-gvthumb{position:relative!important;display:block!important;width:100%!important;aspect-ratio:16/9!important;background:linear-gradient(135deg,#E8EEF5 0%,#D5E2F0 100%)!important;overflow:hidden!important}
+html body #mpNewsPage .mp885-gvthumb img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important}
+html body #mpNewsPage .mp885-gvthumb.is-fallback{display:flex!important;align-items:center!important;justify-content:center!important}
+html body #mpNewsPage .mp885-gvfall{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;font-size:24px!important;color:#2B4C7E!important;font-weight:800!important}
+html body #mpNewsPage .mp885-gvch{
+  position:absolute!important;left:7px!important;top:7px!important;display:inline-flex!important;align-items:center!important;
+  height:19px!important;padding:0 7px!important;border-radius:6px!important;background:rgba(25,31,40,.72)!important;color:#FFFFFF!important;
+  font-size:10px!important;font-weight:800!important;letter-spacing:-.01em!important;line-height:1!important;white-space:nowrap!important;
+}
+html body #mpNewsPage .mp885-gvtag{
+  position:absolute!important;right:7px!important;top:7px!important;display:inline-flex!important;align-items:center!important;
+  height:19px!important;padding:0 7px!important;border-radius:6px!important;background:#E8EEF5!important;color:#2B4C7E!important;
+  font-size:10px!important;font-weight:800!important;letter-spacing:-.01em!important;line-height:1!important;white-space:nowrap!important;
+}
+html body #mpNewsPage .mp885-gvbody{display:flex!important;flex-direction:column!important;gap:5px!important;padding:8px 10px 9px!important;min-width:0!important}
+html body #mpNewsPage .mp885-gvtt{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
+  font-size:12.8px!important;font-weight:750!important;line-height:1.32!important;letter-spacing:-.02em!important;color:#172b4d!important;
+  word-break:keep-all!important;overflow-wrap:anywhere!important;min-height:2.64em!important;
+}
+html body #mpNewsPage .mp885-gvmeta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}
+html body #mpNewsPage .mp885-gvdate{font-size:10.5px!important;font-weight:600!important;color:#8a97a6!important;white-space:nowrap!important}
+html body #mpNewsPage .mp885-gvgo{font-size:11.5px!important;font-weight:800!important;color:#2B4C7E!important;white-space:nowrap!important}
+</style>
+<script id="mp885-news-global-js">
+/* 2026-12-29 (mp885): 머플뉴스 '세계 흐름 해설 영상' — 환율·금리·미중/관세 세계경제 해설 3편.
+   채택 영상: 2026-12-29 YouTube oEmbed(제목·채널) + i.ytimg.com/vi/<ID>/hqdefault.jpg HTTP 200 검증 완료.
+   ① sP33AbRrfU4 박종훈의 지식한방 '환율은 언제까지 내릴까? 반드시 주목할 4가지 이벤트' (2026-12-19)
+   ② jSM8ynU4sw0 박종훈의 지식한방 '연준의 도박, 금리 올려 금리 잡겠다고?' (2026-11-28)
+   ③ B7BAL3qFn-0 삼프로TV 3PROTV '트럼프 "중국과 원유 정제 합의 희망" vs 시진핑 "보호주의 안돼"…' (2026-12-14)
+   외부 링크 새 창만 사용(임베드 없음) · 썸네일 실패 시 ▶ 폴백. */
+(()=>{
+'use strict';
+try{
+  const GV=[
+    {id:'sP33AbRrfU4', ch:'지식한방', fullCh:'박종훈의 지식한방', tag:'환율', date:'2026.12.19', title:'환율은 언제까지 내릴까? 반드시 주목할 4가지 이벤트'},
+    {id:'jSM8ynU4sw0', ch:'지식한방', fullCh:'박종훈의 지식한방', tag:'금리', date:'2026.11.28', title:'연준의 도박, 금리 올려 금리 잡겠다고?'},
+    {id:'B7BAL3qFn-0', ch:'삼프로TV', fullCh:'삼프로TV 3PROTV', tag:'미중', date:'2026.12.14', title:'트럼프 "중국과 원유 정제 합의 희망" vs 시진핑 "보호주의 안돼"'}
+  ];
+  function make(){
+    const box=document.createElement('section'); box.id='mpGlobalVideos'; box.className='mp-live-sec'; box.setAttribute('aria-label','세계 흐름 해설 영상');
+    const h=document.createElement('div'); h.className='mp-live-sech';
+    const st=document.createElement('strong'); st.textContent='세계 흐름 해설 영상';
+    const sm=document.createElement('small'); sm.textContent='환율·금리·관세 해설 · 새 창';
+    h.append(st,sm); box.append(h);
+    const row=document.createElement('div'); row.className='mp885-gvrow'; row.id='mpGlobalVideoRow';
+    for(const v of GV){
+      const a=document.createElement('a'); a.className='mp885-gvcard'; a.dataset.yt=v.id;
+      a.href='https://www.youtube.com/watch?v='+v.id; a.target='_blank'; a.rel='noopener noreferrer';
+      a.title=v.title+' · '+v.fullCh;
+      a.setAttribute('aria-label',v.title+' · '+v.fullCh+' · 유튜브 새 창');
+      const th=document.createElement('span'); th.className='mp885-gvthumb';
+      const img=document.createElement('img'); img.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'; img.alt=''; img.loading='lazy'; img.decoding='async'; img.referrerPolicy='no-referrer';
+      img.addEventListener('error',()=>{ if(th.firstChild){ th.classList.add('is-fallback'); th.replaceChildren(); const f=document.createElement('span'); f.className='mp885-gvfall'; f.setAttribute('aria-hidden','true'); f.textContent='▶'; th.append(f); } });
+      img.addEventListener('load',()=>{ if(img.naturalWidth===0) img.dispatchEvent(new Event('error')); });
+      th.append(img);
+      const ch=document.createElement('span'); ch.className='mp885-gvch'; ch.textContent=v.ch;
+      const tg=document.createElement('span'); tg.className='mp885-gvtag'; tg.textContent=v.tag;
+      th.append(ch,tg);
+      const bd=document.createElement('span'); bd.className='mp885-gvbody';
+      const tt=document.createElement('strong'); tt.className='mp885-gvtt'; tt.textContent=v.title;
+      const meta=document.createElement('span'); meta.className='mp885-gvmeta';
+      const dt=document.createElement('span'); dt.className='mp885-gvdate'; dt.textContent=v.date;
+      const go=document.createElement('span'); go.className='mp885-gvgo'; go.textContent='보기 ›';
+      meta.append(dt,go); bd.append(tt,meta);
+      a.append(th,bd); row.append(a);
+    }
+    box.append(row);
+    return box;
+  }
+  window.mp885GlobalVideos=function(cat){
+    if(cat!=='전체'&&cat!=='세계·지정학') return null;
+    try{ return make(); }catch(e){ return null; }
+  };
+}catch(e){ console.error('mp885',e); }
 })();
 </script>
 

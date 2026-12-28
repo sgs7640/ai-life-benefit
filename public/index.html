@@ -2160,7 +2160,7 @@ if(goodsPanel){const h=[...goodsPanel.children].find(e=>e.tagName==='H3'&&e.text
 const tipIds=['fuel','phone','benefit','welfare','housing','travel'];
 const tipNames={fuel:'지역화폐 주유소',phone:'통신비 절약',benefit:'정부지원금',welfare:'맞춤복지',housing:'주거지원',travel:'여행·생활정보',goods:'생활물가 정보'};
 for(const spec of specs)if(tipNames[spec[0]])spec[1]=tipNames[spec[0]];
-function tipsOpen(id='tips'){if(id==='tips'||!tipIds.includes(id)){if(typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(4);return}window.mp616OpenIds(['travel']);return}window.mp616OpenIds(tipIds);if(id!=='fuel')show(id)}
+function tipsOpen(id='tips'){if(id==='tips'||!tipIds.includes(id)){if(typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(2);return}window.mp616OpenIds(['travel']);return}window.mp616OpenIds(tipIds);if(id!=='fuel')show(id)}
 function goodsOpen(){window.mp616OpenIds(['goods'])}
 window.mp614SaveOpen=id=>{if(id==='goods')goodsOpen();else tipsOpen(id==='tips'?'travel':id)};
 coreItems.save=[]; // old category is hidden and has no active menu items
@@ -2324,12 +2324,9 @@ for(const spec of specs){if(spec[0]==='financialPolicy')spec[1]='ISA·IRP';else 
 const oldGoods=byTitle('생활물가 정보')[3];
 const openIds=ids=>()=>window.mp616OpenIds(ids);
 const groups=[
- {title:'지역화폐 주유소',description:'가맹점 확인',icon:'mp637fuel',ids:['fuel'],open:openIds(['fuel'])},
  {title:'통신비 절약',description:'이통3사·알뜰폰',icon:'mp637phone',ids:['phone'],open:openIds(['phone'])},
- {title:'맞춤복지',description:'복지·주거 지원',icon:'mp637welfare',ids:['welfare'],open:openIds(['welfare'])},
- {title:'정부지원금',description:'정부·지자체 지원',icon:'mp637grant',ids:['benefit'],open:openIds(['benefit'])},
- {title:'여행·생활정보',description:'여행비 비교·꿀팁',icon:'mp637travel',ids:['travel'],open:openIds(['travel'])},
- {title:'생활물가정보',description:'다봄·KAMIS·참가격',icon:'mp618market',ids:['goods','mp619Finance'],open:oldGoods},
+ {title:'지원금·복지',description:'복지·주거·정부·지자체 지원',icon:'mp883support',ids:['welfare','benefit'],open:openIds(['welfare','benefit'])},
+ {title:'여행·생활정보',description:'여행비·물가·주유소·꿀팁',icon:'mp637travel',ids:['travel','goods','fuel'],open:openIds(['travel'])},
  {title:'금융·절세',description:'ISA·연금·예적금',icon:'mp618pension',ids:['financialPolicy','pension','mp637Deposit'],open:openIds(['financialPolicy','pension','mp637Deposit'])},
  {title:'숨은 돈 찾기',description:'카드포인트·미환급금',icon:'mp637find',ids:['mp637Find'],open:openIds(['mp637Find'])},
  {title:'AI 맞춤 혜택⁺',description:'나에게 맞는 절약·저축·절세 전략',icon:'mp619ai',ids:['mp619AI'],open:()=>show('mp619AI',false)}
@@ -2342,7 +2339,8 @@ Object.assign(window.mp618LineIcons,{
  mp637travel:'<path d="m3 12 18-7-7 15-3-7zm8 1 10-8"/>',
  mp637find:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M8 10h4m-2-2v4"/>',
  mp619finance:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h5M7 16h7m3-3v5"/>',
- mp619ai:'<path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM19 3v4M17 5h4"/>'
+ mp619ai:'<path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM19 3v4M17 5h4"/>',
+ mp883support:'<path d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9Z"/><path d="M9.5 11h5M12 8.5v5"/>'
 });
 function make(id,title,content){const section=document.createElement('section');section.id=id;section.hidden=true;section.innerHTML='<h2>'+title+'</h2>'+content;panels.append(section);return section}
 specs.push(['mp637Deposit','예·적금 비교'],['mp637Find','숨은 돈 찾기']);
@@ -2366,7 +2364,7 @@ function generate(){if(!$('mp619AIForm').reportValidity())return false;$('mp619P
 $('mp619AIForm').onsubmit=e=>{e.preventDefault();generate()};
 $('mp619AIForm').addEventListener('input',()=>{$('mp619Prompt').value='';$('mp619Status').textContent=''});
 $('mp619Copy').onclick=()=>{if(!$('mp619Prompt').value&&!generate())return;return window.mp636Request.copy($('mp619Prompt').value,$('mp619Prompt'),$('mp619Status'));};
-const HOT_ACCENTS=['#2563eb','#047857','#7c3aed','#b45309','#7c3aed','#d97706','#956519','#1768cf','#1768cf'],HOT_TINTS=['#EDF4FF','#E9F6F0','#F2EEFF','#FCF2E6','#F2EEFF','#FEF4E4','#F7F1E4','#EBF3FE','#EBF3FE'],HOT_RIMS=['#C9DBFB','#BFE3D3','#D8CCFA','#EDD3AE','#D8CCFA','#F2D9A8','#E3D2AF','#C2DAF7','#C2DAF7'];
+const HOT_ACCENTS=['#2563eb','#b45309','#7c3aed','#956519','#1768cf','#1768cf'],HOT_TINTS=['#EDF4FF','#FCF2E6','#F2EEFF','#F7F1E4','#EBF3FE','#EBF3FE'],HOT_RIMS=['#C9DBFB','#EDD3AE','#D8CCFA','#E3D2AF','#C2DAF7','#C2DAF7'];
 const pager=document.createElement('div');pager.id='mp619BuildPager';pager.hidden=true;pager.innerHTML='<button type="button" class="mp690-brandbar mp721-bar" aria-label="머니플러스 · 홈으로 이동"><img class="mp690-badge mp816-logo" src="assets/mplus-brand.png?v=816" alt="" width="24" height="24"><strong class="mp690-name">머니플러스</strong><span class="mp690-sub">· 모으고, 불리고, 돈이 일하는 삶</span></button><div class="mp721-head"><span class="mp721-mark" aria-hidden="true"></span><div class="mp721-copy"><h2 tabindex="0" id="mp619Title"></h2><p><span id="mp619Desc"></span><span id="mp619Count"></span></p></div><button id="mp619Back" type="button">‹ 모으다</button></div>';sub.before(pager);
 pager.querySelector('.mp721-bar').addEventListener('click',()=>{if(typeof window.home==='function')window.home()});
 function current(){if(!body.classList.contains('mp619-build-detail'))return -1;return groups.findIndex(g=>g.ids.some(id=>$(id)&&!$(id).hidden))}
@@ -2984,10 +2982,10 @@ body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637Honey{position:rela
 <script id="mp637SavingsLabels">
 (()=>{
  const {coreSub}=window.mp561Core;
- const names=new Set(['지역화폐 주유소','통신비 절약','맞춤복지','정부지원금','여행·생활정보','생활물가정보','금융·절세','숨은 돈 찾기','AI 맞춤 혜택⁺']);
- const honeyNames=new Set(['지역화폐 주유소','통신비 절약','맞춤복지','정부지원금','여행·생활정보','생활물가정보','금융·절세','숨은 돈 찾기']);
+ const names=new Set(['통신비 절약','지원금·복지','여행·생활정보','금융·절세','숨은 돈 찾기','AI 맞춤 혜택⁺']);
+ const honeyNames=new Set(['통신비 절약','지원금·복지','여행·생활정보','금융·절세','숨은 돈 찾기']);
  const SEEN_KEY='mp-honey-seen-v1';
- const FALLBACK={maxCount:3,manual:[],auto:['지역화폐 주유소','통신비 절약','여행·생활정보'].map(id=>({id,updatedAt:'',expiresAt:''}))};
+ const FALLBACK={maxCount:3,manual:[],auto:['지원금·복지','통신비 절약','여행·생활정보'].map(id=>({id,updatedAt:'',expiresAt:''}))};
  let picks=null,picked=[];
  const norm=s=>(s||'').trim().replace(/\+$/,'⁺');
  const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
@@ -3037,7 +3035,7 @@ body.mp554-core .core-sub.mp637Savings>button.mp637Tile.mp637Honey{position:rela
  }
  new MutationObserver(()=>{
   const rows=[...coreSub.querySelectorAll(':scope > button.mp619Corner')];
-  const active=rows.length===9&&rows.every(x=>names.has(x.querySelector('strong')?.textContent.replace(/\+$/,'⁺')));
+  const active=rows.length===6&&rows.every(x=>names.has(x.querySelector('strong')?.textContent.replace(/\+$/,'⁺')));
   coreSub.classList.toggle('mp637Savings',active);
   if(!active)return;
   for(const x of rows)x.classList.add('mp637Tile');
@@ -3666,9 +3664,9 @@ body.mp722-grow-detail #financeHub>h2{display:none!important}
  }
  if(typeof window.mp614SaveOpen==='function'){
   const origSave=window.mp614SaveOpen;
-  window.mp614SaveOpen=function(id){if(id==='tips'){if(typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(4);return}id='travel'}if((id==='housing'||id==='welfare')&&typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(2);return}return origSave(id)};
+  window.mp614SaveOpen=function(id){if(id==='tips'){if(typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(2);return}id='travel'}if((id==='housing'||id==='welfare')&&typeof window.mp619BuildOpen==='function'){window.mp619BuildOpen(1);return}return origSave(id)};
  }
- if(typeof window.mp619BuildOpen==='function'){window.mp619BuildHousing=()=>window.mp619BuildOpen(2)}
+ if(typeof window.mp619BuildOpen==='function'){window.mp619BuildHousing=()=>window.mp619BuildOpen(1)}
 })();
 </script>
 <style id="mp770-core-home-guide-css">
@@ -5319,7 +5317,7 @@ html body #asset .mp560pager span{font-weight:650!important;color:#5b7268!import
 try{
  const body=document.body;
  const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect(),c=getComputedStyle(el);return r.width>0&&r.height>0&&c.display!=='none'&&c.visibility!=='hidden'&&!el.hidden};
- const BUD=['지역화폐 주유소','통신비 절약','맞춤복지','정부지원금','여행·생활정보','생활물가정보','금융·절세','숨은 돈 찾기','AI 맞춤 혜택⁺'];
+ const BUD=['통신비 절약','지원금·복지','여행·생활정보','금융·절세','숨은 돈 찾기','AI 맞춤 혜택⁺'];
  const nav=document.getElementById('nav');
  function top(){window.scrollTo({top:0,behavior:'instant'})}
  function goBuildList(){if(typeof window.home==='function')window.home();const t=nav&&nav.querySelector('[data-core="build"]');if(t)t.click();top();return true}
@@ -5327,11 +5325,11 @@ try{
  function goMain(k){if(typeof window.home==='function')window.home();const sel={income:'#mp592IncomeTile',mentor:'#mp595MentorTile',easy:'#mp622EasyTile',talk:'[data-extra="talk"]'}[k];const t=nav&&nav.querySelector(sel);if(t)t.click();top();return true}
  function openBuild(i){return typeof window.mp619BuildOpen==='function'?!!window.mp619BuildOpen(i):false}
  function openGrow(i){return typeof window.mp722GrowOpen==='function'?!!window.mp722GrowOpen(i):false}
- /* 화면 순서: 모으다 9 → 불리다 5 → 돈이 돈을 버는 삶+(MM+) → 투자의 신+ → 쉬운 AI+ → 머니톡톡.
+ /* 화면 순서: 모으다 6 → 불리다 5 → 돈이 돈을 버는 삶+(MM+) → 투자의 신+ → 쉬운 AI+ → 머니톡톡.
     마지막 서브의 다음은 같은 메뉴 처음이 아니라 다음 메뉴로 가고, 이전도 역방향으로 이어진다.
     맨 처음(모으다 목록)의 이전 / 맨 끝(머니톡톡)의 다음은 경계에서 멈춘다. */
  window.mp819Step=function(kind,i,dir){
-  if(kind==='build'){if(dir<0)return i>0?openBuild(i-1):goBuildList();return i<8?openBuild(i+1):goGrowList()}
+  if(kind==='build'){if(dir<0)return i>0?openBuild(i-1):goBuildList();return i<5?openBuild(i+1):goGrowList()}
   if(kind==='grow'){if(dir<0)return i>0?openGrow(i-1):goGrowList();return i<4?openGrow(i+1):goMain('income')}
   return undefined;
  };
@@ -5356,7 +5354,12 @@ try{
   const bi=m?-1:(window.mp619Current?window.mp619Current():-1);
   const gi=m?-1:(window.mp722GrowCurrent?window.mp722GrowCurrent():-1);
   const mn=m?null:mainNow();
-  if(bi>=0){bp.hidden=false;setPager(bp,bi===0?'모으다':BUD[bi-1],bi===8?'불리다':BUD[bi+1],(bi+1)+' / 9',()=>window.mp619BuildMove(-1),()=>window.mp619BuildMove(1))}else bp.hidden=true;
+  if(bi>=0){bp.hidden=false;
+   const gs=document.getElementById('goods'),fs=document.getElementById('fuel');
+   const sub=(bi===2&&gs&&!gs.hidden)?'생활물가정보':((bi===2&&fs&&!fs.hidden)?'지역화폐 주유소':'');
+   if(sub){setPager(bp,'여행·생활정보',BUD[bi+1]||null,sub,()=>openBuild(2),()=>window.mp619BuildMove(1))}
+   else{setPager(bp,bi===0?'모으다':BUD[bi-1],bi===5?'불리다':BUD[bi+1],(bi+1)+' / 6',()=>window.mp619BuildMove(-1),()=>window.mp619BuildMove(1))}
+  }else bp.hidden=true;
   if(gi===4){pp.hidden=false;setPager(pp,'자산전망','돈이 돈을 버는 삶+','5 / 5',()=>window.mp722GrowMove(-1),()=>window.mp722GrowMove(1))}else pp.hidden=true;
   if(mn){mp.hidden=false;
    if(mn==='income')setPager(mp,'복리마법','투자의 신+','1 / 4',()=>openGrow(4),()=>window.mp819MainMove(1));
@@ -9025,9 +9028,10 @@ try{
     const top=coreSub.getBoundingClientRect().top;
     if(!(botTop>top)) return;
     let n=4, extra=0;
-    if(m==='gather'){ n=coreSub.querySelectorAll(':scope > button.mp637Tile:not([hidden])').length||9; }
+    if(m==='gather'){ n=coreSub.querySelectorAll(':scope > button.mp637Tile:not([hidden])').length||6; }
     else { const th=$('mp881Themes'); if(th&&th.offsetParent!==null) extra=th.getBoundingClientRect().height+10; }
-    const h=Math.max(46, Math.min(66, Math.floor((botTop-top-extra)/n)));
+    const cap=m==='gather'?104:66;
+    const h=Math.max(46, Math.min(cap, Math.floor((botTop-top-extra)/n)));
     const val=h+'px';
     if(coreSub.style.getPropertyValue('--mp881-row')!==val) coreSub.style.setProperty('--mp881-row', val);
   }
@@ -9060,7 +9064,7 @@ try{
   /* ── ③ 1줄 요약 티커 (6초 · 3개 순환 · 클릭 순환 · 터치 일시정지) ── */
   const GATHER_ITEMS=[
     {b:'절약', bg:'#E3F2EB', fg:'#0E7B5A', t:'고정비 월 10만 원 줄이면 1년 120만 원 종잣돈', go:()=>clickBtn('통신비 절약')},
-    {b:'혜택', bg:'#E4EEFC', fg:'#2563EB', t:'놓치기 쉬운 정부·지자체 지원금 5분이면 확인', go:()=>clickBtn('정부지원금')},
+    {b:'혜택', bg:'#E4EEFC', fg:'#2563EB', t:'놓치기 쉬운 정부·지자체 지원금 5분이면 확인', go:()=>clickBtn('지원금·복지')},
     {b:'원칙', bg:'#F4EEDD', fg:'#8A6A1F', t:'먼저 저축하고 남은 돈으로 쓰는 순서의 힘', go:()=>clickBtn('금융·절세')}
   ];
   const GROW_ITEMS=[
@@ -9847,6 +9851,289 @@ try{
   sync(); requestAnimationFrame(sync); setTimeout(sync,120); setTimeout(sync,500); setTimeout(sync,1200);
   window.mp882OpenSheet=openSheet; window.mp882CloseSheet=closeSheet;
 }catch(e){ console.error('mp882',e); }
+})();
+</script>
+
+
+<style id="mp883-travel-toss-css">
+/* 2026-12-28 (mp883): 머플 '여행·생활정보' 화면을 '모으다·불리다·투자의 신+·쉬운 AI+'와 같은 토스형으로 통일.
+   - 바탕 #F2F4F6 + 순백 둥근 카드(18px · 테두리·그림자·구분선 0)
+   - 맨 위 시돈시 말풍선(aside.mp540-guide) 자리 → 흰 둥근 카드(14px · 46px) 6초 순환 3개 요약 티커(1/3)
+   - 메뉴 7행: 기존 5개 스타일(알뜰·가성비·럭셔리·패키지·스톱오버) + 생활물가정보 + 지역화폐 주유소
+     각 행: [파스텔 아이콘 34px] | 제목 15px 800 + 부제목 12px #8B95A1 | [보기]
+   - ☆ 관심정보 저장 버튼은 메뉴 카드 아래 흰색 풀폭 둥근(14px) 버튼으로 보존
+   - 스타일을 고른 뒤의 입력 화면(.mp645bar·.mp645panel)도 순백 카드로 감싸 깨지지 않게 유지 */
+
+/* ① 화면 바탕 */
+html body #panels > section#travel:not([hidden]){
+  background:#F2F4F6!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#191F28!important;
+}
+html body #panels > section#travel:not([hidden]) > h2{display:none!important}
+
+/* ② 맨 위 1줄 요약 티커 — 기존 시돈시 말풍선 자리를 흰 둥근 카드(14px · 46px)로 */
+html body #panels > section#travel:not([hidden]) > aside.mp540-guide{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;
+  gap:0!important;width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+  margin:6px 0 0!important;padding:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:14px!important;background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
+  overflow:hidden!important;color:#191F28!important;
+}
+html body #panels > section#travel:not([hidden]) > aside.mp540-guide[hidden]{display:none!important}
+html body #panels > section#travel:not([hidden]) > aside.mp540-guide > :not(.mp883-tick){display:none!important}
+.mp883-tick{display:none!important}
+html body #panels > section#travel:not([hidden]) > aside.mp540-guide > .mp883-tick{
+  appearance:none;-webkit-appearance:none;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;
+  width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0 10px 0 9px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;text-align:left!important;
+  font:inherit!important;color:#191F28!important;cursor:pointer;-webkit-tap-highlight-color:transparent!important;
+}
+html body #panels > section#travel:not([hidden]) > aside.mp540-guide > .mp883-tick:active{background:#F7F8FA!important}
+html body #panels > section#travel:not([hidden]) > aside.mp540-guide > .mp883-tick:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+.mp883-badge{
+  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;height:20px!important;padding:0 6px!important;border-radius:6px!important;
+  font-size:10.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;
+  background:var(--mp883-bbg,#E3F2EB)!important;color:var(--mp883-bc,#0E7B5A)!important;
+}
+.mp883-title{
+  flex:1 1 auto!important;min-width:0!important;display:block!important;
+  font-size:clamp(10.4px,2.85vw,11.6px)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.025em!important;
+  color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:left!important;
+}
+.mp883-count{
+  flex:0 0 auto!important;margin-left:1px!important;
+  font-size:10.5px!important;font-weight:750!important;line-height:1!important;color:#8B95A1!important;letter-spacing:0!important;
+}
+
+/* ③ 메뉴 7행 — 순백 18px 카드 한 묶음 · 구분선 0 · 행 높이는 JS --mp883-row */
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]){
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:var(--mp883-row,64px)!important;
+  gap:0!important;row-gap:0!important;column-gap:0!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  margin:8px 0 0!important;padding:0!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style{
+  position:relative!important;
+  display:grid!important;grid-template-columns:34px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;
+  align-content:center!important;align-items:center!important;justify-items:start!important;justify-content:stretch!important;
+  column-gap:12px!important;row-gap:1px!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:var(--mp883-row,64px)!important;min-height:var(--mp883-row,64px)!important;max-height:var(--mp883-row,64px)!important;
+  margin:0!important;padding:0 14px 0 16px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  border:0!important;border-top:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;
+  color:#191F28!important;font:inherit!important;
+  text-align:left!important;white-space:normal!important;overflow:hidden!important;transform:none!important;
+  -webkit-tap-highlight-color:transparent;
+}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style:active{background:#F7F8FA!important;background-color:#F7F8FA!important;transform:none!important}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style:focus-visible{outline:2px solid #191F28!important;outline-offset:-2px!important}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style > .mp645ico{
+  grid-column:1!important;grid-row:1/3!important;align-self:center!important;justify-self:center!important;
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;
+  padding:0!important;box-sizing:border-box!important;border-radius:11px!important;
+  background:#E3F2EB!important;color:#2D8A68!important;
+  font-size:17px!important;line-height:1!important;
+}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style > strong{
+  grid-column:2!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
+  display:block!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;
+  font-size:15px!important;line-height:1.22!important;font-weight:800!important;letter-spacing:-.03em!important;color:#191F28!important;
+  text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style > small{
+  grid-column:2!important;grid-row:2!important;justify-self:start!important;align-self:center!important;
+  display:block!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;
+  font-size:12px!important;line-height:1.25!important;font-weight:600!important;letter-spacing:-.015em!important;color:#8B95A1!important;
+  text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style > .mp883-go{
+  grid-column:3!important;grid-row:1/3!important;align-self:center!important;justify-self:end!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:30px!important;min-width:44px!important;padding:0 10px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:9px!important;background:#F2F4F6!important;color:#191F28!important;
+  font-size:12px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+}
+html body #panels > section#travel:not([hidden]) .mp645styles:not([hidden]) > button.mp645style:active > .mp883-go{background:#E5E8EB!important}
+
+/* ④ ☆ 관심정보 저장 — 메뉴 카드 아래 흰색 풀폭 둥근 버튼 */
+html body #panels > section#travel:not([hidden]) > button.mp580save{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+  width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
+  margin:10px 0 0!important;padding:0 12px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:14px!important;background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
+  color:#191F28!important;font-size:14px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.02em!important;text-align:center!important;
+  cursor:pointer!important;-webkit-tap-highlight-color:transparent;
+}
+html body #panels > section#travel:not([hidden]) > button.mp580save:active{background:#F7F8FA!important}
+
+/* ⑤ 화면 높이 — 메뉴가 화면에 다 들어오면 빈 스크롤 없이(패딩 0), 입력 화면처럼 길면 이동 바 위로 스크롤되게 130px */
+html body.mp883-travel main{padding-bottom:130px!important}
+html body.mp883-travel.mp883-fits main{padding-bottom:0!important}
+
+/* ⑥ 스타일 선택 뒤 입력 화면 — 순백 18px 카드로 감싸 회귀 없이 유지 */
+html body #panels > section#travel:not([hidden]) .mp635 > .mp645bar:not([hidden]){margin:8px 0 0!important}
+html body #panels > section#travel:not([hidden]) .mp635 > .mp645panel:not([hidden]){
+  margin:8px 0 0!important;padding:12px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;border:0!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;
+}
+</style>
+<script id="mp883-travel-toss-js">
+/* 2026-12-28 (mp883): '여행·생활정보' 토스형 화면 JS —
+   ① 공유 시돈시 말풍선(aside.mp540-guide) 안에 3개 요약 티커(6초 순환 · 클릭 순환 · 터치 일시정지)를 넣고
+      문구 폭에 맞춰 글자 크기를 자동 조정(한 줄 유지)
+   ② 메뉴 7행: 기존 5개 스타일 버튼(알뜰·가성비·럭셔리·패키지·스톱오버)에 [보기] 배지를 달고
+      6번째 '생활물가정보' · 7번째 '지역화폐 주유소' 행을 추가해 기존 패널(#goods · #fuel)을 그대로 연다
+   ③ --mp883-row 자동 계산: 7행 메뉴 카드 + '관심정보 저장' 버튼이 페이지 이동 바(#mp819BuildPager) 위에 들어오게 맞춘다.
+   기존 클릭 핸들러·폼·요청문·저장(☆ 관심정보 저장)은 그대로 둔다. */
+(()=>{
+'use strict';
+try{
+  const $=id=>document.getElementById(id);
+  const TRAVEL=$('travel'), bottom=document.querySelector('.bottom');
+  if(!TRAVEL) return;
+  const GUIDE_LABEL='시돈시 경제 길잡이';
+  const GUIDE_TRAVEL_LABEL='여행·생활정보 1줄 요약';
+
+  function vis(e){ return !!(e&&!e.hidden&&e.offsetParent!==null); }
+  function active(){ return vis(TRAVEL); }
+  function guideHost(){ return TRAVEL.querySelector(':scope > aside.mp540-guide'); }
+
+  /* ── ① 1줄 요약 티커 (6초 · 3개 순환 · 클릭 순환 · 터치 일시정지) ── */
+  const ITEMS=[
+    {b:'절약', bg:'#E3F2EB', fg:'#0E7B5A', t:'알뜰·가성비부터 럭셔리·스톱오버까지 여행비 비교'},
+    {b:'물가', bg:'#E4EEFC', fg:'#2563EB', t:'여행 전후 다봄·KAMIS·참가격으로 생활물가 확인'},
+    {b:'저장', bg:'#F4EEDD', fg:'#8A6A1F', t:'마음에 드는 계획은 관심정보 저장에 모아 두기'}
+  ];
+  let tick=null, tickI=0, tickPaused=false, tickHost=null, rotTimer=0;
+  function makeTick(){
+    tick=document.createElement('button'); tick.type='button'; tick.className='mp883-tick';
+    tick.innerHTML='<span class="mp883-badge"></span><span class="mp883-title"></span><span class="mp883-count"></span>';
+    tick.addEventListener('click',()=>{ tickI=(tickI+1)%ITEMS.length; paintTick(); armTick(); });
+    tick.addEventListener('pointerdown',()=>{ tickPaused=true; });
+    ['pointerup','pointercancel','pointerleave','touchend','touchcancel','blur'].forEach(ev=>tick.addEventListener(ev,()=>{ if(tickPaused){ tickPaused=false; armTick(); } }));
+  }
+  function fitTitle(title){
+    title.style.fontSize='';
+    let fs=parseFloat(getComputedStyle(title).fontSize)||11;
+    let guard=0;
+    while(title.scrollWidth>title.clientWidth+1 && guard<14 && fs>8.6){
+      fs=Math.max(8.6, fs-0.3); title.style.fontSize=fs.toFixed(2)+'px'; guard++;
+    }
+  }
+  function paintTick(){
+    if(!tick) return;
+    const it=ITEMS[tickI % ITEMS.length], pos=(tickI % ITEMS.length)+1;
+    const badge=tick.querySelector('.mp883-badge'), title=tick.querySelector('.mp883-title'), count=tick.querySelector('.mp883-count');
+    if(!badge||!title||!count) return;
+    badge.textContent=it.b; badge.style.setProperty('--mp883-bbg', it.bg); badge.style.setProperty('--mp883-bc', it.fg);
+    title.textContent=it.t; count.textContent=pos+'/'+ITEMS.length;
+    tick.setAttribute('aria-label', it.b+' · '+it.t+' ('+pos+'/'+ITEMS.length+') · 누르면 다음 요약');
+    fitTitle(title);
+  }
+  function armTick(){
+    if(rotTimer) clearTimeout(rotTimer);
+    rotTimer=setTimeout(()=>{
+      rotTimer=0;
+      if(!tickPaused && tick && active() && tickHost && tickHost.isConnected && vis(tickHost)){ tickI=(tickI+1)%ITEMS.length; paintTick(); }
+      armTick();
+    },6000);
+  }
+  function syncTick(){
+    if(active()){
+      const host=guideHost(); if(!host) return;
+      if(!tick) makeTick();
+      if(tick.parentNode!==host) host.append(tick);
+      if(tickHost!==host){ tickHost=host; tickI=0; paintTick(); armTick(); }
+      if(host.getAttribute('aria-label')!==GUIDE_TRAVEL_LABEL) host.setAttribute('aria-label', GUIDE_TRAVEL_LABEL);
+    } else if(tick && tick.parentNode){
+      const h=tick.parentNode; tick.remove();
+      if(h.getAttribute('aria-label')!==GUIDE_LABEL) h.setAttribute('aria-label', GUIDE_LABEL);
+      tickHost=null;
+    }
+  }
+
+  /* ── ② 메뉴 7행 장식 + 생활물가정보 · 지역화폐 주유소 행 추가 ── */
+  const EXTRA=[
+    {k:'goods', icon:'🛒', title:'생활물가정보', sub:'다봄·KAMIS·참가격'},
+    {k:'fuel', icon:'⛽', title:'지역화폐 주유소', sub:'가맹점 확인'}
+  ];
+  function openSub(kind){
+    if(kind==='goods'){
+      if(typeof window.mp616OpenIds==='function') window.mp616OpenIds(['goods']);
+      else if(typeof window.mp614SaveOpen==='function') window.mp614SaveOpen('goods');
+    } else if(kind==='fuel'){
+      if(typeof window.mp616OpenIds==='function') window.mp616OpenIds(['fuel']);
+    }
+    try{ window.scrollTo({top:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
+  }
+  function decorateMenu(){
+    const menu=TRAVEL.querySelector('.mp645styles'); if(!menu) return;
+    for(const b of menu.querySelectorAll(':scope > button.mp645style')){
+      if(b.querySelector(':scope > .mp883-go')) continue;
+      const g=document.createElement('span'); g.className='mp883-go'; g.textContent='보기'; g.setAttribute('aria-hidden','true'); b.append(g);
+    }
+    if(!menu.querySelector(':scope > button[data-mp883]')){
+      for(const x of EXTRA){
+        const b=document.createElement('button'); b.type='button'; b.className='mp645style mp883-extra'; b.dataset.mp883=x.k;
+        b.setAttribute('aria-label', x.title+' · '+x.sub);
+        b.innerHTML='<span class="mp645ico" aria-hidden="true">'+x.icon+'</span><strong>'+x.title+'</strong><small>'+x.sub+'</small><span class="mp883-go" aria-hidden="true">보기</span>';
+        menu.append(b);
+      }
+      menu.addEventListener('click', e=>{
+        const b=e.target.closest('button[data-mp883]'); if(!b) return;
+        e.preventDefault(); e.stopPropagation(); openSub(b.dataset.mp883);
+      }, true);
+    }
+  }
+
+  /* ── ③ 행 높이: 7행 메뉴 카드 + 관심정보 저장 버튼이 페이지 이동 바 위에 들어오게 ── */
+  function pagerTop(){
+    const p=$('mp819BuildPager');
+    if(p&&!p.hidden){ const r=p.getBoundingClientRect(); if(r.height>0) return r.top; }
+    if(bottom){ const r=bottom.getBoundingClientRect(); if(r.height>0) return r.top; }
+    return window.innerHeight-74;
+  }
+  function layout(){
+    if(!active()) return;
+    const menu=TRAVEL.querySelector('.mp645styles'); if(!menu||menu.hidden||!menu.offsetParent){ document.body.classList.remove('mp883-fits'); return; }
+    const mr=menu.getBoundingClientRect(); if(!mr.width) return;
+    const docTop=mr.top+window.scrollY;
+    const save=TRAVEL.querySelector(':scope > .mp580save');
+    const saveH=save&&!save.hidden&&save.offsetParent!==null?save.getBoundingClientRect().height+10:0;
+    const n=menu.children.length||7;
+    const avail=pagerTop()-8-docTop-saveH;
+    const natural=Math.floor(avail/n);
+    let row=natural;
+    row=Math.max(48, Math.min(74, row));
+    const val=row+'px';
+    if(menu.style.getPropertyValue('--mp883-row')!==val) menu.style.setProperty('--mp883-row', val);
+    document.body.classList.toggle('mp883-fits', natural>=48);
+  }
+
+  let raf=0;
+  function schedule(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; try{ sync(); }catch(e){ console.error('mp883',e); } }); }
+  function sync(){ const on=active(); document.body.classList.toggle('mp883-travel', on); if(!on) document.body.classList.remove('mp883-fits'); decorateMenu(); syncTick(); layout(); }
+
+  if(typeof MutationObserver!=='undefined'){
+    const mo=new MutationObserver(schedule);
+    mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+    mo.observe(TRAVEL,{attributes:true,attributeFilter:['hidden','class']});
+    const panels=$('panels'); if(panels) mo.observe(panels,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  }
+  document.addEventListener('click',schedule,true);
+  document.addEventListener('keydown',schedule,true);
+  window.addEventListener('resize',schedule,{passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(schedule).catch(()=>{});
+  setInterval(()=>{ try{ sync(); }catch(e){} }, 700);
+  sync(); requestAnimationFrame(sync); setTimeout(sync,120); setTimeout(sync,500); setTimeout(sync,1200);
+  window.mp883={sync,openSub};
+}catch(e){ console.error('mp883',e); }
 })();
 </script>
 

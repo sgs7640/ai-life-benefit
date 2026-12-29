@@ -10022,7 +10022,7 @@ try{
     if(!n) return;
     const avail=pagerTop()-8-tabsDoc-(lower>0?(8+lower):0);
     let row=Math.floor(avail/n);
-    row=Math.max(46, Math.min(66, row));
+    row=Math.max(46, Math.min(m==='easy'?92:66, row)); /* mp887: 쉬운 AI+(4행)만 상한 92 */
     const val=row+'px';
     if(tabs.style.getPropertyValue('--mp882-row')!==val) tabs.style.setProperty('--mp882-row', val);
   }
@@ -10715,10 +10715,14 @@ try{
     img.addEventListener('load',()=>{ if(img.naturalWidth===0) img.dispatchEvent(new Event('error')); });
     const ch=document.createElement('span'); ch.className='mp886-gch'; ch.textContent=esc(v.ch);
     const go=document.createElement('span'); go.className='mp886-ggo'; go.setAttribute('aria-hidden','true'); go.textContent='보기 ›';
-    th.append(img,ch,go);
+    const txt=document.createElement('span'); txt.className='mp886-gtxt';
+    const top=document.createElement('span'); top.className='mp886-gtop';
+    top.append(ch,go);
     const tt=document.createElement('strong'); tt.className='mp886-gtt';
     const tti=document.createElement('span'); tti.className='mp886-gtti'; tti.textContent=esc(v.title); tt.append(tti);
-    a.append(th,tt);
+    txt.append(top,tt);
+    th.append(img);
+    a.append(th,txt);
     return a;
   }
   function paintGather(){
@@ -10903,5 +10907,260 @@ try{
 }catch(e){ console.error('mp886',e); }
 })();
 </script>
+
+
+<style id="mp887-thumb-slim-css">
+/* 2026-12-29 (mp887): 쉬운 AI+ · 모으다 — 사용자 요청 "썸들이 너무커요 메뉴 크게 하고 썸 축소"
+   ① 쉬운 AI+ : 실전 AI 활용 영상 큰 16:9 카드 → 슬림 가로형 카드(좌측 16:9 썸 118×66 · 우측 채널 칩 + 제목 2줄 · 카드 높이 88)
+      · 6초 순환(/2 · ‹ › · 도트 · 호버/터치 일시정지)은 mp886 그대로. 모바일 ≤370 에서는 위쪽 3썸 레일·티커·자료 확인 줄을 슬림하게.
+   ② 모으다 : 생활 재테크 추천 영상 216×168 카드 → 슬림 가로형 카드(좌측 썸 118×66 + 우측 채널 칩·보기 › + 제목 2줄 · 카드 높이 88 · 가로 스와이프 유지)
+   ③ 두 화면 메뉴 행 확대(행 높이는 기존 JS 자동 계산이 남는 공간만큼 채움): 아이콘·글자·[보기] 크기와 여백을 불리다(mp886)와 같은 결로.
+   ④ 불리다·홈·기타 화면은 건드리지 않는다. */
+
+/* ─────────────── ① 쉬운 AI+ : 슬림 가로형 영상 슬라이더 ─────────────── */
+html body #mp622Easy #mp884Videos{gap:5px!important}
+html body #mp622Easy #mp884Videos .mp886-vs{
+  position:relative!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;border-radius:16px!important;overflow:hidden!important;background:#FFFFFF!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vtrack{
+  display:flex!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important;
+  transition:transform .42s cubic-bezier(.22,.61,.36,1)!important;will-change:transform;
+}
+html body #mp622Easy #mp884Videos .mp886-vslide{
+  position:relative!important;flex:0 0 100%!important;width:100%!important;min-width:0!important;
+  height:88px!important;min-height:88px!important;max-height:88px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border-radius:16px!important;overflow:hidden!important;background:#FFFFFF!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vlink{
+  position:static!important;display:grid!important;
+  grid-template-columns:118px minmax(0,1fr) 52px!important;
+  grid-template-rows:20px auto!important;
+  column-gap:10px!important;row-gap:2px!important;
+  align-content:start!important;align-items:start!important;justify-items:start!important;
+  width:100%!important;height:100%!important;min-width:0!important;
+  padding:10px!important;margin:0!important;box-sizing:border-box!important;
+  aspect-ratio:auto!important;border-radius:0!important;background:#FFFFFF!important;
+  text-decoration:none!important;color:#191F28!important;overflow:hidden!important;
+  -webkit-tap-highlight-color:transparent;
+}
+html body #mp622Easy #mp884Videos .mp886-vlink:active{background:#F7F8FA!important}
+html body #mp622Easy #mp884Videos .mp886-vimg{
+  position:static!important;inset:auto!important;
+  grid-column:1!important;grid-row:1/3!important;align-self:center!important;justify-self:start!important;
+  display:block!important;width:118px!important;height:66px!important;min-width:118px!important;max-width:118px!important;
+  max-height:66px!important;object-fit:cover!important;border:0!important;border-radius:12px!important;
+  background:linear-gradient(135deg,#E7F6EF 0%,#D8EFE5 100%)!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vfall{
+  position:static!important;inset:auto!important;
+  grid-column:1!important;grid-row:1/3!important;align-self:center!important;justify-self:start!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:118px!important;height:66px!important;border-radius:12px!important;
+  background:linear-gradient(135deg,#E7F6EF 0%,#D8EFE5 100%)!important;
+  font-size:22px!important;color:#1E6B4F!important;font-weight:800!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vshade{display:none!important}
+html body #mp622Easy #mp884Videos .mp886-vchip{
+  position:static!important;left:auto!important;top:auto!important;
+  grid-column:2!important;grid-row:1!important;align-self:center!important;justify-self:start!important;
+  display:inline-flex!important;align-items:center!important;max-width:100%!important;
+  height:18px!important;padding:0 6px!important;border-radius:6px!important;
+  background:#E3F2EB!important;color:#14513C!important;box-sizing:border-box!important;
+  font-size:10px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vtitle{
+  position:static!important;left:auto!important;right:auto!important;bottom:auto!important;
+  grid-column:2!important;grid-row:2!important;align-self:start!important;justify-self:stretch!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
+  margin:0!important;padding:0!important;background:none!important;text-shadow:none!important;
+  font-size:12.8px!important;font-weight:800!important;line-height:1.26!important;letter-spacing:-.03em!important;
+  color:#191F28!important;word-break:keep-all!important;overflow-wrap:anywhere!important;text-align:left!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vgo{
+  position:static!important;right:auto!important;top:auto!important;
+  grid-column:3!important;grid-row:1!important;align-self:center!important;justify-self:end!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:22px!important;padding:0 7px!important;border-radius:7px!important;
+  background:#E3F2EB!important;color:#1E6B4F!important;box-sizing:border-box!important;
+  font-size:10.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vbar{
+  position:absolute!important;left:138px!important;right:auto!important;bottom:8px!important;top:auto!important;
+  z-index:3!important;display:inline-flex!important;align-items:center!important;gap:3px!important;
+  height:14px!important;padding:0!important;box-sizing:border-box!important;
+  border-radius:0!important;background:transparent!important;
+}
+html body #mp622Easy #mp884Videos .mp886-vdot{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto!important;
+  width:18px!important;height:14px!important;min-height:0!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+html body #mp622Easy #mp884Videos .mp886-vdot::before{content:'';display:block;width:100%;height:3px;border-radius:2px;background:#DDE3E9}
+html body #mp622Easy #mp884Videos .mp886-vdot[aria-pressed="true"]::before{background:#1E6B4F}
+html body #mp622Easy #mp884Videos .mp886-vcount{
+  flex:0 0 auto!important;padding:0 2px!important;background:none!important;
+  font-size:10.5px!important;font-weight:800!important;line-height:1!important;color:#8B95A1!important;letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+html body #mp622Easy #mp884Videos .mp886-varrow{
+  appearance:none;-webkit-appearance:none;position:absolute!important;top:auto!important;bottom:8px!important;
+  transform:none!important;z-index:3!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:8px!important;background:#F2F4F6!important;box-shadow:none!important;
+  color:#4E5968!important;font-size:15px!important;font-weight:800!important;line-height:1!important;
+  cursor:pointer!important;-webkit-tap-highlight-color:transparent;
+}
+html body #mp622Easy #mp884Videos .mp886-varrow.mp886-vnext{right:10px!important;left:auto!important}
+html body #mp622Easy #mp884Videos .mp886-varrow.mp886-vprev{right:40px!important;left:auto!important}
+html body #mp622Easy #mp884Videos .mp886-varrow:active{background:#E5E8EB!important}
+html body #mp622Easy #mp884Videos .mp886-varrow:focus-visible{outline:2px solid #1E6B4F!important;outline-offset:1px!important}
+
+/* ─────────────── ② 모으다 : 슬림 가로형 추천 영상 카드 ─────────────── */
+html body #mp886GatherVideos{gap:4px!important;margin:8px 0 0!important;padding:0 0 2px!important}
+html body #mp886GatherVideos .mp886-grow{
+  display:flex!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:1px 2px 4px!important;margin:0 -2px!important;
+  scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+}
+html body #mp886GatherVideos .mp886-gcard{
+  flex:0 0 80%!important;width:80%!important;min-width:0!important;max-width:none!important;
+  display:grid!important;grid-template-columns:118px minmax(0,1fr)!important;align-items:center!important;
+  column-gap:11px!important;row-gap:0!important;
+  height:88px!important;min-height:88px!important;max-height:88px!important;
+  margin:0!important;padding:8px 10px 8px 8px!important;box-sizing:border-box!important;
+  border-radius:16px!important;background:#FFFFFF!important;border:0!important;box-shadow:none!important;overflow:hidden!important;
+  scroll-snap-align:start!important;text-decoration:none!important;color:#191F28!important;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+html body #mp886GatherVideos .mp886-gcard:active{background:#F7F8FA!important}
+html body #mp886GatherVideos .mp886-gthumb{
+  position:relative!important;display:block!important;width:118px!important;height:66px!important;
+  min-width:118px!important;max-width:118px!important;aspect-ratio:auto!important;
+  border-radius:12px!important;overflow:hidden!important;background:linear-gradient(135deg,#E7F6EF 0%,#D8EFE5 100%)!important;
+  box-sizing:border-box!important;
+}
+html body #mp886GatherVideos .mp886-gthumb img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important}
+html body #mp886GatherVideos .mp886-gtxt{
+  display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;overflow:hidden!important;
+}
+html body #mp886GatherVideos .mp886-gtop{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;min-width:0!important;
+}
+html body #mp886GatherVideos .mp886-gch{
+  position:static!important;left:auto!important;top:auto!important;
+  display:inline-block!important;max-width:calc(100% - 42px)!important;min-width:0!important;
+  height:18px!important;line-height:18px!important;padding:0 6px!important;border-radius:6px!important;
+  background:#E3F2EB!important;color:#14513C!important;box-sizing:border-box!important;
+  font-size:10px!important;font-weight:800!important;letter-spacing:-.01em!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body #mp886GatherVideos .mp886-ggo{
+  position:static!important;right:auto!important;top:auto!important;flex:0 0 auto!important;
+  display:inline-flex!important;align-items:center!important;height:18px!important;padding:0!important;
+  border-radius:0!important;background:transparent!important;color:#1E6B4F!important;
+  font-size:10.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+}
+html body #mp886GatherVideos .mp886-gtt{
+  display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:0!important;margin:0!important;text-align:left!important;
+}
+html body #mp886GatherVideos .mp886-gtt > .mp886-gtti{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
+  height:auto!important;max-height:none!important;line-height:16px!important;
+  font-size:12.3px!important;font-weight:750!important;letter-spacing:-.025em!important;color:#191F28!important;
+  word-break:keep-all!important;overflow-wrap:anywhere!important;text-align:left!important;
+}
+
+/* ─────────────── ③ 메뉴 행 확대 — 쉬운 AI+ 4행 ─────────────── */
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"]{
+  grid-template-columns:38px minmax(0,1fr) auto!important;
+  column-gap:13px!important;row-gap:2px!important;
+  padding:0 15px 0 17px!important;
+}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"] > .mp814Ico{
+  width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;
+  padding:8px!important;border-radius:12px!important;
+}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"] > .mp814Ico svg{
+  width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"] > .mp882-tt{font-size:16px!important}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"] > .mp882-sub{font-size:12.5px!important}
+html body #panels > section#mp622Easy#mp622Easy > #mp622Tabs > button[id^="mp622Tab"] > .mp882-go{
+  height:32px!important;min-width:46px!important;padding:0 11px!important;border-radius:10px!important;font-size:12.5px!important;
+}
+
+/* ─────────────── ③ 메뉴 행 확대 — 모으다 5행 ─────────────── */
+html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > button.mp637Tile.mp618Card{
+  grid-template-columns:40px minmax(0,1fr) auto auto!important;
+  column-gap:13px!important;row-gap:2px!important;
+  padding:0 15px 0 17px!important;
+}
+html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > button.mp637Tile.mp618Card > svg{
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;
+  padding:9px!important;border-radius:12px!important;
+}
+html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > button.mp637Tile.mp618Card > strong{font-size:16.5px!important}
+html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > button.mp637Tile.mp618Card > small{font-size:12.5px!important}
+html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > button.mp637Tile.mp618Card > .mp881-go{
+  height:32px!important;min-width:46px!important;padding:0 11px!important;border-radius:10px!important;font-size:12.5px!important;
+}
+html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > button.mp637Honey > .mp641-honey{
+  width:25px!important;height:25px!important;border-radius:9px!important;font-size:14px!important;
+}
+
+/* ─────────────── ④ 360px 폭(≤370) 슬림 보정 ─────────────── */
+@media (max-width:370px){
+  /* 쉬운 AI+ 상단 1줄 티커 · 자료 확인 줄 · 3썸 레일 슬림 */
+  html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide{
+    height:38px!important;min-height:38px!important;max-height:38px!important;margin-top:4px!important;border-radius:13px!important;
+  }
+  html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide .mp882-badge{height:18px!important;font-size:10px!important}
+  html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide .mp882-title{font-size:11.5px!important}
+  html body #panels > section#mp622Easy#mp622Easy > aside.mp540-guide .mp882-count{font-size:10px!important}
+  html body #mp622Easy .mp624-datestamp{padding:2px 10px!important;font-size:11.5px!important;line-height:1.3!important}
+  html body #mp882Mini#mp882Mini{gap:6px!important}
+  html body #mp882Rail .mp882-slide{
+    padding:7px 11px 5px 12px!important;grid-template-columns:minmax(0,108px) minmax(0,1fr) auto!important;column-gap:10px!important;
+  }
+  html body #mp882Rail .mp882-slide-thumb{height:32px!important;border-radius:9px!important}
+  html body #mp882Rail .mp882-slide-tt{font-size:14px!important}
+  html body #mp882Rail .mp882-slide-sub{font-size:11px!important}
+  html body #mp882Rail .mp882-railbar{padding:0 8px 5px 12px!important;gap:4px!important}
+  html body #mp882Rail .mp882-dot{width:20px!important;height:18px!important;padding:4px 0!important}
+  html body #mp882Rail .mp882-arrow{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;font-size:14px!important}
+  html body #mp882Rail .mp882-railcount{height:22px!important;min-height:22px!important;font-size:10px!important}
+
+  /* 쉬운 AI+ 영상 카드 360 보정 */
+  html body #mp622Easy #mp884Videos{gap:4px!important}
+  html body #mp622Easy #mp884Videos .mp886-vs{max-width:none!important;margin:0!important}
+  html body #mp622Easy #mp884Videos .mp886-vslide{height:84px!important;min-height:84px!important;max-height:84px!important}
+  html body #mp622Easy #mp884Videos .mp886-vlink{
+    grid-template-columns:112px minmax(0,1fr) 50px!important;grid-template-rows:20px auto!important;
+    column-gap:9px!important;row-gap:2px!important;padding:8px!important;
+  }
+  html body #mp622Easy #mp884Videos .mp886-vimg{width:112px!important;height:63px!important;min-width:112px!important;max-width:112px!important;max-height:63px!important}
+  html body #mp622Easy #mp884Videos .mp886-vfall{width:112px!important;height:63px!important}
+  html body #mp622Easy #mp884Videos .mp886-vtitle{font-size:12.3px!important;right:auto!important}
+  html body #mp622Easy #mp884Videos .mp886-vbar{left:129px!important;bottom:6px!important}
+  html body #mp622Easy #mp884Videos .mp886-varrow{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;bottom:6px!important;font-size:14px!important}
+  html body #mp622Easy #mp884Videos .mp886-varrow.mp886-vnext{right:8px!important}
+  html body #mp622Easy #mp884Videos .mp886-varrow.mp886-vprev{right:36px!important}
+
+  /* 모으다 추천 영상 카드 360 보정 */
+  html body #mp886GatherVideos .mp886-gcard{
+    grid-template-columns:112px minmax(0,1fr)!important;column-gap:10px!important;
+    height:84px!important;min-height:84px!important;max-height:84px!important;padding:8px 9px 8px 8px!important;
+  }
+  html body #mp886GatherVideos .mp886-gthumb{width:112px!important;height:63px!important;min-width:112px!important;max-width:112px!important}
+}
+</style>
 
 </body></html>

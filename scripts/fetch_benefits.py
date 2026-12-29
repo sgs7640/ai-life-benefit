@@ -74,3 +74,20 @@ try:
         print(f"WARN: fetch_news.py exited with {result.returncode}; keeping existing news.json")
 except Exception as exc:  # noqa: BLE001
     print(f"WARN: news fetch skipped: {exc}")
+
+# 머플 '모으다 > 생활 재테크 추천 영상' 자동 갱신 — public/data/finance-videos.json
+# 별도 워크플로 수정 없이 이 빌드 단계에서 함께 실행된다. 실패해도 배포는 계속한다(기존 JSON 유지).
+try:
+    import pathlib
+    import subprocess
+    import sys
+
+    fin_script = pathlib.Path(__file__).resolve().parent / "fetch_finance_videos.py"
+    result = subprocess.run([sys.executable, str(fin_script)], timeout=180)
+    if result.returncode != 0:
+        print(
+            f"WARN: fetch_finance_videos.py exited with {result.returncode}; "
+            "keeping existing finance-videos.json"
+        )
+except Exception as exc:  # noqa: BLE001
+    print(f"WARN: finance videos fetch skipped: {exc}")

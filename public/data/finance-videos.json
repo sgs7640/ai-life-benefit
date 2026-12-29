@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29T14:34:47+09:00",
+  "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 확인)",
+  "rule": "생활 재테크·저축·금리·절세·복지·거시 기초만 · 종목 추천/수익 보장/매수·매도 제외",
+  "channels": [
+    {
+      "name": "머니인사이드",
+      "id": "UCxfko2YOD6DODYRGzeOPhIQ"
+    },
+    {
+      "name": "3.1경제독립tv",
+      "id": "UCNlQ2wMsg_mR7brbvOkHrwQ"
+    },
+    {
+      "name": "경제사냥꾼",
+      "id": "UC7usMJDHmtbs_oegmzQKKMA"
+    },
+    {
+      "name": "경제명탐정",
+      "id": "UC1eyYJRpM_g5WBp60mmRwCQ"
+    },
+    {
+      "name": "리스펙 투자플랜",
+      "id": "UC1f_j9wOASvYAvADpwTXT0Q"
+    },
+    {
+      "name": "제도권주식분석 by ETF STUDIO",
+      "id": "UCP7SbLrtO4TwE0hLRquXGqA"
+    },
+    {
+      "name": "소수몽키",
+      "id": "UCC3yfxS5qC6PCwDzetUuEWg"
+    },
+    {
+      "name": "이효석아카데미",
+      "id": "UCxvdCnvGODDyuvnELnLkQWw"
+    }
+  ],
+  "count": 3,
+  "items": [
+    {
+      "id": "MdOpAsEk5Dw",
+      "ch": "머니인사이드",
+      "title": "\"은퇴한 사람들 전부 당했습니다\" 평생 모은 퇴직연금 이렇게 받으면 세금 폭탄 맞습니다 (이영주 대표ㅣ머니로드)",
+      "published": "2026-12-29T14:34:47+09:00",
+      "url": "https://www.youtube.com/watch?v=MdOpAsEk5Dw"
+    },
+    {
+      "id": "QoEob1f5uw8",
+      "ch": "이효석아카데미",
+      "title": "\"제일 중요한 건 연준입니다\"… 2027년 1~2월 안도감 뒤에 물가 고비가 찾아올 수 있습니다",
+      "published": "2026-12-29T14:34:47+09:00",
+      "url": "https://www.youtube.com/watch?v=QoEob1f5uw8"
+    },
+    {
+      "id": "qC7rWWcFMe0",
+      "ch": "3.1경제독립tv",
+      "title": "[3.1복지속보] 🚨 몇만 원 차이로 탈락하신 분, 1월 1일 생계급여 역대 최대 인상! 꼭 다시 신청하세요",
+      "published": "2026-12-29T14:34:47+09:00",
+      "url": "https://www.youtube.com/watch?v=qC7rWWcFMe0"
+    }
+  ]
+}

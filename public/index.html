@@ -8620,7 +8620,7 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav)
 /* 2026-12-28 (mp880): 홈 토스형 개편 JS —
    ① 5대 메뉴 버튼에 [보기] 배지(.mp880-go) 추가(클릭 핸들러·ID·aria는 그대로)
    ② 머플뉴스 최신 2건 카드(#mp880News)를 news.json 실데이터(맞춤복지·생활비 절약·금융·저축·투자정보·생활 꿀팁·미래자산)로 채움 — 하드코딩 없음
-   ③ 남는 높이를 5등분해 메뉴 행 높이(--mp880-row, 56~72px)를 계산(fitHome 과 별개 변수) */
+   ③ 남는 높이를 5등분해 메뉴 행 높이(--mp880-row, 56~96px; mp891에서 상한 72→96)를 계산(fitHome 과 별개 변수) */
 (()=>{
 'use strict';
 try{
@@ -8706,7 +8706,7 @@ try{
       let others=0; for(const g of groups) if(!g.hasNav) others+=g.bottom-g.top;
       const n=groups.length;
       const avail=botTop-rowTop-others-gap*Math.max(0,n-1);
-      const h=Math.max(56,Math.min(72,Math.floor(avail/5)));
+      const h=Math.max(56,Math.min(96,Math.floor(avail/5))); /* mp891(2026-12-30): 슬림 1줄 영상 바로 남는 높이를 5대 메뉴가 채우도록 상한 72→96 */
       const val=h+'px';
       if(row.style.getPropertyValue('--mp880-row')!==val) row.style.setProperty('--mp880-row',val);
     }catch(e){ console.error('mp880',e); }
@@ -11005,105 +11005,109 @@ html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > 
 </style>
 
 
-<style id="mp888-sidonshi-home-slider-css">
-/* 2026-12-30 (mp888): 홈 시돈시 타일(#mp814VideoTile)을 '@sidonshi 공개 최신 영상 6초 자동 슬라이더'로 교체.
-   - 기존 타일 크기·높이(390 88px · ≤370 84px)·썸네일(128×72 · 120×68)·바탕·왼쪽 0px 정렬은 기존 CSS 그대로 두고
-     안쪽 구조([썸네일 128×72] [제목 + ‹ 1/2 › + 본편/쇼츠])만 새로 잡는다.
-   - 토스·미니멀 슬림 톤: 순백 카드 · 회색 라운드 ‹ › 버튼(#F2F4F6) · 연회색 카운터 · 파스텔 없음 · 그림자 0. */
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888,
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888{
-  display:grid!important;
-  grid-template-columns:auto minmax(0,1fr)!important;
-  align-items:center!important;
-  column-gap:12px!important;
-  overflow:hidden!important;
-  cursor:pointer;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 > .mp888-thumblink{
-  display:block!important;flex:none!important;line-height:0!important;
-  width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
-  text-decoration:none!important;color:inherit!important;border-radius:11px!important;outline:none!important;
-  -webkit-tap-highlight-color:transparent;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 > .mp888-thumblink:focus-visible{
-  outline:2px solid #165B3A!important;outline-offset:2px!important;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp814-thumb{position:relative!important;display:block!important;overflow:hidden!important}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-img{
-  position:absolute!important;inset:0!important;display:block!important;
-  width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;
-  opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-img.is-on{opacity:1!important}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp814-copy.mp888-body{
-  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
-  gap:5px!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-titlelink{
-  display:block!important;max-width:100%!important;min-width:0!important;width:auto!important;
-  margin:0!important;padding:0!important;text-decoration:none!important;color:inherit!important;
-  border-radius:6px!important;outline:none!important;-webkit-tap-highlight-color:transparent;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-titlelink:focus-visible{
-  outline:2px solid #165B3A!important;outline-offset:2px!important;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp814-copy strong.mp888-title{
-  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
-  font-size:14.5px!important;font-weight:800!important;line-height:1.25!important;letter-spacing:-.03em!important;color:#191F28!important;
-  white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;
-  word-break:keep-all!important;overflow-wrap:normal!important;text-align:left!important;
-  max-width:100%!important;margin:0!important;padding:0!important;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-ctrl{
-  display:inline-flex!important;align-items:center!important;gap:2px!important;flex:0 0 auto!important;
-  height:26px!important;min-height:26px!important;margin:0!important;padding:0!important;
-}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-arrow{
-  appearance:none;-webkit-appearance:none;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important;
-  margin:0!important;padding:0 0 2px!important;box-sizing:border-box!important;
-  border:0!important;border-radius:9px!important;background:#F2F4F6!important;background-image:none!important;box-shadow:none!important;
-  color:#4E5968!important;font:inherit!important;font-size:16px!important;font-weight:800!important;line-height:1!important;
+<style id="mp891-slim-videobar-css">
+/* 2026-12-30 (mp891): 머플 홈 시돈시 영상 슬라이더 카드(mp888)를 '아주 심플한 슬림 1줄 자동넘김 바'로 교체.
+   - 위치: 뉴스라인(#mp831Ticker) 바로 아래(2행) 그대로.
+   - 모양: 높이 42px(≤370 40px) · 순백 #FFFFFF · 아주 연한 테두리 rgba(15,23,42,.06) · border-radius 12px.
+     [작은 썸 52×30 · radius 6px · object-fit:cover · 실패 시 연회색+▶] [제목 1줄 말줄임 13px/600] [1/2(10.5px #94a3b8) ›]
+   - 기존 ‹ 1/2 › 버튼 · 쇼츠 배지 · 88px 높이/18px 라운드는 쓰지 않는다(마크업에 해당 클래스 없음).
+   - 데이터(public/data/sidonshi-videos.json) · 6초 자동 순환 · 0.3s 페이드 · 호버/터치 일시정지 · 좌우 스와이프 · 클릭 시 유튜브 새 창. */
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp891,
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891{
+  grid-area:2 / 1 / auto / -1!important;
+  display:block!important;
+  position:relative!important;
+  justify-self:stretch!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border:1px solid rgba(15,23,42,.06)!important;
+  border-radius:12px!important;
+  background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;outline:0!important;
+  overflow:hidden!important;column-gap:0!important;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-arrow:active{background:#E5E8EB!important}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-arrow:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-count{
-  display:inline-block!important;min-width:22px!important;margin:0 1px!important;padding:0!important;
-  text-align:center!important;font-size:11px!important;font-weight:750!important;line-height:1!important;
-  color:#8B95A1!important;letter-spacing:0!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;
-  background:none!important;
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891[hidden]{display:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp891:active{background:#F7F8FA!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp891:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important;border-radius:12px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 > .mp891-link{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:10px!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0 11px 0 5px!important;box-sizing:border-box!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  text-decoration:none!important;color:inherit!important;outline:none!important;
+  -webkit-tap-highlight-color:transparent;
 }
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-type{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  height:20px!important;margin:0 0 0 5px!important;padding:0 6px!important;box-sizing:border-box!important;
-  border-radius:6px!important;background:#F7F8FA!important;
-  font-size:10px!important;font-weight:750!important;line-height:1!important;letter-spacing:-.01em!important;
-  color:#8B95A1!important;white-space:nowrap!important;
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 > .mp891-link:focus-visible{outline:2px solid #165B3A!important;outline-offset:-3px!important;border-radius:9px!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-thumb{
+  position:relative!important;display:block!important;flex:none!important;
+  width:52px!important;height:30px!important;min-width:52px!important;min-height:30px!important;max-width:52px!important;max-height:30px!important;
+  aspect-ratio:auto!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:6px!important;overflow:hidden!important;
+  background:#E5E8EB!important;
 }
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888.mp888-single .mp888-ctrl{display:none!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;
+  border:0!important;border-radius:6px!important;
+  opacity:0!important;transition:opacity .3s ease!important;pointer-events:none!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-img.is-on{opacity:1!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-img[data-ok="0"]{opacity:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-fallback{
+  position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0 0 0 1px!important;box-sizing:border-box!important;
+  font-size:11px!important;line-height:1!important;color:#94a3b8!important;
+  opacity:1!important;transition:opacity .3s ease!important;pointer-events:none!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-thumb.is-ok .mp891-fallback{opacity:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-title{
+  display:block!important;min-width:0!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;
+  font-size:13px!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.02em!important;
+  color:#191F28!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  text-align:left!important;word-break:normal!important;overflow-wrap:normal!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-meta{
+  display:inline-flex!important;align-items:center!important;gap:3px!important;flex:0 0 auto!important;
+  margin:0!important;padding:0!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-count{
+  display:inline-block!important;margin:0!important;padding:0!important;
+  font-size:10.5px!important;font-weight:600!important;line-height:1!important;letter-spacing:0!important;
+  color:#94a3b8!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-chev{
+  display:inline-block!important;margin:-1px 0 0!important;padding:0!important;
+  font-size:15px!important;font-weight:600!important;line-height:1!important;color:#C4CBD3!important;
+}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891.mp891-single .mp891-count{visibility:hidden!important}
 @media (max-width:370px){
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-arrow{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;max-width:24px!important;max-height:24px!important;font-size:15px!important}
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-ctrl{height:24px!important;min-height:24px!important}
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp814-copy.mp888-body{gap:4px!important}
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp814-copy strong.mp888-title{font-size:14px!important}
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-type{height:19px!important;font-size:9.6px!important;margin-left:4px!important;padding:0 5px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp891,
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891{height:40px!important;min-height:40px!important;max-height:40px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 > .mp891-link{column-gap:9px!important;padding:0 10px 0 4px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-title{font-size:12.6px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-thumb{width:50px!important;min-width:50px!important;max-width:50px!important;height:29px!important;min-height:29px!important;max-height:29px!important}
 }
-@keyframes mp888In{from{opacity:0}to{opacity:1}}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888.mp888-anim .mp888-title{animation:mp888In .28s ease both!important}
+@keyframes mp891In{from{opacity:0}to{opacity:1}}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891.mp891-anim .mp891-title{animation:mp891In .3s ease both!important}
 @media (prefers-reduced-motion:reduce){
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888 .mp888-img{transition:none!important}
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp888.mp888-anim .mp888-title{animation:none!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891 .mp891-img{transition:none!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile.mp891.mp891-anim .mp891-title{animation:none!important}
 }
 </style>
 
-<script id="mp888-sidonshi-home-slider-js">
-/* 2026-12-30 (mp888): 머플 홈 시돈시 타일(#mp814VideoTile)을 '@sidonshi 공개 최신 영상 6초 자동 슬라이더'로 교체.
-   - 데이터: public/data/sidonshi-videos.json → 라이브 ./data/sidonshi-videos.json (배열 맨 앞에 1줄만 추가하면 최신순 최대 4개 자동 반영)
-   - 6초 자동 순환 · 0.28s 교차 페이드 · ‹ › 버튼 · 좌우 스와이프 · 마우스 호버/터치 시 일시정지 · 카드(썸·제목) 탭 시 해당 유튜브 영상 새 창
-   - 기존 mp862 2장 로테이션(KTV 민트 카드)은 비활성(mp862 스크립트 스텁). 크기·높이(390 88px / ≤370 84px)는 기존 CSS 그대로.
-   - mp814 스크립트가 만든 타일은 복제 없이 새 노드로 교체해 mp814 클릭 핸들러·paintHome 덮어쓰기에서 분리한다. */
+<script id="mp891-slim-videobar-js">
+/* 2026-12-30 (mp891): 머플 홈 시돈시 영상 슬라이더 카드(mp888) → '아주 심플한 슬림 1줄 자동넘김 바'.
+   - 데이터: public/data/sidonshi-videos.json → 라이브 ./data/sidonshi-videos.json (배열 맨 앞에 1줄만 추가하면 최신순 최대 4개 자동 반영, 파일은 그대로 읽기만 함)
+   - 6초 자동 순환 · 0.3s 썸네일 교차 페이드 · 호버/터치 누름 일시정지 · 좌우 스와이프(36px) · 바 어디를 탭해도 현재 유튜브 영상 새 창
+   - 썸네일 로드 실패 시 연회색+▶ 폴백(.mp891-thumb.is-ok 미부여)
+   - 기존 mp814 타일은 복제 없이 새 노드로 교체해 mp814 클릭 핸들러·paintHome 덮어쓰기에서 분리한다. id(#mp814VideoTile)와 2행 배치는 그대로. */
 (()=>{
 'use strict';
 try{
@@ -11113,8 +11117,7 @@ try{
     {id:'R4O9U6RHQJM',title:'퇴직 1년 전, 코딩 0%로 3주 만에 앱 3개 만들었습니다 #Shorts',label:'3주 앱 제작기 핵심 요약',type:'쇼츠',publishedAt:'2026-12-27T05:41:21+09:00',url:'https://www.youtube.com/shorts/R4O9U6RHQJM',thumbnail:'https://i.ytimg.com/vi/R4O9U6RHQJM/hqdefault.jpg'},
     {id:'cu-guQte--M',title:'정년 1년 앞둔 축산전문가 34년, 코딩 0%로 AI와 3주 만에 실제 앱 만들었습니다',label:'비전문가 3주 앱 제작기',type:'본편',publishedAt:'2026-12-26T09:00:08+09:00',url:'https://youtu.be/cu-guQte--M',thumbnail:'https://i.ytimg.com/vi/cu-guQte--M/hqdefault.jpg'}
   ];
-  const YT_MINI_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E06C6C" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>';
-  const ST={items:[],i:0,timer:0,hover:false,pressed:false,built:false,tile:null,front:'A',swiped:false,lastKey:''};
+  const ST={items:[],i:0,timer:0,hover:false,pressed:false,pressedTouch:false,built:false,tile:null,front:'A',swiped:false,lastKey:''};
   const reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
   const safeUrl=u=>{try{const p=new URL(String(u||''));return p.protocol==='https:'?p.href:''}catch{return ''}};
   const txt=s=>String(s==null?'':s).trim();
@@ -11143,53 +11146,34 @@ try{
   function build(){
     if(ST.built) return true;
     const old=$('mp814VideoTile'); if(!old||!old.parentElement) return false;
-    if(old.dataset&&old.dataset.mp888==='1') return false;
+    if(old.dataset&&old.dataset.mp891==='1') return false;
     const tile=document.createElement('div');
-    tile.id='mp814VideoTile'; tile.className='mp814-home mp888'; tile.dataset.mp888='1';
+    tile.id='mp814VideoTile'; tile.className='mp814-home mp891'; tile.dataset.mp891='1';
     tile.setAttribute('role','group'); tile.setAttribute('aria-roledescription','슬라이드'); tile.setAttribute('aria-label','시돈시 최근 영상');
-    tile.innerHTML='<a class="mp888-thumblink" href="#" target="_blank" rel="noopener noreferrer">'+
-        '<span class="mp814-thumb">'+
-          '<img class="mp888-img mp888-imgA is-on" alt="" width="480" height="360" decoding="async">'+
-          '<img class="mp888-img mp888-imgB" alt="" aria-hidden="true" width="480" height="360" decoding="async">'+
-          '<span class="mp-srcchip"><span class="mp-srcchip-yt" aria-hidden="true">'+YT_MINI_SVG+'</span><span class="mp-srcchip-tx">시돈시</span></span>'+
+    tile.innerHTML='<a class="mp891-link" href="#" target="_blank" rel="noopener noreferrer">'+
+        '<span class="mp891-thumb">'+
+          '<img class="mp891-img mp891-imgA is-on" alt="" width="104" height="60" decoding="async">'+
+          '<img class="mp891-img mp891-imgB" alt="" aria-hidden="true" width="104" height="60" decoding="async">'+
+          '<span class="mp891-fallback" aria-hidden="true">▶</span>'+
         '</span>'+
-      '</a>'+
-      '<div class="mp814-copy mp888-body">'+
-        '<a class="mp888-titlelink" href="#" target="_blank" rel="noopener noreferrer"><strong class="mp888-title"></strong></a>'+
-        '<div class="mp888-ctrl">'+
-          '<button type="button" class="mp888-arrow mp888-prev" aria-label="이전 영상">‹</button>'+
-          '<span class="mp888-count" aria-live="polite" aria-atomic="true"></span>'+
-          '<button type="button" class="mp888-arrow mp888-next" aria-label="다음 영상">›</button>'+
-          '<span class="mp888-type" aria-hidden="true"></span>'+
-        '</div>'+
-      '</div>';
+        '<strong class="mp891-title"></strong>'+
+        '<span class="mp891-meta" aria-hidden="true"><span class="mp891-count"></span><span class="mp891-chev">›</span></span>'+
+      '</a>';
     old.replaceWith(tile);
     ST.tile=tile; ST.built=true; ST.front='A'; ST.lastKey='';
-    const linkA=tile.querySelector('.mp888-thumblink'), linkT=tile.querySelector('.mp888-titlelink');
-    const imgA=tile.querySelector('.mp888-imgA'), imgB=tile.querySelector('.mp888-imgB');
-    const prev=tile.querySelector('.mp888-prev'), next=tile.querySelector('.mp888-next');
-    prev.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); go(-1); });
-    next.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); go(1); });
-    /* 카드 빈 곳 탭도 현재 영상 열기 (‹ › 버튼·링크 제외) */
-    tile.addEventListener('click',e=>{
-      if(e.target.closest('.mp888-ctrl')) return;
-      if(e.target.closest('a')) return;
-      const it=ST.items[ST.i]; if(it) window.open(it.url,'_blank','noopener,noreferrer');
-    });
     /* 스와이프 직후 링크 클릭(=영상 열림) 방지 */
     tile.addEventListener('click',e=>{
-      if(ST.swiped&&e.target.closest('a')){ e.preventDefault(); e.stopPropagation(); }
-      ST.swiped=false;
+      if(ST.swiped){ e.preventDefault(); e.stopPropagation(); ST.swiped=false; }
     },true);
     /* 마우스 호버 / 터치 누름 일시정지 */
     tile.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch'){ ST.hover=true; stop(); } });
     tile.addEventListener('pointerleave',()=>{ ST.hover=false; ST.pressed=false; arm(); });
     tile.addEventListener('pointerdown',e=>{ if(e.pointerType!=='touch'){ ST.pressed=true; stop(); } });
     tile.addEventListener('pointerup',e=>{ if(e.pointerType!=='touch'){ ST.pressed=false; arm(); } });
-    tile.addEventListener('pointercancel',()=>{ ST.pressed=false; arm(); });
+    tile.addEventListener('pointercancel',()=>{ if(!ST.pressedTouch){ ST.pressed=false; arm(); } });
     /* 터치: 누르면 정지, 좌우 스와이프(36px 이상)로 이전/다음 */
     let sx=null, sy=null;
-    tile.addEventListener('touchstart',e=>{ const t=e.changedTouches&&e.changedTouches[0]; if(t){ sx=t.clientX; sy=t.clientY; } ST.pressed=true; ST.swiped=false; stop(); },{passive:true});
+    tile.addEventListener('touchstart',e=>{ const t=e.changedTouches&&e.changedTouches[0]; if(t){ sx=t.clientX; sy=t.clientY; } ST.pressed=true; ST.pressedTouch=true; ST.swiped=false; stop(); },{passive:true});
     tile.addEventListener('touchmove',e=>{
       if(sx===null) return; const t=e.changedTouches&&e.changedTouches[0]; if(!t) return;
       const dx=t.clientX-sx, dy=t.clientY-sy;
@@ -11197,14 +11181,22 @@ try{
     },{passive:false});
     tile.addEventListener('touchend',e=>{
       const t=e.changedTouches&&e.changedTouches[0];
-      if(sx!==null&&t){ const dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ ST.swiped=true; go(dx<0?1:-1); } }
-      sx=null; sy=null; ST.pressed=false; arm();
+      if(sx!==null&&t){ const dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ ST.swiped=true; go(dx<0?1:-1); setTimeout(()=>{ ST.swiped=false; },450); } }
+      sx=null; sy=null; ST.pressed=false; ST.pressedTouch=false; arm();
     },{passive:true});
-    tile.addEventListener('touchcancel',()=>{ sx=null; ST.pressed=false; arm(); },{passive:true});
+    tile.addEventListener('touchcancel',()=>{ sx=null; ST.pressed=false; ST.pressedTouch=false; arm(); },{passive:true});
     document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); else arm(); });
     if(reduce&&reduce.addEventListener) reduce.addEventListener('change',arm);
     window.addEventListener('resize',()=>setTimeout(arm,60),{passive:true});
     return true;
+  }
+
+  function syncFallback(){
+    const tile=ST.tile; if(!tile) return;
+    const cur=tile.querySelector('.mp891-img.is-on'), th=tile.querySelector('.mp891-thumb');
+    if(!cur||!th) return;
+    const ok=cur.dataset.ok==='1'&&cur.complete&&cur.naturalWidth>0;
+    th.classList.toggle('is-ok',!!ok);
   }
 
   function paint(animate,force){
@@ -11214,31 +11206,32 @@ try{
     const it=ST.items[ST.i];
     const key=it.id+'|'+ST.i+'|'+n;
     if(!force&&key===ST.lastKey&&animate!==true) return;
-    const linkA=tile.querySelector('.mp888-thumblink'), linkT=tile.querySelector('.mp888-titlelink');
-    const imgA=tile.querySelector('.mp888-imgA'), imgB=tile.querySelector('.mp888-imgB');
-    const title=ST.tile.querySelector('.mp888-title');
-    const count=tile.querySelector('.mp888-count'), type=tile.querySelector('.mp888-type');
+    const link=tile.querySelector('.mp891-link');
+    const imgA=tile.querySelector('.mp891-imgA'), imgB=tile.querySelector('.mp891-imgB');
+    const title=tile.querySelector('.mp891-title');
+    const count=tile.querySelector('.mp891-count');
     const cnt=(ST.i+1)+'/'+n;
     const label=it.label+' · '+(it.type?it.type+' · ':'')+'유튜브에서 보기 ('+cnt+')';
-    for(const a of [linkA,linkT]){ a.href=it.url; a.setAttribute('aria-label',label); a.title=it.title+' ('+cnt+')'; }
-    if(linkA.getAttribute('aria-label')!==label) linkA.setAttribute('aria-label',label);
-    /* 썸네일 교차 페이드 */
+    link.href=it.url; link.setAttribute('aria-label',label); link.title=it.title+' ('+cnt+')';
+    /* 썸네일 교차 페이드 + 실패 시 ▶ 폴백 */
     const cur=ST.front==='A'?imgA:imgB, nxt=ST.front==='A'?imgB:imgA;
     if(!animate||ST.lastKey===''){
+      cur.dataset.ok=''; cur.onload=()=>{ cur.dataset.ok='1'; syncFallback(); }; cur.onerror=()=>{ cur.dataset.ok='0'; syncFallback(); };
       cur.src=it.thumbnail; cur.alt=''; cur.classList.add('is-on'); nxt.classList.remove('is-on');
-      if(!nxt.getAttribute('src')) nxt.src=it.thumbnail; /* 빈 src(깨진 이미지 0) 방지 — 뒤 레이어도 같은 썸으로 채워 둠 */
+      if(!nxt.getAttribute('src')){ nxt.src=it.thumbnail; }
+      if(cur.complete&&cur.naturalWidth>0) cur.dataset.ok='1';
+      syncFallback();
     } else if(cur.getAttribute('src')!==it.thumbnail){
-      const reveal=()=>{ if(!ST.tile) return; if(ST.items[ST.i]!==it) return; nxt.classList.add('is-on'); cur.classList.remove('is-on'); ST.front=ST.front==='A'?'B':'A'; };
-      nxt.onload=reveal; nxt.onerror=reveal;
+      const reveal=()=>{ if(!ST.tile) return; if(ST.items[ST.i]!==it) return; nxt.classList.add('is-on'); cur.classList.remove('is-on'); ST.front=ST.front==='A'?'B':'A'; syncFallback(); };
+      nxt.dataset.ok=''; nxt.onload=()=>{ nxt.dataset.ok='1'; reveal(); }; nxt.onerror=()=>{ nxt.dataset.ok='0'; reveal(); };
       nxt.src=it.thumbnail;
-      if(nxt.complete&&nxt.naturalWidth>0) reveal();
+      if(nxt.complete&&nxt.naturalWidth>0){ nxt.dataset.ok='1'; reveal(); }
     }
     if(title.textContent!==it.label) title.textContent=it.label;
     if(count.textContent!==cnt) count.textContent=cnt;
-    if(type){ const tp=it.type||''; if(type.textContent!==tp) type.textContent=tp; type.style.display=tp?'':'none'; }
-    tile.classList.toggle('mp888-single',n<2);
+    tile.classList.toggle('mp891-single',n<2);
     if(animate&&ST.lastKey!==''){
-      tile.classList.remove('mp888-anim'); void tile.offsetWidth; tile.classList.add('mp888-anim');
+      tile.classList.remove('mp891-anim'); void tile.offsetWidth; tile.classList.add('mp891-anim');
     }
     tile.setAttribute('aria-label','시돈시 최근 영상 ('+cnt+')');
     ST.lastKey=key;
@@ -11274,7 +11267,7 @@ try{
     else if(!ST.tile||!ST.tile.isConnected){ ST.built=false; ST.tile=null; stop(); }
     else { if(visible()){ if(!ST.timer) arm(); } }
   }
-  function schedule(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; try{ sync(); }catch(e){ console.error('mp888',e); } }); }
+  function schedule(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; try{ sync(); }catch(e){ console.error('mp891',e); } }); }
   if(typeof MutationObserver!=='undefined'){
     new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
   }
@@ -11287,8 +11280,8 @@ try{
     applyData(normalize(d));
   }).catch(()=>{});
 
-  window.mp888={get items(){return ST.items;},get index(){return ST.i;},get timer(){return ST.timer;},go,arm,stop,get built(){return ST.built;},build,paint};
-}catch(e){ console.error('mp888',e); }
+  window.mp891={get items(){return ST.items;},get index(){return ST.i;},get timer(){return ST.timer;},go,arm,stop,get built(){return ST.built;},build,paint};
+}catch(e){ console.error('mp891',e); }
 })();
 </script>
 

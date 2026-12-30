@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T14:34:47+09:00",
+  "updatedAt": "2026-12-30T19:38:06+09:00",
   "source": "YouTube 공개 피드 자동 갱신 (videos.xml/채널 페이지 · oEmbed 200 확인)",
   "rule": "생활 재테크·저축·금리·절세·복지·거시 기초만 · 종목 추천/수익 보장/매수·매도 제외",
   "channels": [
@@ -35,30 +35,38 @@
     {
       "name": "이효석아카데미",
       "id": "UCxvdCnvGODDyuvnELnLkQWw"
+    },
+    {
+      "name": "박곰희TV",
+      "id": "UCr7XsrSrvAn_WcU4kF99bbQ"
+    },
+    {
+      "name": "월급쟁이부자들TV",
+      "id": "UCDSj40X9FFUAnx1nv7gQhcA"
     }
   ],
   "count": 3,
   "items": [
     {
-      "id": "MdOpAsEk5Dw",
+      "id": "vYDTxBbHVdw",
       "ch": "머니인사이드",
-      "title": "\"은퇴한 사람들 전부 당했습니다\" 평생 모은 퇴직연금 이렇게 받으면 세금 폭탄 맞습니다 (이영주 대표ㅣ머니로드)",
-      "published": "2026-12-29T14:34:47+09:00",
-      "url": "https://www.youtube.com/watch?v=MdOpAsEk5Dw"
+      "title": "\"이제 1단계다\" 쿠바 때린 트럼프, 앞으로 진짜 후폭풍이 시작된다 I 오분경제",
+      "published": "2026-12-30T19:38:06+09:00",
+      "url": "https://www.youtube.com/watch?v=vYDTxBbHVdw"
     },
     {
-      "id": "QoEob1f5uw8",
-      "ch": "이효석아카데미",
-      "title": "\"제일 중요한 건 연준입니다\"… 2027년 1~2월 안도감 뒤에 물가 고비가 찾아올 수 있습니다",
-      "published": "2026-12-29T14:34:47+09:00",
-      "url": "https://www.youtube.com/watch?v=QoEob1f5uw8"
+      "id": "drPYzCRbcls",
+      "ch": "월급쟁이부자들TV",
+      "title": "강남·마포 거래 절벽인데 정반대 상황… 12억 신고가부터 6억 실수요까지 몰린 현장 상황ㅣ주간부동산",
+      "published": "2026-12-30T19:38:06+09:00",
+      "url": "https://www.youtube.com/watch?v=drPYzCRbcls"
     },
     {
-      "id": "qC7rWWcFMe0",
+      "id": "hTDGIVTmffQ",
       "ch": "3.1경제독립tv",
-      "title": "[3.1복지속보] 🚨 몇만 원 차이로 탈락하신 분, 1월 1일 생계급여 역대 최대 인상! 꼭 다시 신청하세요",
-      "published": "2026-12-29T14:34:47+09:00",
-      "url": "https://www.youtube.com/watch?v=qC7rWWcFMe0"
+      "title": "[3.1복지속보] 📢 기초연금 290만 명은 한 푼도 안 오릅니다! 나는 몇 번째 칸?",
+      "published": "2026-12-30T19:38:06+09:00",
+      "url": "https://www.youtube.com/watch?v=hTDGIVTmffQ"
     }
   ]
 }

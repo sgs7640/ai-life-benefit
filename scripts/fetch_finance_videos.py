@@ -3,8 +3,9 @@
 """머플 '모으다 > 생활 재테크 추천 영상' 자동 갱신 (2026-12-29, mp886).
 
 매일 06:00 KST 배포 빌드(static.yml)에서 scripts/fetch_benefits.py 가 fetch_news.py 와 함께 호출한다.
-- 후보 채널(사용자 선호): 제도권주식분석(ETF STUDIO)·머니인사이드·3.1경제독립tv·경제사냥꾼·
-  경제명탐정·리스펙 투자플랜·소수몽키·이효석아카데미
+- 후보 채널(사용자 선호, 10곳): 제도권주식분석(ETF STUDIO)·머니인사이드·3.1경제독립tv·경제사냥꾼·
+  경제명탐정·리스펙 투자플랜·소수몽키·이효석아카데미·박곰희TV·월급쟁이부자들TV
+  (박곰희TV·월급쟁이부자들TV는 2026-12-30 추가 — YouTube 공개 채널 페이지/Atom 피드로 채널 ID 확인)
 - 각 채널의 공개 최신 영상 목록을 YouTube 공개 Atom 피드(videos.xml)에서 먼저 읽고,
   피드가 막히면(503 등) 채널 '동영상' 페이지의 공개 데이터(ytInitialData)로 대체한다.
 - 제목 금지어 필터: 특정 종목 추천·수익 보장·매수/매도 지시·종목/코인/ETF명 등 → 제외
@@ -44,6 +45,9 @@ CHANNELS = [
     ("제도권주식분석 by ETF STUDIO", "UCP7SbLrtO4TwE0hLRquXGqA"),
     ("소수몽키", "UCC3yfxS5qC6PCwDzetUuEWg"),
     ("이효석아카데미", "UCxvdCnvGODDyuvnELnLkQWw"),
+    # 2026-12-30 추가: 실제 YouTube 채널 페이지·Atom 피드로 확인한 ID
+    ("박곰희TV", "UCr7XsrSrvAn_WcU4kF99bbQ"),          # @gomhee
+    ("월급쟁이부자들TV", "UCDSj40X9FFUAnx1nv7gQhcA"),   # @weolbu_official
 ]
 
 # 금지어: 특정 종목 추천·수익 보장·매수/매도 지시·종목/코인/ETF/시황 자극 표현

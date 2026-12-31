@@ -10,15 +10,6 @@
   "maxSlides": 4,
   "items": [
     {
-      "id": "1mNIj_81q1o",
-      "title": "2027년 경제·증시 전망｜2026년의 3가지 변화와 투자 점검법",
-      "label": "2027년 경제·증시 전망",
-      "type": "본편",
-      "publishedAt": "2026-12-31T09:00:00+09:00",
-      "url": "https://youtu.be/1mNIj_81q1o",
-      "thumbnail": "https://i.ytimg.com/vi/1mNIj_81q1o/maxresdefault.jpg"
-    },
-    {
       "id": "rlAT2ZDY0oA",
       "title": "이익이 늘면 주가도 오를까? 반도체 +63% · 건설 +53.9% vs 조선 -38% | 2026 결산",
       "label": "이익 ≠ 주가",
@@ -35,6 +26,15 @@
       "publishedAt": "2026-12-31T12:00:00+09:00",
       "url": "https://www.youtube.com/shorts/C8iQ68oqlYU",
       "thumbnail": "https://i.ytimg.com/vi/C8iQ68oqlYU/maxresdefault.jpg"
+    },
+    {
+      "id": "1mNIj_81q1o",
+      "title": "2027년 경제·증시 전망｜2026년의 3가지 변화와 투자 점검법",
+      "label": "2027년 경제·증시 전망",
+      "type": "본편",
+      "publishedAt": "2026-12-31T09:00:00+09:00",
+      "url": "https://youtu.be/1mNIj_81q1o",
+      "thumbnail": "https://i.ytimg.com/vi/1mNIj_81q1o/maxresdefault.jpg"
     },
     {
       "id": "R4O9U6RHQJM",

@@ -91,3 +91,21 @@ try:
         )
 except Exception as exc:  # noqa: BLE001
     print(f"WARN: finance videos fetch skipped: {exc}")
+
+# 머플 '머니톡톡 > 추천 영상' 시돈시 1줄 자동 갱신 — public/data/sidonshi-videos.json (mp901)
+# 시돈시 YouTube 공개 피드에서 머플 관련 최신 영상 최대 10개를 읽어 items만 갱신한다.
+# 별도 워크플로 수정 없이 이 빌드 단계에서 함께 실행된다. 실패해도 배포는 계속한다(기존 JSON 유지).
+try:
+    import pathlib
+    import subprocess
+    import sys
+
+    sid_script = pathlib.Path(__file__).resolve().parent / "fetch_sidonshi_videos.py"
+    result = subprocess.run([sys.executable, str(sid_script)], timeout=180)
+    if result.returncode != 0:
+        print(
+            f"WARN: fetch_sidonshi_videos.py exited with {result.returncode}; "
+            "keeping existing sidonshi-videos.json"
+        )
+except Exception as exc:  # noqa: BLE001
+    print(f"WARN: sidonshi videos fetch skipped: {exc}")

@@ -1,20 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T16:15:00+09:00",
+  "updatedAt": "2027-01-01T05:54:11+09:00",
   "channel": {
     "name": "시돈시",
     "handle": "@sidonshi",
     "url": "https://www.youtube.com/@sidonshi"
   },
-  "howto": "배열(items) 맨 앞에 새 영상 1개를 추가하면 머니플러스 홈 '시돈시' 슬라이더가 최신순 최대 4개를 자동으로 표시합니다. 공개 상태(oEmbed 200·썸네일 200)가 확인된 영상만 넣습니다. publishedAt은 KST ISO 8601, type은 '본편' 또는 '쇼츠', label은 홈 타일용 짧은 제목(없으면 title 사용).",
+  "howto": "items는 @sidonshi YouTube 공개 영상(최신순·최대 10개, 홈 슬라이더는 그중 최신 4개), tiktok은 @sidonshi TikTok 공개 영상(최신순)입니다. 머니톡톡 '추천 영상' 1줄(시돈시)은 items+tiktok을 공개시각 최신순으로 합쳐 최대 10개를 보여 줍니다. scripts/fetch_sidonshi_videos.py가 매일 06:00 KST 배포 빌드에서 YouTube 피드(oEmbed 200·썸네일 200 확인)를 다시 읽어 items를 자동 갱신하고, 한플(한우) 전용 영상은 제외합니다. publishedAt은 KST ISO 8601, type은 '본편' 또는 '쇼츠', label은 짧은 제목(없으면 title 사용).",
   "maxSlides": 4,
   "items": [
+    {
+      "id": "qXhdYpIpeO8",
+      "title": "매일 속보에 흔들린다면, 주간 10분 5칸만 채워보세요 | 2026 결산 · 2027 전망",
+      "label": "주간 10분 · 5칸 시간 점검표",
+      "type": "쇼츠",
+      "publishedAt": "2026-12-31T18:00:19+09:00",
+      "url": "https://www.youtube.com/shorts/qXhdYpIpeO8",
+      "thumbnail": "https://i.ytimg.com/vi/qXhdYpIpeO8/maxresdefault.jpg"
+    },
     {
       "id": "rlAT2ZDY0oA",
       "title": "이익이 늘면 주가도 오를까? 반도체 +63% · 건설 +53.9% vs 조선 -38% | 2026 결산",
       "label": "이익 ≠ 주가",
       "type": "쇼츠",
-      "publishedAt": "2026-12-31T15:00:00+09:00",
+      "publishedAt": "2026-12-31T15:00:16+09:00",
       "url": "https://www.youtube.com/shorts/rlAT2ZDY0oA",
       "thumbnail": "https://i.ytimg.com/vi/rlAT2ZDY0oA/maxresdefault.jpg"
     },
@@ -23,7 +32,7 @@
       "title": "9,114 → 5,177 반년 만에 -43.2%, 그런데 연초 대비 +22.9%? | 2026 결산",
       "label": "9,114 → 5,177 · 두 가지 숫자",
       "type": "쇼츠",
-      "publishedAt": "2026-12-31T12:00:00+09:00",
+      "publishedAt": "2026-12-31T12:00:01+09:00",
       "url": "https://www.youtube.com/shorts/C8iQ68oqlYU",
       "thumbnail": "https://i.ytimg.com/vi/C8iQ68oqlYU/maxresdefault.jpg"
     },
@@ -32,7 +41,7 @@
       "title": "2027년 경제·증시 전망｜2026년의 3가지 변화와 투자 점검법",
       "label": "2027년 경제·증시 전망",
       "type": "본편",
-      "publishedAt": "2026-12-31T09:00:00+09:00",
+      "publishedAt": "2026-12-31T09:00:17+09:00",
       "url": "https://youtu.be/1mNIj_81q1o",
       "thumbnail": "https://i.ytimg.com/vi/1mNIj_81q1o/maxresdefault.jpg"
     },
@@ -43,7 +52,7 @@
       "type": "쇼츠",
       "publishedAt": "2026-12-27T05:41:21+09:00",
       "url": "https://www.youtube.com/shorts/R4O9U6RHQJM",
-      "thumbnail": "https://i.ytimg.com/vi/R4O9U6RHQJM/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/R4O9U6RHQJM/maxresdefault.jpg"
     },
     {
       "id": "cu-guQte--M",
@@ -52,7 +61,40 @@
       "type": "본편",
       "publishedAt": "2026-12-26T09:00:08+09:00",
       "url": "https://youtu.be/cu-guQte--M",
-      "thumbnail": "https://i.ytimg.com/vi/cu-guQte--M/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/cu-guQte--M/maxresdefault.jpg"
+    }
+  ],
+  "maxTalk": 10,
+  "tiktok": [
+    {
+      "id": "7725045700542762241",
+      "platform": "tiktok",
+      "title": "매일 속보에 흔들린다면, 주간 10분 5칸만 채워보세요 | 2026 결산 · 2027 전망",
+      "label": "주간 10분 · 5칸 시간 점검표",
+      "type": "쇼츠",
+      "publishedAt": "2026-12-31T18:00:00+09:00",
+      "url": "https://www.tiktok.com/@sidonshi/video/7725045700542762241",
+      "thumbnail": "assets/sidonshi-tt-weekly5.webp"
+    },
+    {
+      "id": "7725045199285620020",
+      "platform": "tiktok",
+      "title": "이익이 늘면 주가도 오를까? 반도체 +63% · 건설 +53.9% vs 조선 -38% | 2026 결산",
+      "label": "이익 ≠ 주가",
+      "type": "쇼츠",
+      "publishedAt": "2026-12-31T15:00:00+09:00",
+      "url": "https://www.tiktok.com/@sidonshi/video/7725045199285620020",
+      "thumbnail": "assets/sidonshi-tt-profit.webp"
+    },
+    {
+      "id": "7725044730576325894",
+      "platform": "tiktok",
+      "title": "9,114 → 5,177 반년 만에 -43.2%, 그런데 연초 대비 +22.9%? | 2026 결산",
+      "label": "9,114 → 5,177 · 두 가지 숫자",
+      "type": "쇼츠",
+      "publishedAt": "2026-12-31T12:00:00+09:00",
+      "url": "https://www.tiktok.com/@sidonshi/video/7725044730576325894",
+      "thumbnail": "assets/sidonshi-tt-kospi.webp"
     }
   ]
 }

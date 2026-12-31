@@ -4043,7 +4043,7 @@ const TALK_FALLBACK={
   {id:'kcie-17',source:'전국투자자교육협의회',badge:'13분 31초',title:'레버리지 2배, 수익도 2배일까?',officialTitle:'[구해줘! ETF #17] 레버리지와 인버스 ETF',line:'이익도 손해도 커지는 레버리지·인버스의 원리',url:'https://kcie.or.kr/elearning/etf/102/',thumb:'',kind:'official',art:'sky'},
   {id:'krx-ani',source:'KRX 아카데미',badge:'애니 6편',title:'ETF 6편으로 끝내기!',officialTitle:'애니메이션으로 보는 ETF 이야기',line:'ETF의 이해부터 레버리지·인버스 위험까지 짧게',url:'https://main.krxverse.co.kr/krx-academy/etf/ani-etf',thumb:'',kind:'official',art:'lilac'}
  ],
- note:'영상은 공식·교육용 출처만 연결했습니다. 특정 종목 추천이나 매수 권유가 아닙니다.'
+ note:'영상은 시돈시 공식 채널과 공식·교육용 출처만 연결했습니다. 특정 종목 추천이나 매수 권유가 아닙니다.'
 };
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function safeHttp(u){try{const p=new URL(u);return (p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch{return ''}}
@@ -12267,6 +12267,398 @@ try{
 
   window.mp900={isHome,openGather,goHomeTab,killToggle};
 }catch(e){ console.error('mp900',e); }
+})();
+</script>
+
+
+<style id="mp901-talk-rows-css">
+/* 2027-01-01 (mp901): 머니톡톡 > 추천 영상 — 2×2 격자(6d048ff 가로 스냅) → 슬림 1줄 카드 2개.
+   ① 1줄: 시돈시 YouTube·TikTok 머플 관련 최신 영상(최신순 최대 10편 · data/sidonshi-videos.json)
+   ② 2줄: 공식·교육용 영상(분배금·레버리지·ETF 6편 = moneytalk.json 의 KTV·투교협·KRX)
+   - 디자인은 홈 시돈시 카드(mp900: 높이 70px · 썸 107×60 · 썸 라운드 10px · 카드 라운드 14px · 안쪽 4px 여백)와 동일.
+   - 숫자(1/10)·도트·좌우 화살표·중복 배지/버튼 0개 — 썸네일 우하단 출처 캡슐(.mp-srcchip) 하나만.
+   - 6초 자동 넘김 + 썸/카드 좌우 터치 스와이프. 행에 data-no-swipe 를 주고 행 안 터치는 stopPropagation 하여
+     머니톡톡↔홈 화면 스와이프(mp609·mp819MainMove·mp900)와 겹치지 않게 분리. mp894 popstate 로직은 건드리지 않는다. */
+
+/* 기존 2×2 / 가로 스냅 카드 숨김(노드·데이터는 그대로) */
+html body #mp617Talk .mp811-vidsec > .mp811-vids{display:none!important}
+
+#mp901Rows{display:flex!important;flex-direction:column!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+.mp901-row{
+  position:relative!important;
+  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;
+  column-gap:12px!important;
+  width:100%!important;min-width:0!important;height:70px!important;min-height:70px!important;max-height:70px!important;
+  margin:0!important;padding:4px 12px 4px 4px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;border:0!important;border-radius:14px!important;box-shadow:none!important;
+  overflow:hidden!important;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.mp901-row:active{background:#F7F8FA!important}
+.mp901-thumblink{
+  display:block!important;flex:none!important;line-height:0!important;
+  width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
+  text-decoration:none!important;color:inherit!important;border-radius:10px!important;outline:none!important;
+  touch-action:pan-y!important;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.mp901-thumblink:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+.mp901-thumb{
+  position:relative!important;display:block!important;width:107px!important;height:60px!important;
+  border-radius:10px!important;overflow:hidden!important;background:#EAF3EF!important;line-height:0!important;
+}
+.mp901-img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;
+  opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important;
+}
+.mp901-img.is-on{opacity:1!important}
+.mp901-thumb .mp-srcchip{right:4px!important;bottom:4px!important;transform:scale(.82);transform-origin:100% 100%}
+.mp901-body{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  gap:0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
+.mp901-titlelink{
+  display:block!important;max-width:100%!important;min-width:0!important;width:auto!important;
+  margin:0!important;padding:0!important;text-decoration:none!important;color:inherit!important;
+  border-radius:6px!important;outline:none!important;-webkit-tap-highlight-color:transparent;
+}
+.mp901-titlelink:focus-visible{outline:2px solid #165B3A!important;outline-offset:2px!important}
+.mp901-title{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  font-size:13.5px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.02em!important;color:#191F28!important;
+  white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  word-break:keep-all!important;overflow-wrap:normal!important;text-align:left!important;
+  max-width:100%!important;margin:0!important;padding:0!important;
+}
+@keyframes mp901In{from{opacity:0}to{opacity:1}}
+.mp901-row.mp901-anim .mp901-title{animation:mp901In .28s ease both!important}
+
+/* 파스텔 아트 썸네일(공식·교육용 3편: KTV 민트 · 투교협 스카이 · KRX 라벤더) — 107×60 슬림용 */
+.mp901-art{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  padding:7px 6px 0!important;box-sizing:border-box!important;overflow:hidden!important;line-height:1.12!important}
+.mp901-art[hidden]{display:none!important}
+.mp901-art b{position:relative!important;z-index:2!important;display:block!important;font-style:normal!important;
+  font-size:10px!important;font-weight:900!important;line-height:1.16!important;letter-spacing:-.045em!important;word-break:keep-all!important}
+.mp901-art b em{font-style:normal!important}
+.mp901-art i{position:absolute!important;right:-2px!important;top:52%!important;transform:translateY(-50%)!important;z-index:1!important;
+  font-style:normal!important;font-size:28px!important;font-weight:900!important;line-height:1!important;letter-spacing:-.06em!important;
+  color:rgba(255,255,255,.62)!important;pointer-events:none!important}
+.mp901-art.mint{background:linear-gradient(135deg,#EAF9F2 0%,#CFF0E2 100%)!important}
+.mp901-art.mint b{color:#064637!important}.mp901-art.mint b em{color:#0B7A5C!important}
+.mp901-art.sky{background:linear-gradient(135deg,#ECF5FE 0%,#CBE3FC 100%)!important}
+.mp901-art.sky b{color:#0E3A63!important}.mp901-art.sky b em{color:#1E64B4!important}
+.mp901-art.lilac{background:linear-gradient(135deg,#F3EEFE 0%,#DACFFB 100%)!important}
+.mp901-art.lilac b{color:#33246B!important}.mp901-art.lilac b em{color:#5B3FC4!important}
+
+@media (max-width:370px){
+  .mp901-row{column-gap:10px!important}
+  .mp901-title{font-size:13.5px!important}
+}
+@media (max-width:340px){
+  .mp901-title{font-size:13px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .mp901-img{transition:none!important}
+  .mp901-row.mp901-anim .mp901-title{animation:none!important}
+}
+</style>
+
+<script id="mp901-talk-rows-js">
+/* 2027-01-01 (mp901): 머니톡톡 > 추천 영상 1줄 카드 2개 —
+   · 1줄(#mp901Sidonshi): 시돈시 YouTube·TikTok 머플 관련 최신 영상 최신순 최대 10편 (./data/sidonshi-videos.json items+tiktok)
+   · 2줄(#mp901Official): 공식·교육용 3편 (./moneytalk.json videos 중 시돈시 자체 영상 제외 — KTV·투교협·KRX)
+   홈 시돈시 카드(mp888)와 같은 방식: 6초 자동 넘김 · 0.28s 교차 페이드 · 썸/카드 좌우 터치 스와이프(36px) ·
+   호버/누름 일시정지 · 카드 탭 시 새 창. 숫자·도트·화살표 없음(썸 우하단 출처 캡슐 하나).
+   행에 data-no-swipe + 행 안 터치 stopPropagation → 머니톡톡↔홈 화면 스와이프와 분리. mp894 popstate 건드리지 않음. */
+(()=>{
+'use strict';
+try{
+  const $=id=>document.getElementById(id);
+  const INTERVAL=6000, MAX_TALK=10;
+  const REDUCE=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+
+  const YT_MINI_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E06C6C" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2Z"/><path fill="#fff" d="M9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>';
+  const TT_MINI_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="6" fill="#14181C"/><path fill="#fff" d="M16.7 5.3c.5 1.4 1.5 2.4 3 2.6v2.5c-1.2 0-2.2-.4-3-1v5.3c0 2.8-2.2 4.9-4.9 4.9-2.4 0-4.3-1.6-4.3-3.9 0-2.1 1.6-3.7 3.7-3.7.4 0 .7 0 1 .1v2.5c-.3-.1-.6-.2-1-.2-1 0-1.7.6-1.7 1.4 0 .8.7 1.4 1.6 1.4 1.5 0 2.4-1 2.4-2.6V5.3h3.2z"/></svg>';
+  const PLAY_MINI_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="6" fill="#2D8A68"/><path fill="#fff" d="M9.6 7.4v9.2L16.8 12 9.6 7.4Z"/></svg>';
+
+  const SRC_SHORT={'시돈시':'시돈시','KTV 국민방송':'KTV','전국투자자교육협의회':'투교협','KRX 아카데미':'KRX'};
+  const shortSource=s=>{const k=String(s||'').trim();return SRC_SHORT[k]||k.slice(0,3)};
+  const VART={
+    mint:{cls:'mint',word:'분배금,<br><em>공짜가 아닌 이유</em>',art:'₩'},
+    sky:{cls:'sky',word:'레버리지 <em>×2</em><br><em>손익 모두 2배</em>',art:'×2'},
+    lilac:{cls:'lilac',word:'<em>ETF</em> 애니 6편<br>처음부터 차근차근',art:'▶'}
+  };
+
+  const FB_SID=[
+    {id:'qXhdYpIpeO8',platform:'youtube',title:'매일 속보에 흔들린다면, 주간 10분 5칸만 채워보세요 | 2026 결산 · 2027 전망',label:'주간 10분 · 5칸 시간 점검표',publishedAt:'2026-12-31T18:00:19+09:00',url:'https://www.youtube.com/shorts/qXhdYpIpeO8',thumbnail:'https://i.ytimg.com/vi/qXhdYpIpeO8/maxresdefault.jpg'},
+    {id:'7725045700542762241',platform:'tiktok',title:'매일 속보에 흔들린다면, 주간 10분 5칸만 채워보세요 | 2026 결산 · 2027 전망',label:'주간 10분 · 5칸 시간 점검표',publishedAt:'2026-12-31T18:00:00+09:00',url:'https://www.tiktok.com/@sidonshi/video/7725045700542762241',thumbnail:'assets/sidonshi-tt-weekly5.webp'},
+    {id:'rlAT2ZDY0oA',platform:'youtube',title:'이익이 늘면 주가도 오를까? 반도체 +63% · 건설 +53.9% vs 조선 -38% | 2026 결산',label:'이익 ≠ 주가',publishedAt:'2026-12-31T15:00:16+09:00',url:'https://www.youtube.com/shorts/rlAT2ZDY0oA',thumbnail:'https://i.ytimg.com/vi/rlAT2ZDY0oA/maxresdefault.jpg'},
+    {id:'7725045199285620020',platform:'tiktok',title:'이익이 늘면 주가도 오를까? 반도체 +63% · 건설 +53.9% vs 조선 -38% | 2026 결산',label:'이익 ≠ 주가',publishedAt:'2026-12-31T15:00:00+09:00',url:'https://www.tiktok.com/@sidonshi/video/7725045199285620020',thumbnail:'assets/sidonshi-tt-profit.webp'},
+    {id:'C8iQ68oqlYU',platform:'youtube',title:'9,114 → 5,177 반년 만에 -43.2%, 그런데 연초 대비 +22.9%? | 2026 결산',label:'9,114 → 5,177 · 두 가지 숫자',publishedAt:'2026-12-31T12:00:01+09:00',url:'https://www.youtube.com/shorts/C8iQ68oqlYU',thumbnail:'https://i.ytimg.com/vi/C8iQ68oqlYU/maxresdefault.jpg'},
+    {id:'7725044730576325894',platform:'tiktok',title:'9,114 → 5,177 반년 만에 -43.2%, 그런데 연초 대비 +22.9%? | 2026 결산',label:'9,114 → 5,177 · 두 가지 숫자',publishedAt:'2026-12-31T12:00:00+09:00',url:'https://www.tiktok.com/@sidonshi/video/7725044730576325894',thumbnail:'assets/sidonshi-tt-kospi.webp'},
+    {id:'1mNIj_81q1o',platform:'youtube',title:'2027년 경제·증시 전망｜2026년의 3가지 변화와 투자 점검법',label:'2027년 경제·증시 전망',publishedAt:'2026-12-31T09:00:17+09:00',url:'https://youtu.be/1mNIj_81q1o',thumbnail:'https://i.ytimg.com/vi/1mNIj_81q1o/maxresdefault.jpg'},
+    {id:'R4O9U6RHQJM',platform:'youtube',title:'퇴직 1년 전, 코딩 0%로 3주 만에 앱 3개 만들었습니다 #Shorts',label:'3주 앱 제작기 핵심 요약',publishedAt:'2026-12-27T05:41:21+09:00',url:'https://www.youtube.com/shorts/R4O9U6RHQJM',thumbnail:'https://i.ytimg.com/vi/R4O9U6RHQJM/maxresdefault.jpg'},
+    {id:'cu-guQte--M',platform:'youtube',title:'정년 1년 앞둔 축산전문가 34년, 코딩 0%로 AI와 3주 만에 실제 앱 만들었습니다',label:'비전문가 3주 앱 제작기',publishedAt:'2026-12-26T09:00:08+09:00',url:'https://youtu.be/cu-guQte--M',thumbnail:'https://i.ytimg.com/vi/cu-guQte--M/maxresdefault.jpg'}
+  ];
+  const FB_OFF=[
+    {id:'ktv-etf',platform:'official',source:'KTV 국민방송',kind:'youtube',title:'분배금, 진짜 공짜일까?',officialTitle:'ETF 분배금, 고정 수익으로 오해하면 안 되는 이유',url:'https://www.youtube.com/watch?v=Ii7uH8z_YZg',thumb:'',art:'mint'},
+    {id:'kcie-17',platform:'official',source:'전국투자자교육협의회',kind:'official',title:'레버리지 2배, 수익도 2배일까?',officialTitle:'[구해줘! ETF #17] 레버리지와 인버스 ETF',url:'https://kcie.or.kr/elearning/etf/102/',thumb:'',art:'sky'},
+    {id:'krx-ani',platform:'official',source:'KRX 아카데미',kind:'official',title:'ETF 6편으로 끝내기!',officialTitle:'애니메이션으로 보는 ETF 이야기',url:'https://main.krxverse.co.kr/krx-academy/etf/ani-etf',thumb:'',art:'lilac'}
+  ];
+
+  const safeUrl=u=>{try{const p=new URL(String(u||''));return p.protocol==='https:'?p.href:''}catch{return ''}};
+  const absUrl=u=>{const s=String(u||'').trim();if(!s)return '';if(/^[a-z][a-z0-9+.-]*:/i.test(s))return safeUrl(s);try{return safeUrl(new URL(s,location.href).href)}catch{return ''}};
+  const txt=s=>String(s==null?'':s).trim();
+
+  let sidItems=[], offItems=[];
+  const ST={sid:newST(),off:newST()};
+  function newST(){return {i:0,timer:0,hover:false,pressed:false,front:'A',lastKey:'',built:false};}
+
+  function normalizeSid(data){
+    const yt=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+    const tt=(data&&Array.isArray(data.tiktok))?data.tiktok:[];
+    const out=[], seen={};
+    const add=(it,platform)=>{
+      if(!it||typeof it!=='object') return;
+      const id=txt(it.id), url=safeUrl(it.url);
+      if(!id||!url||seen[platform+'|'+id]) return;
+      seen[platform+'|'+id]=1;
+      const thumb=absUrl(it.thumbnail)||(platform==='youtube'?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'');
+      out.push({id:id,platform:platform,title:txt(it.title)||txt(it.label)||id,label:txt(it.label)||txt(it.title)||id,url:url,publishedAt:txt(it.publishedAt),thumb:thumb,art:''});
+    };
+    for(const it of yt) add(it,'youtube');
+    for(const it of tt) add(it,'tiktok');
+    const timed=out.filter(x=>!isNaN(Date.parse(x.publishedAt)));
+    if(out.length&&timed.length===out.length){
+      out.sort((a,b)=>(Date.parse(b.publishedAt)-Date.parse(a.publishedAt))||((a.platform==='youtube'?0:1)-(b.platform==='youtube'?0:1)));
+    }
+    return out.slice(0,MAX_TALK);
+  }
+  function normalizeOff(videos){
+    const out=[], seen={};
+    for(const v of (Array.isArray(videos)?videos:[])){
+      if(!v||typeof v!=='object') continue;
+      const id=txt(v.id), url=safeUrl(v.url);
+      if(!id||!url||seen[id]) continue;
+      const source=txt(v.source), kind=txt(v.kind);
+      if(id==='yt-3week-2026'||source==='시돈시') continue; /* 시돈시 자체 영상은 1줄로 이동 */
+      seen[id]=1;
+      const th=absUrl(v.thumb);
+      out.push({id:id,platform:'official',source:source,kind:kind,title:txt(v.title)||txt(v.line)||txt(v.officialTitle),officialTitle:txt(v.officialTitle),url:url,thumb:th,art:th?'':(txt(v.art)||'mint'),label:txt(v.title)||txt(v.line)||''});
+    }
+    return out;
+  }
+
+  function preload(items){ for(const it of items){ if(it.thumb){ try{const im=new Image(); im.decoding='async'; im.src=it.thumb;}catch(e){} } } }
+
+  function makeRow(key){
+    const row=document.createElement('div');
+    row.className='mp901-row';
+    row.id=key==='sid'?'mp901Sidonshi':'mp901Official';
+    row.dataset.row=key;
+    row.setAttribute('data-no-swipe','');
+    row.setAttribute('role','group');
+    row.setAttribute('aria-roledescription','슬라이드');
+    row.setAttribute('aria-label',key==='sid'?'시돈시 최근 영상':'공식·교육용 추천 영상');
+    row.innerHTML='<a class="mp901-thumblink" href="#" target="_blank" rel="noopener noreferrer" draggable="false">'+
+        '<span class="mp901-thumb">'+
+          '<img class="mp901-img mp901-imgA is-on" alt="" width="480" height="270" decoding="async" draggable="false">'+
+          '<img class="mp901-img mp901-imgB" alt="" aria-hidden="true" width="480" height="270" decoding="async" draggable="false">'+
+          '<span class="mp901-art" hidden></span>'+
+          '<span class="mp-srcchip"><span class="mp-srcchip-yt" aria-hidden="true"></span><span class="mp-srcchip-tx"></span></span>'+
+        '</span>'+
+      '</a>'+
+      '<div class="mp901-body"><a class="mp901-titlelink" href="#" target="_blank" rel="noopener noreferrer" draggable="false"><strong class="mp901-title"></strong></a></div>';
+    wireRow(row,key);
+    return row;
+  }
+
+  function wireRow(row,key){
+    const st=ST[key];
+    const linkA=row.querySelector('.mp901-thumblink'), linkT=row.querySelector('.mp901-titlelink');
+    linkA.draggable=false; linkT.draggable=false;
+    linkA.addEventListener('dragstart',e=>e.preventDefault());
+    linkT.addEventListener('dragstart',e=>e.preventDefault());
+
+    /* 스와이프 직후 클릭(=영상 열림) 방지 */
+    let swiped=false, swipedT=0;
+    function markSwiped(){ swiped=true; clearTimeout(swipedT); swipedT=setTimeout(()=>{ swiped=false; },450); }
+    row.addEventListener('click',e=>{
+      if(swiped){ swiped=false; e.preventDefault(); e.stopPropagation(); return; }
+      if(e.target.closest&&e.target.closest('a')) return;
+      const it=(key==='sid'?sidItems:offItems)[st.i]; if(it) window.open(it.url,'_blank','noopener,noreferrer');
+    },true);
+
+    /* 마우스 호버/누름 일시정지 */
+    row.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch'){ st.hover=true; stop(key); } });
+    row.addEventListener('pointerleave',()=>{ st.hover=false; st.pressed=false; arm(key); });
+    row.addEventListener('pointerdown',e=>{ if(e.pointerType!=='touch'){ st.pressed=true; stop(key); } });
+    row.addEventListener('pointerup',e=>{ if(e.pointerType!=='touch'){ st.pressed=false; arm(key); } });
+    row.addEventListener('pointercancel',()=>{ st.pressed=false; arm(key); });
+
+    /* 행(썸·제목·빈 곳) 어디를 잡고 좌우로 밀어도 이전/다음 — 행 안에서 stopPropagation 하여 화면 스와이프와 분리 */
+    let sx=null, sy=null;
+    row.addEventListener('touchstart',e=>{
+      const t=e.changedTouches&&e.changedTouches[0];
+      if(e.touches.length!==1||!t) return;
+      sx=t.clientX; sy=t.clientY; st.pressed=true; swiped=false; stop(key);
+    },{passive:true});
+    row.addEventListener('touchmove',e=>{
+      if(sx===null) return; const t=e.changedTouches&&e.changedTouches[0]; if(!t) return;
+      const dx=t.clientX-sx, dy=t.clientY-sy;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)&&e.cancelable){ try{ e.preventDefault(); }catch(err){} }
+    },{passive:false});
+    row.addEventListener('touchend',e=>{
+      const t=e.changedTouches&&e.changedTouches[0];
+      if(sx!==null&&t&&e.touches.length===0){ const dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ markSwiped(); go(key,dx<0?1:-1); } }
+      sx=null; sy=null; st.pressed=false;
+      try{ e.stopPropagation(); }catch(err){}
+      arm(key);
+    },{passive:true});
+    row.addEventListener('touchcancel',()=>{ sx=null; sy=null; st.pressed=false; arm(key); },{passive:true});
+
+    /* 데스크톱 마우스 드래그(썸 위) */
+    let dragging=false, pid=null;
+    linkA.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='mouse'||e.button!==0) return;
+      dragging=true; pid=e.pointerId; sx=e.clientX; sy=e.clientY; st.pressed=true; swiped=false; stop(key);
+      try{ linkA.setPointerCapture(pid); }catch(err){}
+    });
+    linkA.addEventListener('pointermove',e=>{
+      if(!dragging||e.pointerId!==pid||sx===null) return;
+      const dx=e.clientX-sx, dy=e.clientY-sy;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){ try{ e.preventDefault(); }catch(err){} }
+    });
+    const endDrag=e=>{
+      if(!dragging||e.pointerId!==pid) return;
+      dragging=false; pid=null;
+      if(sx!==null){ const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ markSwiped(); go(key,dx<0?1:-1); } }
+      sx=null; sy=null; st.pressed=false; arm(key);
+    };
+    linkA.addEventListener('pointerup',endDrag);
+    linkA.addEventListener('pointercancel',()=>{ if(!dragging) return; dragging=false; pid=null; sx=null; sy=null; st.pressed=false; arm(key); });
+  }
+
+  function paint(key,animate,force){
+    const st=ST[key];
+    const row=document.getElementById(key==='sid'?'mp901Sidonshi':'mp901Official'); if(!row) return;
+    const items=key==='sid'?sidItems:offItems; const n=items.length; if(!n) return;
+    if(st.i>=n) st.i=0;
+    const it=items[st.i];
+    const k=it.id+'|'+it.platform+'|'+st.i;
+    if(!force&&k===st.lastKey&&animate!==true) return;
+    const linkA=row.querySelector('.mp901-thumblink'), linkT=row.querySelector('.mp901-titlelink');
+    const title=row.querySelector('.mp901-title');
+    const where=it.platform==='tiktok'?'틱톡':(it.platform==='official'?(it.source||'공식 출처'):'시돈시 유튜브');
+    const aria=it.label+' · '+where+'에서 보기';
+    for(const a of [linkA,linkT]){ a.href=it.url; a.setAttribute('aria-label',aria); a.title=it.title; }
+
+    /* 썸네일 우하단 출처 캡슐(하나만) */
+    const ic=row.querySelector('.mp-srcchip-yt'), tx=row.querySelector('.mp-srcchip-tx');
+    let svg=YT_MINI_SVG, chipTx='시돈시';
+    if(it.platform==='tiktok'){ svg=TT_MINI_SVG; chipTx='틱톡'; }
+    else if(it.platform==='official'){ svg=(it.kind==='youtube')?YT_MINI_SVG:PLAY_MINI_SVG; chipTx=shortSource(it.source); }
+    if(ic.dataset.k!==chipTx){ ic.innerHTML=svg; ic.dataset.k=chipTx; }
+    if(tx.textContent!==chipTx) tx.textContent=chipTx;
+
+    /* 썸네일: 사진(교차 페이드) 또는 파스텔 아트 */
+    const imgA=row.querySelector('.mp901-imgA'), imgB=row.querySelector('.mp901-imgB');
+    const art=row.querySelector('.mp901-art');
+    if(it.thumb){
+      art.hidden=true;
+      const cur=st.front==='A'?imgA:imgB, nxt=st.front==='A'?imgB:imgA;
+      if(!animate||st.lastKey===''||!cur.classList.contains('is-on')||cur.getAttribute('src')===it.thumb){
+        cur.src=it.thumb; cur.alt=''; cur.classList.add('is-on'); nxt.classList.remove('is-on');
+        if(!nxt.getAttribute('src')) nxt.src=it.thumb;
+      } else {
+        const reveal=()=>{ if(!row.isConnected) return; const now=(key==='sid'?sidItems:offItems)[ST[key].i]; if(now!==it) return; nxt.classList.add('is-on'); cur.classList.remove('is-on'); ST[key].front=ST[key].front==='A'?'B':'A'; };
+        nxt.onload=reveal; nxt.onerror=reveal;
+        nxt.src=it.thumb;
+        if(nxt.complete&&nxt.naturalWidth>0) reveal();
+      }
+    } else {
+      imgA.classList.remove('is-on'); imgB.classList.remove('is-on');
+      const V=VART[it.art]||VART.mint;
+      art.hidden=false; art.className='mp901-art '+V.cls;
+      art.innerHTML='<b class="mp901-art-word">'+V.word+'</b><i aria-hidden="true">'+V.art+'</i>';
+    }
+    if(title.textContent!==it.label) title.textContent=it.label;
+    if(animate&&st.lastKey!==''){ row.classList.remove('mp901-anim'); void row.offsetWidth; row.classList.add('mp901-anim'); }
+    st.lastKey=k;
+  }
+
+  function stop(key){ const st=ST[key]; if(st.timer){ clearTimeout(st.timer); st.timer=0; } }
+  function visibleRow(key){ const r=document.getElementById(key==='sid'?'mp901Sidonshi':'mp901Official'); return !!(r&&r.isConnected&&r.offsetParent!==null&&!document.hidden); }
+  function canRun(key){ const st=ST[key]; const items=key==='sid'?sidItems:offItems; return st.built&&items.length>1&&visibleRow(key)&&!st.hover&&!st.pressed&&!(REDUCE&&REDUCE.matches); }
+  function arm(key){
+    stop(key); if(!canRun(key)) return;
+    const st=ST[key];
+    st.timer=setTimeout(()=>{
+      st.timer=0;
+      if(canRun(key)){ const items=key==='sid'?sidItems:offItems; st.i=(st.i+1)%items.length; paint(key,true); }
+      arm(key);
+    },INTERVAL);
+  }
+  function go(key,d){
+    const items=key==='sid'?sidItems:offItems; if(!items.length) return;
+    const st=ST[key]; st.i=(st.i+d+items.length)%items.length; paint(key,true); arm(key);
+  }
+
+  function buildRows(){
+    const rows=document.createElement('div'); rows.id='mp901Rows';
+    rows.append(makeRow('sid'),makeRow('off'));
+    ST.sid=newST(); ST.off=newST(); ST.sid.built=true; ST.off.built=true;
+    return rows;
+  }
+
+  function sync(){
+    const sec=document.querySelector('#mp617Talk .mp811-vidsec'); if(!sec) return;
+    const head=sec.querySelector('.mp811-sec-head');
+    if(head){ const sp=head.querySelector('span'); if(sp&&sp.textContent!=='시돈시 · 공식·교육') sp.textContent='시돈시 · 공식·교육'; }
+    let rows=sec.querySelector('#mp901Rows');
+    if(rows){
+      if(visibleRow('sid')&&!ST.sid.timer) arm('sid');
+      if(visibleRow('off')&&!ST.off.timer) arm('off');
+      return;
+    }
+    if(!head) return;
+    rows=buildRows();
+    head.after(rows);
+    paint('sid',false,true); paint('off',false,true);
+    arm('sid'); arm('off');
+  }
+
+  function applySid(items){
+    if(!items||!items.length) return;
+    sidItems=items; ST.sid.i=0; ST.sid.lastKey=''; preload(items);
+    if(document.getElementById('mp901Sidonshi')){ paint('sid',false,true); arm('sid'); }
+  }
+  function applyOff(items){
+    if(!items||!items.length) return;
+    offItems=items; ST.off.i=0; ST.off.lastKey=''; preload(items);
+    if(document.getElementById('mp901Official')){ paint('off',false,true); arm('off'); }
+  }
+
+  sidItems=normalizeSid({items:FB_SID.filter(x=>x.platform==='youtube'),tiktok:FB_SID.filter(x=>x.platform==='tiktok')});
+  offItems=normalizeOff(FB_OFF);
+
+  let raf=0;
+  function schedule(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; try{ sync(); }catch(e){ console.error('mp901',e); } }); }
+  if(typeof MutationObserver!=='undefined') new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  document.addEventListener('visibilitychange',schedule);
+  if(REDUCE&&REDUCE.addEventListener) REDUCE.addEventListener('change',schedule);
+  sync(); schedule(); requestAnimationFrame(schedule); setTimeout(schedule,150); setTimeout(schedule,500); setTimeout(schedule,1200);
+  setInterval(()=>{ try{ sync(); }catch(e){} },800);
+
+  fetch('./data/sidonshi-videos.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw Error('http '+r.status); return r.json(); }).then(d=>{
+    const items=normalizeSid(d); if(items.length) applySid(items);
+  }).catch(()=>{});
+  fetch('./moneytalk.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw Error('http '+r.status); return r.json(); }).then(d=>{
+    if(d&&Array.isArray(d.videos)){ const items=normalizeOff(d.videos); if(items.length) applyOff(items); }
+  }).catch(()=>{});
+
+  window.mp901={sync,go,get sidItems(){return sidItems;},get offItems(){return offItems;},get sidIndex(){return ST.sid.i;},get offIndex(){return ST.off.i;},get sidTimer(){return ST.sid.timer;},get offTimer(){return ST.off.timer;}};
+}catch(e){ console.error('mp901',e); }
 })();
 </script>
 

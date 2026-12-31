@@ -9011,7 +9011,7 @@ try{
     if(!(botTop>top)) return;
     let n=4, extra=0;
     if(m==='gather'){ n=coreSub.querySelectorAll(':scope > button.mp637Tile:not([hidden])').length||5; const gv=$('mp886GatherVideos'); if(gv&&gv.offsetParent!==null) extra=gv.getBoundingClientRect().height+10; }
-    else { const th=$('mp881Themes'); if(th&&th.offsetParent!==null) extra=th.getBoundingClientRect().height+10; const tg=$('mp886ThemesToggle'); if(tg&&tg.offsetParent!==null) extra+=tg.getBoundingClientRect().height+8; }
+    else { const th=$('mp881Themes'); if(th&&th.offsetParent!==null) extra=th.getBoundingClientRect().height+10; const tg=$('mp886ThemesToggle'); if(tg&&tg.offsetParent!==null) extra+=tg.getBoundingClientRect().height+8; const vr=$('mp898ThemeVideos'); if(vr&&vr.offsetParent!==null) extra+=vr.getBoundingClientRect().height+6; }
     const cap=m==='gather'?104:90;
     const h=Math.max(46, Math.min(cap, Math.floor((botTop-top-extra)/n)));
     const val=h+'px';
@@ -11679,6 +11679,368 @@ try{
   setInterval(()=>{ try{ sync(); }catch(e){} },800);
   window.mp897={get bars(){return BARS;},go,arm,stop,sync};
 }catch(e){ console.error('mp897',e); }
+})();
+</script>
+
+<style id="mp898-unify-css">
+/* 2026-12-31 (mp898): 머플 3개 서브 화면 통일 —
+   ① 하단 플로팅 1/4~4/4 페이저 바(#mp819MainPager) 숨김(본문 가림 제거 · 상단 뒤로가기·하단 5탭 내비는 그대로)
+   ② 쉬운 AI+ 3장 썸 슬라이더(#mp882Rail) → 홈(#mp814VideoTile.mp888)·실전 AI 영상(mp897)과 같은 58px 둥근 썸 카드
+      (높이 58px/≤370 54px · padding 4px 12px 4px 4px · radius 14px · 순백 · 썸 89×50/82×46 · radius 10px · 제목만 13.5px/700 최대 2줄 · 세로 중앙)
+      진행 바·1/3·‹ ›·› 전부 숨김 · 3장 교차 페이드(0.28s) · 6초 자동 넘김 · 썸 위 좌우 스와이프 · 클릭 시 기존 교육 시트(#mp882Sheet) 그대로
+   ③ 불리다 체험 테마(#mp881Themes) → 72px 둥근 썸 카드(≤370 66px · padding 4px 14px 4px 4px · radius 14px · 썸 112×64/102×58 radius 10px
+      · 제목 14.5px/700 + 1줄 부제 11.5px 연회색 · 버튼·배지·숫자·화살표 제거) · 6초 자동 넘김(접힌 상태) · 썸 좌우 스와이프 · 클릭 시 체험하기
+      · 아래 '체험 테마 전체 보기 (4개) ▾' 토글 그대로(펼치면 4장 모두 표시 + 설명영상 링크 1줄) */
+
+/* ① 하단 1/4~4/4 플로팅 페이저 제거 */
+html body #mp819MainPager{display:none!important}
+
+/* ② 쉬운 AI+ — 3장 썸 슬라이더를 홈 스타일 58px 카드로 */
+html body #mp882Mini #mp882Rail{
+  position:relative!important;display:block!important;
+  width:100%!important;min-width:0!important;height:58px!important;min-height:58px!important;max-height:58px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;border:0!important;border-radius:14px!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body #mp882Mini #mp882Rail .mp882-railbar{display:none!important}
+html body #mp882Mini #mp882Track{
+  position:relative!important;display:block!important;
+  width:100%!important;min-width:0!important;height:100%!important;
+  transform:none!important;transition:none!important;will-change:auto!important;
+}
+html body #mp882Mini #mp882Track > .mp882-slide{
+  position:absolute!important;inset:0!important;display:grid!important;
+  grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;
+  align-items:center!important;column-gap:12px!important;
+  width:100%!important;min-width:0!important;height:58px!important;
+  margin:0!important;padding:4px 12px 4px 4px!important;box-sizing:border-box!important;
+  background:transparent!important;border:0!important;border-radius:14px!important;box-shadow:none!important;
+  text-align:left!important;font:inherit!important;color:#191F28!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  opacity:0!important;pointer-events:none!important;transition:opacity .28s ease!important;
+}
+html body #mp882Mini #mp882Track > .mp882-slide[aria-hidden="false"]{opacity:1!important;pointer-events:auto!important}
+html body #mp882Mini #mp882Track > .mp882-slide[aria-hidden="false"]:active{background:#F7F8FA!important;border-radius:14px!important}
+html body #mp882Mini #mp882Track > .mp882-slide:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+html body #mp882Mini #mp882Track .mp882-slide-thumb{
+  grid-column:1!important;grid-row:1!important;align-self:center!important;justify-self:start!important;
+  position:relative!important;display:block!important;flex:none!important;
+  width:89px!important;height:50px!important;min-width:89px!important;max-width:89px!important;min-height:50px!important;max-height:50px!important;
+  border-radius:10px!important;overflow:hidden!important;box-sizing:border-box!important;
+  background:linear-gradient(135deg,#E7F6EF 0%,#F3FAF6 100%)!important;
+}
+html body #mp882Mini #mp882Track .mp882-slide-thumb svg{display:block!important;width:100%!important;height:100%!important}
+html body #mp882Mini #mp882Track .mp882-slide-thumb[data-mini="etf"]{background:linear-gradient(135deg,#E7F6EF 0%,#EAF6F1 100%)!important}
+html body #mp882Mini #mp882Track .mp882-slide-txt{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  gap:0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;
+}
+html body #mp882Mini #mp882Track .mp882-slide-tt{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  font-size:13.5px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.02em!important;color:#191F28!important;
+  white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  word-break:keep-all!important;overflow-wrap:normal!important;text-align:left!important;max-width:100%!important;margin:0!important;padding:0!important;
+}
+html body #mp882Mini #mp882Track .mp882-slide-sub{display:none!important}
+html body #mp882Mini #mp882Track .mp882-slide-chev{display:none!important}
+@media (max-width:370px){
+  html body #mp882Mini #mp882Rail{height:54px!important;min-height:54px!important;max-height:54px!important}
+  html body #mp882Mini #mp882Track > .mp882-slide{height:54px!important;padding:4px 10px 4px 4px!important;column-gap:10px!important}
+  html body #mp882Mini #mp882Track .mp882-slide-thumb{width:82px!important;height:46px!important;min-width:82px!important;max-width:82px!important;min-height:46px!important;max-height:46px!important}
+}
+@media (max-width:340px){ html body #mp882Mini #mp882Track .mp882-slide-tt{font-size:13px!important} }
+
+/* ③ 불리다 체험 테마 — 72px 둥근 썸 카드 (홈 스타일 · 약간 크게) */
+html body.mp554-core.mp881-grow #mp881Themes#mp881Themes{
+  display:flex!important;flex-direction:column!important;gap:6px!important;
+  width:100%!important;min-width:0!important;margin:10px 0 0!important;padding:0!important;box-sizing:border-box!important;
+  grid-template-columns:none!important;
+}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  align-content:center!important;align-items:center!important;justify-items:start!important;
+  column-gap:12px!important;row-gap:1px!important;
+  width:100%!important;min-width:0!important;height:72px!important;min-height:72px!important;max-height:72px!important;
+  margin:0!important;padding:4px 14px 4px 4px!important;box-sizing:border-box!important;
+  background:#FFFFFF!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important;
+  overflow:hidden!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card[hidden]{display:none!important}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card.mp898-on{display:grid!important}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card:active{background:#F7F8FA!important}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card .mp881-thumb{
+  grid-column:1!important;grid-row:1/3!important;align-self:center!important;justify-self:start!important;
+  display:block!important;width:112px!important;height:64px!important;min-width:112px!important;max-width:112px!important;min-height:64px!important;max-height:64px!important;
+  margin:0!important;border-radius:10px!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card .mp881-thumb svg{display:block!important;width:100%!important;height:100%!important}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card .mp881-tt{
+  grid-column:2!important;grid-row:1!important;align-self:end!important;justify-self:start!important;
+  margin:0!important;padding:0!important;max-width:100%!important;
+  font-size:14.5px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:-.02em!important;color:#191F28!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card .mp881-sub{
+  grid-column:2!important;grid-row:2!important;align-self:start!important;justify-self:start!important;
+  margin:1px 0 0!important;padding:0!important;max-width:100%!important;
+  font-size:11.5px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:-.02em!important;color:#8B95A1!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card .mp881-btns{display:none!important}
+@keyframes mp898In{from{opacity:0}to{opacity:1}}
+html body.mp554-core.mp881-grow #mp881Themes .mp881-card.mp898-anim{animation:mp898In .28s ease both!important}
+@media (max-width:370px){
+  html body.mp554-core.mp881-grow #mp881Themes .mp881-card{height:66px!important;min-height:66px!important;max-height:66px!important;column-gap:10px!important}
+  html body.mp554-core.mp881-grow #mp881Themes .mp881-card .mp881-thumb{width:102px!important;height:58px!important;min-width:102px!important;max-width:102px!important;min-height:58px!important;max-height:58px!important}
+}
+/* 펼친 상태(전체 보기) — 4장 + 접기 + 설명영상 1줄이 하단 내비 위에 모두 들어오도록 간격만 살짝 조인다 */
+html body.mp554-core.mp881-grow.mp886-themes-all #mp881Themes{gap:4px!important}
+html body.mp554-core.mp881-grow.mp886-themes-all #mp886ThemesToggle{height:38px!important;min-height:38px!important;max-height:38px!important;margin-top:6px!important}
+/* 펼친 상태의 설명영상 링크 1줄 (카드 버튼 제거에 따라 설명영상 접근 보존) */
+#mp898ThemeVideos{display:none!important}
+html body.mp554-core.mp881-grow.mp886-themes-all #mp898ThemeVideos{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0 4px!important;
+  width:100%!important;margin:4px 0 0!important;padding:0 2px!important;box-sizing:border-box!important;
+}
+#mp898ThemeVideos .mp898-vlbl{flex:none!important;margin:0 2px 0 0!important;font-size:11px!important;font-weight:800!important;letter-spacing:-.02em!important;color:#8B95A1!important;line-height:1!important}
+#mp898ThemeVideos .mp898-vbtn{
+  appearance:none;-webkit-appearance:none;flex:none!important;height:24px!important;min-height:24px!important;max-height:24px!important;
+  margin:0!important;padding:0 7px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:8px!important;background:#FFFFFF!important;box-shadow:none!important;
+  color:#4E5968!important;font:inherit!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1!important;
+  white-space:nowrap!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#mp898ThemeVideos .mp898-vbtn:active{background:#E5E8EB!important}
+#mp898ThemeVideos .mp898-vbtn:focus-visible{outline:2px solid #6E5EB0!important;outline-offset:1px!important}
+/* ≤370 펼친 상태: 4장 + 접기 + 설명영상 1줄이 360×780에서도 하단 내비 위에 들어오도록 */
+@media (max-width:370px){
+  html body.mp554-core.mp881-grow.mp886-themes-all #mp881Themes#mp881Themes{gap:2px!important}
+  html body.mp554-core.mp881-grow.mp886-themes-all #mp886ThemesToggle{height:36px!important;min-height:36px!important;max-height:36px!important;margin-top:4px!important}
+  html body.mp554-core.mp881-grow.mp886-themes-all #mp898ThemeVideos{margin-top:2px!important}
+  html body.mp554-core.mp881-grow.mp886-themes-all #mp898ThemeVideos .mp898-vbtn{height:24px!important;min-height:24px!important;max-height:24px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body #mp882Mini #mp882Track > .mp882-slide{transition:none!important}
+  html body.mp554-core.mp881-grow #mp881Themes .mp881-card.mp898-anim{animation:none!important}
+}
+</style>
+<script id="mp898-unify-js">
+/* 2026-12-31 (mp898): 머플 3개 서브 화면 통일 JS —
+   ② 쉬운 AI+ 3장 썸 그래픽을 89×50 비율(viewBox 178×100)로 새로 그려 넣고, 썸 위 마우스 좌우 드래그 추가(터치 스와이프·6초 자동·클릭 시트는 기존 #mp882Rail 그대로)
+   ③ 불리다 체험 테마: 카드 4장 그래픽을 112×64 비율(viewBox 224×128)로 교체 · 접힌 상태 6초 자동 순환/썸 좌우 스와이프(터치·마우스)
+      · 카드 클릭 = 체험하기(기존 window.mp881OpenTheme) · 전체 보기 펼침 시 4장 모두 표시 + 설명영상 링크 1줄(window.mp881OpenSheet('video', id)) */
+(()=>{
+'use strict';
+try{
+  const $=id=>document.getElementById(id);
+  const body=document.body;
+  const reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+
+  /* ── ② 쉬운 AI+ 썸 그래픽 (89×50 = viewBox 178×100) ── */
+  const EASY_SVG={
+    perf:'<svg viewBox="0 0 178 100" aria-hidden="true" focusable="false">'+
+      '<rect x="10" y="46" width="18" height="42" rx="5" fill="#A9DAC4"/><rect x="34" y="34" width="18" height="54" rx="5" fill="#6FC6A3"/><rect x="58" y="20" width="18" height="68" rx="5" fill="#1E6B4F"/>'+
+      '<path d="M86 66 L106 50 L124 56 L150 28 L168 20" fill="none" stroke="#1E6B4F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="20" r="7" fill="#1E6B4F"/>'+
+      '<rect x="100" y="8" width="46" height="26" rx="13" fill="#1E6B4F"/><text x="123" y="26.5" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">공시</text></svg>',
+    etf:'<svg viewBox="0 0 178 100" aria-hidden="true" focusable="false">'+
+      '<rect x="6" y="24" width="62" height="52" rx="14" fill="#E3F2EB"/><text x="37" y="58.5" text-anchor="middle" font-size="24" font-weight="800" fill="#1E6B4F">보수</text>'+
+      '<path d="M76 50 H96 M88 40 L98 50 L88 60" fill="none" stroke="#1E6B4F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<rect x="102" y="24" width="68" height="52" rx="14" fill="#1E6B4F"/><text x="136" y="58.5" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">괴리율</text></svg>',
+    rule:'<svg viewBox="0 0 178 100" aria-hidden="true" focusable="false">'+
+      '<circle cx="26" cy="50" r="17" fill="#BFE6D2"/><text x="26" y="57" text-anchor="middle" font-size="19" font-weight="800" fill="#1E6B4F">1</text>'+
+      '<path d="M44 50 H72" stroke="#9CCFB8" stroke-width="4" stroke-linecap="round"/>'+
+      '<circle cx="89" cy="50" r="17" fill="#6FC6A3"/><text x="89" y="57" text-anchor="middle" font-size="19" font-weight="800" fill="#0F4A38">2</text>'+
+      '<path d="M106 50 H134" stroke="#9CCFB8" stroke-width="4" stroke-linecap="round"/>'+
+      '<circle cx="152" cy="50" r="17" fill="#1E6B4F"/><text x="152" y="57" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">3</text></svg>'
+  };
+  function upgradeEasyThumbs(){
+    const track=$('mp882Track'); if(!track||track.dataset.mp898==='1') return;
+    const slides=[...track.querySelectorAll('.mp882-slide')];
+    if(slides.length<3) return;
+    let done=0;
+    for(const sl of slides){
+      const k=sl.dataset.mini, th=sl.querySelector('.mp882-slide-thumb');
+      if(k&&th&&EASY_SVG[k]){ th.innerHTML=EASY_SVG[k]; th.dataset.mini=k; done++; }
+    }
+    if(done===slides.length) track.dataset.mp898='1';
+  }
+  /* 쉬운 AI+ 레일: 썸 위 마우스 좌우 드래그 (터치 스와이프·6초 자동은 기존 mp882 스크립트 그대로) */
+  let esx=null, esy=null, edrag=false, epid=null, eswiped=false, eswipedT=0;
+  function eMarkSwiped(){ eswiped=true; clearTimeout(eswipedT); eswipedT=setTimeout(()=>{ eswiped=false; },450); }
+  function eStep(d){ const b=$(d<0?'mp882Prev':'mp882Next'); if(b){ try{ b.click(); }catch(err){} } }
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||e.button!==0) return;
+    const th=e.target&&e.target.closest?e.target.closest('#mp882Track .mp882-slide[aria-hidden="false"] .mp882-slide-thumb'):null;
+    if(!th) return;
+    edrag=true; epid=e.pointerId; esx=e.clientX; esy=e.clientY;
+    try{ th.setPointerCapture(epid); }catch(err){}
+  },true);
+  document.addEventListener('pointermove',e=>{
+    if(!edrag||e.pointerId!==epid||esx===null) return;
+    const dx=e.clientX-esx, dy=e.clientY-esy;
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)&&e.cancelable){ try{ e.preventDefault(); }catch(err){} }
+  },true);
+  document.addEventListener('pointerup',e=>{
+    if(!edrag||e.pointerId!==epid) return;
+    edrag=false; epid=null;
+    if(esx!==null){ const dx=e.clientX-esx, dy=e.clientY-esy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ eMarkSwiped(); eStep(dx<0?1:-1); } }
+    esx=null; esy=null;
+  },true);
+  document.addEventListener('pointercancel',e=>{ if(edrag&&e.pointerId===epid){ edrag=false; epid=null; esx=null; esy=null; } },true);
+  document.addEventListener('click',e=>{
+    if(!eswiped) return;
+    if(e.target&&e.target.closest&&e.target.closest('#mp882Track')){ e.preventDefault(); e.stopPropagation(); eswiped=false; }
+  },true);
+
+  /* ── ③ 불리다 체험 테마 썸 그래픽 (112×64 = viewBox 224×128) ── */
+  const THEME_SVG={
+    compound:'<svg viewBox="0 0 224 128" aria-hidden="true" focusable="false"><defs><linearGradient id="mp898Gc" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7C3AED" stop-opacity=".03"/><stop offset="1" stop-color="#7C3AED" stop-opacity=".30"/></linearGradient></defs>'+
+      '<path d="M8 112 C56 110 100 102 134 82 C164 64 196 36 216 16 L216 120 L8 120 Z" fill="url(#mp898Gc)"/>'+
+      '<path d="M8 112 C56 110 100 102 134 82 C164 64 196 36 216 16" fill="none" stroke="#6E5EB0" stroke-width="5" stroke-linecap="round"/>'+
+      '<circle cx="134" cy="82" r="5.5" fill="#FFFFFF" stroke="#6E5EB0" stroke-width="3.5"/><circle cx="216" cy="16" r="7" fill="#6E5EB0"/>'+
+      '<rect x="12" y="12" width="60" height="28" rx="14" fill="#6E5EB0"/><text x="42" y="31.5" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">복리</text></svg>',
+    rule72:'<svg viewBox="0 0 224 128" aria-hidden="true" focusable="false">'+
+      '<rect x="10" y="80" width="26" height="42" rx="6" fill="#B7E3D0"/><rect x="42" y="56" width="26" height="66" rx="6" fill="#6FC6A3"/><rect x="74" y="26" width="26" height="96" rx="6" fill="#0E7B5A"/>'+
+      '<text x="116" y="56" font-size="24" font-weight="800" fill="#0E7B5A">72 &#247; r</text><text x="116" y="98" font-size="22" font-weight="800" fill="#191F28">&#8776; 10&#45380;</text></svg>',
+    loss:'<svg viewBox="0 0 224 128" aria-hidden="true" focusable="false">'+
+      '<rect x="12" y="20" width="26" height="102" rx="7" fill="#E6E8EB"/><rect x="46" y="66" width="26" height="56" rx="7" fill="#E08A2B"/>'+
+      '<text x="92" y="52" font-size="24" font-weight="800" fill="#C2711A">&#8722;50%</text><text x="92" y="98" font-size="24" font-weight="800" fill="#0E7B5A">&#8594; +100%</text></svg>',
+    real:'<svg viewBox="0 0 224 128" aria-hidden="true" focusable="false">'+
+      '<rect x="12" y="20" width="24" height="102" rx="7" fill="#9CC9EA"/><rect x="42" y="28" width="24" height="94" rx="7" fill="#5D9FD6"/><rect x="72" y="68" width="24" height="54" rx="7" fill="#2F6FB0"/>'+
+      '<text x="104" y="50" font-size="17" font-weight="800" fill="#2F6FB0">4.0% &#8594; 0.9%</text><text x="104" y="86" font-size="15.5" font-weight="700" fill="#6B7684">&#49464;&#54980;&#183;&#47932;&#44032; &#48152;&#50689;</text></svg>'
+  };
+  const T={i:0,timer:0,hover:false,pressed:false,swiped:false,swipedT:0};
+  function themesHost(){ return $('mp881Themes'); }
+  function themeCards(){ const h=themesHost(); return h?[...h.querySelectorAll(':scope > .mp881-card')]:[]; }
+  function themesExpanded(){ return body.classList.contains('mp886-themes-all'); }
+  function growVisible(){
+    if(!body.classList.contains('mp554-core')||!body.classList.contains('mp881-grow')) return false;
+    const h=themesHost(); return !!(h&&h.offsetParent!==null);
+  }
+  function sheetOpen(){
+    const a=$('mp881Sheet'), b=$('mp882Sheet');
+    if(a&&!a.hidden) return true; if(b&&!b.hidden) return true;
+    return !!document.querySelector('dialog[open]');
+  }
+  function upgradeThemeThumbs(){
+    for(const c of themeCards()){
+      const th=c.querySelector('.mp881-thumb'), id=c.dataset.theme;
+      if(th&&THEME_SVG[id]&&th.dataset.mp898!=='1'){ th.innerHTML=THEME_SVG[id]; th.dataset.mp898='1'; }
+    }
+  }
+  function tStop(){ if(T.timer){ clearTimeout(T.timer); T.timer=0; } }
+  function tCanRun(){
+    if(!growVisible()||themesExpanded()||T.hover||T.pressed||document.hidden||sheetOpen()) return false;
+    if(reduce&&reduce.matches) return false;
+    return themeCards().length>1;
+  }
+  function tArm(){
+    tStop(); if(!tCanRun()) return;
+    T.timer=setTimeout(()=>{ T.timer=0; if(tCanRun()){ T.i=(T.i+1)%themeCards().length; paintThemes(true); } tArm(); },6000);
+  }
+  function paintThemes(animate){
+    const cs=themeCards(); if(!cs.length) return;
+    const exp=themesExpanded();
+    if(T.i>=cs.length) T.i=0;
+    cs.forEach((c,ci)=>{
+      const on=exp||ci===T.i;
+      if(c.hidden===on) c.hidden=!on;
+      c.classList.toggle('mp898-on',ci===T.i);
+    });
+    const cur=cs[T.i];
+    if(cur&&animate&&!(reduce&&reduce.matches)){ cur.classList.remove('mp898-anim'); void cur.offsetWidth; cur.classList.add('mp898-anim'); }
+    const h=themesHost(); if(h&&h.dataset.idx!==String(T.i)) h.dataset.idx=String(T.i);
+  }
+  function tGo(d){ const n=themeCards().length; if(!n||themesExpanded()) return; T.i=(T.i+d+n)%n; paintThemes(true); tArm(); }
+  function tMarkSwiped(){ T.swiped=true; clearTimeout(T.swipedT); T.swipedT=setTimeout(()=>{ T.swiped=false; },450); }
+
+  let hostBound=false;
+  function bindThemes(){
+    const h=themesHost(); if(!h||hostBound) return;
+    const cs=themeCards(); if(!cs.length) return;
+    hostBound=true;
+    h.setAttribute('data-no-swipe','');
+    upgradeThemeThumbs();
+    cs.forEach(c=>{
+      c.setAttribute('role','button'); c.tabIndex=0;
+      const tt=c.querySelector('.mp881-tt'), sb=c.querySelector('.mp881-sub');
+      c.setAttribute('aria-label',(tt?tt.textContent:'')+(sb?' · '+sb.textContent:'')+' · 체험하기');
+      c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); c.click(); } });
+    });
+    /* 스와이프 직후 클릭(=체험하기 열림) 무시 — 캡처 단계에서 먼저 처리 */
+    h.addEventListener('click',e=>{ if(T.swiped){ e.preventDefault(); e.stopPropagation(); T.swiped=false; } },true);
+    /* 카드 탭 → 해당 테마 체험하기 (기존 openTheme: 복리마법=복리 계산기, 72의 법칙·손실·회복·진짜 수익률=계산 시트) */
+    h.addEventListener('click',e=>{
+      if(e.target.closest&&e.target.closest('.mp881-btns')) return;
+      const c=e.target.closest?e.target.closest('.mp881-card'):null; if(!c) return;
+      const id=c.dataset.theme; if(!id) return;
+      if(typeof window.mp881OpenTheme==='function') window.mp881OpenTheme(id);
+    });
+    let sx=null, sy=null, dragging=false, pid=null;
+    const isThumb=e=>!!(e.target&&e.target.closest&&e.target.closest('.mp881-thumb'));
+    h.addEventListener('touchstart',e=>{ if(themesExpanded()||!isThumb(e)) return; const t=e.changedTouches&&e.changedTouches[0]; if(t){ sx=t.clientX; sy=t.clientY; } T.pressed=true; T.swiped=false; tStop(); },{passive:true});
+    h.addEventListener('touchmove',e=>{ if(sx===null) return; const t=e.changedTouches&&e.changedTouches[0]; if(!t) return; const dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)&&e.cancelable){ try{ e.preventDefault(); }catch(err){} } },{passive:false});
+    h.addEventListener('touchend',e=>{ if(sx===null) return; const t=e.changedTouches&&e.changedTouches[0]; if(t){ const dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ tMarkSwiped(); tGo(dx<0?1:-1); } } sx=null; sy=null; T.pressed=false; tArm(); },{passive:true});
+    h.addEventListener('touchcancel',()=>{ sx=null; T.pressed=false; tArm(); },{passive:true});
+    h.addEventListener('pointerdown',e=>{
+      if(themesExpanded()) return;
+      if(e.pointerType==='mouse'&&e.button===0&&isThumb(e)){ dragging=true; pid=e.pointerId; sx=e.clientX; sy=e.clientY; try{ e.target.closest('.mp881-thumb').setPointerCapture(pid); }catch(err){} }
+      T.pressed=true; tStop();
+    });
+    h.addEventListener('pointermove',e=>{ if(!dragging||e.pointerId!==pid||sx===null) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)&&e.cancelable){ try{ e.preventDefault(); }catch(err){} } });
+    h.addEventListener('pointerup',e=>{
+      if(dragging&&e.pointerId===pid){ dragging=false; pid=null; if(sx!==null){ const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ tMarkSwiped(); tGo(dx<0?1:-1); } } sx=null; sy=null; }
+      T.pressed=false; tArm();
+    });
+    h.addEventListener('pointercancel',()=>{ dragging=false; pid=null; sx=null; sy=null; T.pressed=false; tArm(); });
+    h.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch'){ T.hover=true; tStop(); } });
+    h.addEventListener('pointerleave',()=>{ T.hover=false; T.pressed=false; tArm(); });
+  }
+
+  /* 펼친 상태의 설명영상 링크 1줄 (카드 버튼 제거에 따라 설명영상 접근 보존) */
+  function ensureVideoRow(){
+    if($('mp898ThemeVideos')) return;
+    const tg=$('mp886ThemesToggle'); if(!tg) return;
+    const cs=themeCards(); if(!cs.length) return;
+    const row=document.createElement('div'); row.id='mp898ThemeVideos'; row.setAttribute('aria-label','체험 테마 설명영상');
+    const lb=document.createElement('span'); lb.className='mp898-vlbl'; lb.textContent='설명영상'; row.append(lb);
+    for(const c of cs){
+      const id=c.dataset.theme; const tt=c.querySelector('.mp881-tt');
+      const btn=document.createElement('button'); btn.type='button'; btn.className='mp898-vbtn'; btn.dataset.video=id;
+      btn.textContent=(tt?tt.textContent:'');
+      btn.setAttribute('aria-label',(tt?tt.textContent:'')+' 설명영상 보기');
+      btn.addEventListener('click',()=>{ if(typeof window.mp881OpenSheet==='function') window.mp881OpenSheet('video', id); });
+      row.append(btn);
+    }
+    tg.after(row);
+  }
+
+  let raf=0;
+  function sync(){
+    upgradeEasyThumbs();
+    /* 슬라이더 위 좌우 스와이프가 대메뉴 이동(mp609)으로 새지 않도록 [data-no-swipe] */
+    const rail=$('mp882Rail'); if(rail&&!rail.hasAttribute('data-no-swipe')) rail.setAttribute('data-no-swipe','');
+    bindThemes();
+    ensureVideoRow();
+    paintThemes(false);
+    if(growVisible()&&!themesExpanded()){ if(!T.timer) tArm(); } else { tStop(); }
+  }
+  function schedule(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; try{ sync(); }catch(e){ console.error('mp898',e); } }); }
+  if(typeof MutationObserver!=='undefined'){
+    const mo=new MutationObserver(schedule);
+    mo.observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+    mo.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  }
+  document.addEventListener('click',schedule,true);
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('resize',schedule,{passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(schedule).catch(()=>{});
+  sync(); requestAnimationFrame(schedule); setTimeout(schedule,150); setTimeout(schedule,500); setTimeout(schedule,1200);
+  setInterval(()=>{ try{ sync(); }catch(e){} },700);
+  window.mp898={sync,goTheme:tGo,get theme(){return {i:T.i,n:themeCards().length,expanded:themesExpanded(),timer:!!T.timer};},
+    get easy(){ const tr=$('mp882Track'); if(!tr) return null; const sl=[...tr.querySelectorAll('.mp882-slide')]; return {i:sl.findIndex(s=>s.getAttribute('aria-hidden')==='false'),n:sl.length}; }};
+}catch(e){ console.error('mp898',e); }
 })();
 </script>
 

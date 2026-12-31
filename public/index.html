@@ -8568,7 +8568,8 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav
 }
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]):active > .mp880-go{background:#E5E8EB!important}
 
-/* ⑥ 4행 — 카드3: 머플뉴스 최신 2줄(실데이터 news.json · 흰 둥근 카드 18px) */
+/* ⑥ 4행 — 카드3: 머플뉴스 최신 7줄 단일 카드(2026-12-31 mp896: 구 2줄 카드 + '머플뉴스 더보기' 5줄 카드를 한 카드로 통합 ·
+   실데이터 news.json · 흰 둥근 카드 18px · 한 줄 = 분야 배지 + 제목 1줄 + 출처·날짜 1줄 · 41px(≤370 동일) · 중복 0) */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp880News{
   grid-area:4 / 1 / auto / -1!important;
   display:block!important;box-sizing:border-box!important;
@@ -8582,18 +8583,20 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp880News[hidden]
 #mp880News .mp880-more:active{color:#4E5968!important}
 #mp880News .mp880-more:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
 #mp880News .mp880-nlist{display:flex!important;flex-direction:column!important}
-#mp880News .mp880-nrow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:8px!important;width:100%!important;height:36px!important;margin:0!important;padding:0 12px 0 16px!important;box-sizing:border-box!important;text-decoration:none!important;color:inherit!important;-webkit-tap-highlight-color:transparent}
+#mp880News .mp880-nrow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:8px!important;width:100%!important;height:auto!important;min-height:41px!important;margin:0!important;padding:5px 12px 5px 16px!important;box-sizing:border-box!important;text-decoration:none!important;color:inherit!important;-webkit-tap-highlight-color:transparent}
+#mp880News .mp880-nbody{display:flex!important;flex-direction:column!important;gap:1px!important;min-width:0!important}
 #mp880News .mp880-nrow:active{background:#F7F8FA!important}
 #mp880News .mp880-nrow:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
 #mp880News .mp880-chip{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:40px!important;height:20px!important;padding:0 6px!important;box-sizing:border-box!important;border-radius:6px!important;background:var(--bg,#EAF2FE)!important;color:var(--c,#2563eb)!important;font-size:10px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important}
-#mp880News .mp880-ntitle{display:block!important;min-width:0!important;font-size:13.2px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.025em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mp880News .mp880-ntitle{display:block!important;min-width:0!important;font-size:13.2px!important;font-weight:700!important;line-height:1.28!important;letter-spacing:-.025em!important;color:#191F28!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mp880News .mp880-nmeta{display:block!important;min-width:0!important;font-size:10.5px!important;font-weight:600!important;line-height:1.15!important;letter-spacing:-.01em!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #mp880News .mp880-nchev{display:block!important;font-size:15px!important;font-weight:600!important;line-height:1!important;color:#C4CBD3!important}
 
-/* ⑦ 5행 — 한플 › · 행플 › · 의견함 › (초슬림 32px 유지 · 흰 둥근 바로) */
+/* ⑦ 6행(맨 아래) — 한플 › · 행플 › · 의견함 › (2026-12-31 mp896: 5행 → 6행, 추천 영상 카드 아래로 이동 · 초슬림 32px 유지 · 흰 둥근 바로) */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp611HanTile,
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp612HappyTile,
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp850FeedbackTile{
-  grid-row:5!important;margin:0!important;
+  grid-row:6!important;margin:0!important;
   background:#FFFFFF!important;background-color:#FFFFFF!important;border:0!important;box-shadow:none!important;
 }
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp611HanTile{grid-column:1!important;border-radius:14px 0 0 14px!important}
@@ -8608,7 +8611,7 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav)
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb{width:82px!important;height:46px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-copy strong{font-size:14px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){padding:0 12px 0 14px!important;column-gap:11px!important}
-  #mp880News .mp880-nrow{padding:0 10px 0 14px!important}
+  #mp880News .mp880-nrow{padding:5px 10px 5px 14px!important}
   #mp880News .mp880-nhead{padding-left:14px!important}
   #mp880News .mp880-ntitle{font-size:12.8px!important}
 }
@@ -8647,7 +8650,7 @@ try{
   function getCard(){
     if(card) return card;
     card=document.createElement('section'); card.id='mp880News'; card.className='mp880-news'; card.hidden=true;
-    card.setAttribute('aria-label','머플뉴스 최신 2건');
+    card.setAttribute('aria-label','머플뉴스 최신 7건');
     const head=document.createElement('div'); head.className='mp880-nhead';
     const h=document.createElement('strong'); h.textContent='머플뉴스';
     const more=document.createElement('button'); more.type='button'; more.className='mp880-more'; more.textContent='전체보기 ›'; more.setAttribute('aria-label','머플뉴스 전체보기');
@@ -8658,21 +8661,35 @@ try{
     nav.after(card);
     return card;
   }
+  function fmtDate(iso){
+    const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return '';
+    const y=+m[1], mo=+m[2], d=+m[3];
+    const cy=new Date().getFullYear();
+    return (y===cy?'':y+'.')+mo+'.'+d;
+  }
+  /* mp896: 최신순 7줄 연속(링크 중복 0) — 한 줄 = 분야 배지 + 제목 1줄 + 출처·날짜 1줄 + › */
   function renderNews(items){
     const c=getCard(), list=c.querySelector('.mp880-nlist');
     const arr=(Array.isArray(items)?items:[]).filter(n=>n&&typeof n.title==='string'&&n.title.trim()&&typeof n.link==='string'&&/^https?:\/\//.test(n.link));
     arr.sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||'')));
+    const seen={}, uniq=[];
+    for(const n of arr){ if(seen[n.link]) continue; seen[n.link]=1; uniq.push(n); if(uniq.length>=7) break; }
     list.replaceChildren();
-    if(!arr.length){ c.hidden=true; layout(); return; }
-    for(const n of arr.slice(0,2)){
+    if(!uniq.length){ c.hidden=true; layout(); return; }
+    for(const n of uniq){
       const a=document.createElement('a'); a.className='mp880-nrow'; a.href=n.link; a.target='_blank'; a.rel='noopener noreferrer';
       const chip=document.createElement('span'); chip.className='mp880-chip';
       const col=NC[n.category]||['#2563eb','#EAF2FE'];
       chip.textContent=NS[n.category]||n.category||'뉴스'; chip.style.setProperty('--c',col[0]); chip.style.setProperty('--bg',col[1]);
+      const body=document.createElement('span'); body.className='mp880-nbody';
       const t=document.createElement('span'); t.className='mp880-ntitle'; t.textContent=n.title;
+      const meta=document.createElement('span'); meta.className='mp880-nmeta';
+      const date=fmtDate(n.publishedAt);
+      meta.textContent=[n.publisher||'', date].filter(Boolean).join(' · ');
+      body.append(t,meta);
       const ch=document.createElement('span'); ch.className='mp880-nchev'; ch.setAttribute('aria-hidden','true'); ch.textContent='›';
-      a.append(chip,t,ch);
-      a.setAttribute('aria-label',chip.textContent+' · '+n.title+' · 새 창에서 기사 열기');
+      a.append(chip,body,ch);
+      a.setAttribute('aria-label',chip.textContent+' · '+n.title+(meta.textContent?' · '+meta.textContent:'')+' · 새 창에서 기사 열기');
       list.append(a);
     }
     c.hidden=false; layout();
@@ -8694,19 +8711,16 @@ try{
       const botTop=bottom?bottom.getBoundingClientRect().top:window.innerHeight;
       if(!(botTop>0)||!(rowTop>=0)) return;
       const gap=parseFloat(getComputedStyle(row).rowGap)||0;
-      const groups=[];
-      for(const el of row.children){
-        if(el.hidden||!el.getClientRects().length) continue;
-        const r=el.getBoundingClientRect();
-        let g=groups.find(x=>Math.abs(x.top-r.top)<3);
-        if(!g){ g={top:r.top,bottom:r.bottom,hasNav:false}; groups.push(g); }
-        g.bottom=Math.max(g.bottom,r.bottom);
-        if(el===nav) g.hasNav=true;
-      }
-      if(!groups.some(g=>g.hasNav)) return;
-      let others=0; for(const g of groups) if(!g.hasNav) others+=g.bottom-g.top;
-      const n=groups.length;
-      const avail=botTop-rowTop-others-gap*Math.max(0,n-1);
+      /* mp896: 머플뉴스 카드가 7줄 단일 카드가 되고 링크 줄이 6행(맨 아래)으로 내려가도 5대 메뉴 행 높이는
+         종전(2줄 카드 + 링크 줄이 첫 화면에 있던 때)과 똑같이 계산한다 → 첫 화면 예산에서 머플뉴스는
+         머리글 + 2줄(108px), 링크 줄은 32px 만 차지하는 것으로 본다(390×844 84px · 360×780 74px 그대로). */
+      const vis=e=>!!e&&!e.hidden&&e.getClientRects().length>0;
+      const hOf=e=>vis(e)?e.getBoundingClientRect().height:0;
+      const tickH=hOf(document.getElementById('mp831Ticker'));
+      const tileH=hOf(document.getElementById('mp814VideoTile'));
+      const newsH=Math.min(hOf(document.getElementById('mp880News')),108);
+      const others=tickH+tileH+newsH+32;
+      const avail=botTop-rowTop-others-gap*4;
       const h=Math.max(56,Math.min(84,Math.floor(avail/5)));
       const val=h+'px';
       if(row.style.getPropertyValue('--mp880-row')!==val) row.style.setProperty('--mp880-row',val);
@@ -11275,16 +11289,21 @@ html body main > .mp-brand-header .mp565english{font-size:clamp(9.4px,2.7vw,13.5
 html body main > .mp-brand-header .mp565english .mp565ai{font-size:1.504em!important}
 </style>
 <style id="mp895-home-scroll-css">
-/* 2026-12-31 (mp895): 머플 홈 하단 스크롤 콘텐츠 — 첫 화면(390×844 0~844px)은 그대로 두고, #mp595QuickRow 바로 아래에
-   ① 머플뉴스 더보기 5줄(실데이터 news.json · 홈 카드 위 2줄과 겹치지 않는 다음 최신 5건 · 전체보기 › = 머플뉴스 탭)
-   ② 추천 영상 3편(실데이터 data/finance-videos.json · 유튜브 새 창) 두 장을 순백 둥근 카드(18px · 무테두리 · 그림자 0)로 붙인다.
-   - 홈에서만 표시(detail-page·mp554-core·mp560-profile·mp560-media 에서는 숨김). 하단 고정 5탭 바(74px)에 가리지 않게 아래 여백(92px)을 둔다.
-   - #mp595QuickRow 바깥(형제)이라 mp811 fitHome·mp880 메뉴 행 높이 계산에 영향 0. */
+/* 2026-12-31 (mp896): 머플 홈 하단 통합 — ① 머플뉴스는 #mp880News 카드 하나에 최신 7줄 연속(구 '머플뉴스 더보기' 5줄 카드 삭제 · 전체보기 › 하나)
+   ② 바로 아래 '추천 영상' 3편(실데이터 data/finance-videos.json · 유튜브 새 창) ③ 맨 아래 한플 › · 행플 › · 의견함 › 링크 줄(그리드 6행).
+   - #mp895HomeMore 는 이제 추천 영상 카드 하나만 담고 #mp595QuickRow 안 5행(grid-area:5 / 1 / auto / -1)으로 들어간다.
+   - 링크 줄은 DOM 이동 없이 그리드 grid-row:6(맨 아래) → 기존 #mp595QuickRow > #mp611HanTile 등 링크 줄 스타일 그대로.
+   - 하단 고정 5탭 바(74px)에 가리지 않게 그리드 아래 여백 92px + safe-area.
+   - 홈에서만 표시(detail-page·mp554-core·mp560-profile·mp560-media 에서는 숨김). */
 #mp895HomeMore{display:none!important}
-html body:not(.detail-page):not(.mp554-core):not(.mp560-profile):not(.mp560-media) #mp895HomeMore{
+html body:not(.detail-page):not(.mp554-core):not(.mp560-profile):not(.mp560-media) #mp595QuickRow:has(> #nav.core-nav) > #mp895HomeMore{
+  grid-area:5 / 1 / auto / -1!important;
   display:flex!important;flex-direction:column!important;gap:8px!important;
   width:100%!important;min-width:0!important;box-sizing:border-box!important;
-  margin:8px 0 0!important;padding:0 0 calc(92px + env(safe-area-inset-bottom,0px))!important;
+  margin:0!important;padding:0!important;
+}
+html body:not(.detail-page):not(.mp554-core):not(.mp560-profile):not(.mp560-media) #mp595QuickRow:has(> #nav.core-nav){
+  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;
 }
 #mp895HomeMore .mp895-card{
   display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
@@ -11298,41 +11317,8 @@ html body:not(.detail-page):not(.mp554-core):not(.mp560-profile):not(.mp560-medi
 }
 #mp895HomeMore .mp895-head strong{display:block!important;flex:none!important;font-size:13.5px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#191F28!important}
 #mp895HomeMore .mp895-head small{display:block!important;min-width:0!important;font-size:10.5px!important;font-weight:600!important;line-height:1.2!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#mp895HomeMore .mp895-morebtn{
-  appearance:none;-webkit-appearance:none;flex:none!important;
-  min-height:0!important;height:28px!important;margin:0!important;padding:0 2px!important;box-sizing:border-box!important;
-  border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;
-  font-size:11.5px!important;font-weight:650!important;line-height:1!important;color:#8B95A1!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
-}
-#mp895HomeMore .mp895-morebtn:active{color:#4E5968!important}
-#mp895HomeMore .mp895-morebtn:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
 
-/* ① 머플뉴스 더보기 5줄 */
-#mp895HomeMore .mp895-nlist{display:flex!important;flex-direction:column!important}
-#mp895HomeMore .mp895-nrow{
-  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:8px!important;
-  width:100%!important;min-width:0!important;margin:0!important;padding:8px 12px 8px 16px!important;box-sizing:border-box!important;
-  background:transparent!important;text-decoration:none!important;color:inherit!important;-webkit-tap-highlight-color:transparent;
-}
-#mp895HomeMore .mp895-nrow:active{background:#F7F8FA!important}
-#mp895HomeMore .mp895-nrow:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
-#mp895HomeMore .mp895-chip{
-  align-self:start!important;margin-top:1px!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  min-width:40px!important;height:20px!important;padding:0 6px!important;box-sizing:border-box!important;border-radius:6px!important;
-  background:var(--bg,#EAF2FE)!important;color:var(--c,#2563eb)!important;
-  font-size:10px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.01em!important;white-space:nowrap!important;
-}
-#mp895HomeMore .mp895-nbody{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
-#mp895HomeMore .mp895-ntitle{
-  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
-  font-size:13.4px!important;font-weight:700!important;line-height:1.32!important;letter-spacing:-.025em!important;color:#191F28!important;
-  word-break:keep-all!important;overflow-wrap:anywhere!important;
-}
-#mp895HomeMore .mp895-nmeta{display:block!important;min-width:0!important;font-size:10.5px!important;font-weight:600!important;line-height:1.2!important;color:#8B95A1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#mp895HomeMore .mp895-nchev{display:block!important;font-size:15px!important;font-weight:600!important;line-height:1!important;color:#C4CBD3!important}
-
-/* ② 추천 영상 3편 */
+/* 추천 영상 3편 */
 #mp895HomeMore .mp895-vlist{display:flex!important;flex-direction:column!important}
 #mp895HomeMore .mp895-vrow{
   display:grid!important;grid-template-columns:118px minmax(0,1fr)!important;align-items:center!important;column-gap:12px!important;
@@ -11356,41 +11342,25 @@ html body:not(.detail-page):not(.mp554-core):not(.mp560-profile):not(.mp560-medi
 
 @media (max-width:370px){
   #mp895HomeMore .mp895-head{padding-left:14px!important}
-  #mp895HomeMore .mp895-nrow{padding:7px 10px 7px 14px!important}
   #mp895HomeMore .mp895-vrow{grid-template-columns:108px minmax(0,1fr)!important;column-gap:10px!important;padding:6px 12px 6px 8px!important}
   #mp895HomeMore .mp895-vthumb{width:108px!important;height:61px!important}
-  #mp895HomeMore .mp895-ntitle,#mp895HomeMore .mp895-vtitle{font-size:13px!important}
+  #mp895HomeMore .mp895-vtitle{font-size:13px!important}
 }
 </style>
 <script id="mp895-home-scroll-js">
-/* 2026-12-31 (mp895): 머플 홈 하단 스크롤 콘텐츠 JS —
-   - #mp595QuickRow 바로 아래(형제)에 #mp895HomeMore(① 머플뉴스 더보기 + ② 추천 영상)를 만든다. 홈에서만 CSS로 표시.
-   - ① news.json 실데이터: 홈 머플뉴스 카드(#mp880News)가 보여 주는 상위 2건을 뺀 '다음 최신 5건'.
-     mp880 다음 순서로 window.mp831Ticker 를 한 번 더 감싸 news.json 로드 결과를 그대로 받는다(별도 요청·가짜 데이터 없음).
-   - ② data/finance-videos.json 실데이터(선호 채널 10곳 · 매일 06:00 자동 갱신) 최대 4편(현재 3편). 실패 시 mp886 검증 폴백 3편.
-   - 클릭: 뉴스=원문 새 창(홈 2줄과 동일) · 영상=유튜브 새 창 · 전체보기=머플뉴스 탭. */
+/* 2026-12-31 (mp896): 머플 홈 '추천 영상' 카드 JS —
+   - #mp895HomeMore(추천 영상 카드 1장)를 #mp595QuickRow 안 5행(링크 줄 앞)으로 넣는다.
+   - data/finance-videos.json 실데이터(선호 채널 10곳 · 매일 06:00 자동 갱신) 최대 4편(현재 3편). 실패 시 mp886 검증 폴백 3편.
+   - 클릭: 유튜브 새 창(_blank·noopener). 머플뉴스 최신 7줄은 mp880 카드(#mp880News) 하나로 통합됐다(여기서 더보기 카드를 만들지 않는다). */
 (()=>{
 'use strict';
 try{
   const $=id=>document.getElementById(id);
-  const row=$('mp595QuickRow'); if(!row||!row.parentElement) return;
+  const row=$('mp595QuickRow'); if(!row) return;
   if($('mp895HomeMore')) return;
 
-  const NC={'맞춤복지':['#2563eb','#EAF2FE'],'생활비 절약':['#047857','#E7F5EE'],'금융·저축':['#92400e','#F8F0E4'],'투자정보':['#6d28d9','#F1ECFD'],'생활 꿀팁':['#0e7490','#E6F4F7'],'미래자산':['#047857','#E7F5EE'],'세계·지정학':['#2B4C7E','#E8EEF5']};
-  const NS={'맞춤복지':'복지','생활비 절약':'절약','금융·저축':'저축','투자정보':'투자','생활 꿀팁':'꿀팁','미래자산':'미래','세계·지정학':'세계'};
-
-  /* ── DOM ── */
   const sec=document.createElement('section'); sec.id='mp895HomeMore';
-  sec.setAttribute('aria-label','머플뉴스 더보기와 추천 영상');
-
-  const newsCard=document.createElement('section'); newsCard.className='mp895-card'; newsCard.id='mp895NewsMore'; newsCard.setAttribute('aria-label','머플뉴스 더보기'); newsCard.hidden=true;
-  const nhead=document.createElement('div'); nhead.className='mp895-head';
-  const nstrong=document.createElement('strong'); nstrong.textContent='머플뉴스 더보기';
-  const nmore=document.createElement('button'); nmore.type='button'; nmore.className='mp895-morebtn'; nmore.textContent='전체보기 ›'; nmore.setAttribute('aria-label','머플뉴스 전체보기');
-  nmore.addEventListener('click',()=>{ const t=document.querySelector('.bottom button[data-tab="news"]'); if(t) t.click(); });
-  nhead.append(nstrong,nmore);
-  const nlist=document.createElement('div'); nlist.className='mp895-nlist';
-  newsCard.append(nhead,nlist);
+  sec.setAttribute('aria-label','추천 영상');
 
   const vidCard=document.createElement('section'); vidCard.className='mp895-card'; vidCard.id='mp895Videos'; vidCard.setAttribute('aria-label','추천 영상'); vidCard.hidden=true;
   const vhead=document.createElement('div'); vhead.className='mp895-head';
@@ -11399,53 +11369,13 @@ try{
   vhead.append(vstrong,vsmall);
   const vlist=document.createElement('div'); vlist.className='mp895-vlist';
   vidCard.append(vhead,vlist);
+  sec.append(vidCard);
 
-  sec.append(newsCard,vidCard);
-  row.insertAdjacentElement('afterend',sec);
+  /* 그리드 5행 — DOM도 링크 줄(한플·행플·의견함) 앞에 둔다 */
+  const anchor=row.querySelector(':scope > #mp611HanTile')||row.querySelector(':scope > #mp612HappyTile');
+  if(anchor) row.insertBefore(sec,anchor); else row.appendChild(sec);
 
-  /* ── ① 머플뉴스 더보기 5줄 ── */
-  function fmtDate(iso){
-    const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return '';
-    const y=+m[1], mo=+m[2], d=+m[3];
-    const cy=new Date().getFullYear();
-    return (y===cy?'':y+'.')+mo+'.'+d;
-  }
-  function renderMoreNews(items){
-    const arr=(Array.isArray(items)?items:[]).filter(n=>n&&typeof n.title==='string'&&n.title.trim()&&typeof n.link==='string'&&/^https?:\/\//.test(n.link));
-    arr.sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||'')));
-    const shown={};
-    /* 홈 카드(#mp880News)에 실제로 걸린 2줄 + 상위 2건은 제외 → '다음 최신 5건' */
-    for(const a of document.querySelectorAll('#mp880News .mp880-nrow')){ const h=a.getAttribute('href'); if(h) shown[h]=1; }
-    for(const n of arr.slice(0,2)) shown[n.link]=1;
-    const more=arr.filter(n=>!shown[n.link]).slice(0,5);
-    nlist.replaceChildren();
-    if(!more.length){ newsCard.hidden=true; return; }
-    for(const n of more){
-      const a=document.createElement('a'); a.className='mp895-nrow'; a.href=n.link; a.target='_blank'; a.rel='noopener noreferrer';
-      const chip=document.createElement('span'); chip.className='mp895-chip';
-      const col=NC[n.category]||['#2563eb','#EAF2FE'];
-      chip.textContent=NS[n.category]||n.category||'뉴스'; chip.style.setProperty('--c',col[0]); chip.style.setProperty('--bg',col[1]);
-      const body=document.createElement('span'); body.className='mp895-nbody';
-      const t=document.createElement('span'); t.className='mp895-ntitle'; t.textContent=n.title;
-      const meta=document.createElement('span'); meta.className='mp895-nmeta';
-      const date=fmtDate(n.publishedAt);
-      meta.textContent=[n.publisher||'', date].filter(Boolean).join(' · ');
-      body.append(t,meta);
-      const ch=document.createElement('span'); ch.className='mp895-nchev'; ch.setAttribute('aria-hidden','true'); ch.textContent='›';
-      a.append(chip,body,ch);
-      a.setAttribute('aria-label',chip.textContent+' · '+n.title+(meta.textContent?' · '+meta.textContent:'')+' · 새 창에서 기사 열기');
-      nlist.append(a);
-    }
-    newsCard.hidden=false;
-  }
-  const prev=window.mp831Ticker;
-  if(typeof prev==='function'&&!prev.__mp895){
-    const wrap=function(items){ const out=prev.apply(this,arguments); try{ renderMoreNews(items); }catch(e){ console.error('mp895',e); } return out; };
-    wrap.__mp880=true; wrap.__mp895=true; window.mp831Ticker=wrap;
-  }
-  if(Array.isArray(window.mp831NewsItems)) renderMoreNews(window.mp831NewsItems);
-
-  /* ── ② 추천 영상 (data/finance-videos.json · 실패 시 mp886 검증 폴백) ── */
+  /* 추천 영상 (data/finance-videos.json · 실패 시 mp886 검증 폴백) */
   const FIN_FALLBACK=[
     {id:'MdOpAsEk5Dw', ch:'머니인사이드', title:'"은퇴한 사람들 전부 당했습니다" 평생 모은 퇴직연금 이렇게 받으면 세금 폭탄 맞습니다 (이영주 대표ㅣ머니로드)'},
     {id:'QoEob1f5uw8', ch:'이효석아카데미', title:'"제일 중요한 건 연준입니다"… 2027년 1~2월 안도감 뒤에 물가 고비가 찾아올 수 있습니다'},
@@ -11485,8 +11415,8 @@ try{
     })
     .catch(()=>{ paintVideos(FIN_FALLBACK); });
 
-  window.mp895={renderMoreNews,paintVideos};
+  window.mp895={paintVideos};
 }catch(e){ console.error('mp895',e); }
 })();
-</script>
+</script></script>
 </body></html>

@@ -12110,7 +12110,7 @@ html body #panels #mp617Talk .mp811-vids > .mp811-vid{
 </style>
 <script id="mp900-thumb20-swipe-js">
 /* 2026-12-31 (mp900): 화면 좌우 스와이프 + 썸네일 카드 확대/스와이프 보강 —
-   - 홈: 손가락을 왼쪽으로 밀면(오른쪽 다음 화면) '모으다' 허브로 이동. 썸네일 카드([data-no-swipe])·링크·입력칸·가로 스크롤 영역 터치는 제외.
+   - 홈: 손가락을 왼쪽으로 밀면(오른쪽 다음 화면) '모으다' 허브로 이동. 2027-01-01 (mp902) 손가락을 오른쪽으로 밀면(왼쪽 이전 화면) '쉬운 AI+' 화면으로 이동. 썸네일 카드([data-no-swipe])·링크·입력칸·가로 스크롤 영역 터치는 제외.
    - 머니톡톡: 왼쪽으로 밀면 '홈'으로 이동(기존 mp819MainMove의 끝 확장 · 오른쪽 밀기=쉬운 AI+ 기존 그대로).
    - 복리마법 화면(#mp552Panel): 화면 어디를 잡고 좌우로 밀어도 자산전망(오른쪽 밀기)/돈이 돈을 버는 삶+(왼쪽 밀기)로 이동 — 기존 mp609와 이중 처리되지 않게 여기서 stopPropagation.
    - mp894 popstate(홈에서 브라우저 앞으로 가기 차단) 로직은 손대지 않는다.
@@ -12161,6 +12161,15 @@ try{
     window.scrollTo({top:0,behavior:'instant'});
     return true;
   }
+  /* mp902 (2027-01-01): 홈에서 손가락을 오른쪽으로 밀면 '쉬운 AI+' 화면(타일 #mp622EasyTile 과 같은 경로로 연다). */
+  function openEasy(){
+    const t=document.querySelector('#nav.core-nav > #mp622EasyTile')||document.querySelector('#nav > #mp622EasyTile');
+    if(!t||!t.getClientRects().length) return false;
+    try{ if(typeof window.home==='function') window.home(); }catch(e){}
+    t.click();
+    window.scrollTo({top:0,behavior:'instant'});
+    return true;
+  }
   function goHomeTab(){
     const b=document.querySelector('.bottom button[data-tab="home"]');
     if(!b) return false;
@@ -12182,7 +12191,7 @@ try{
     window.mp819MainMove=wrapped;
   }
 
-  /* ── ④ 홈 화면: 왼쪽으로 밀면 모으다 ── */
+  /* ── ④ 홈 화면: 왼쪽으로 밀면 모으다 · 오른쪽으로 밀면 쉬운 AI+ (mp902) ── */
   let st=null;
   main.addEventListener('touchstart',e=>{
     st=null;
@@ -12203,6 +12212,7 @@ try{
     const dx=t.clientX-began.x, dy=t.clientY-began.y;
     if(Math.abs(dx)<60||Math.abs(dy)>=45||Math.abs(dx)<Math.abs(dy)*1.6) return;
     if(dx<0){ if(openGather()&&e.cancelable) e.preventDefault(); }
+    else if(dx>0){ if(openEasy()&&e.cancelable) e.preventDefault(); }
   },{passive:false});
 
   /* ── ⑤ 복리마법 화면: 어디를 잡고 좌우로 밀어도 이동 ── */
@@ -12265,7 +12275,7 @@ try{
   setInterval(ensureSheetVideo,900);
   document.addEventListener('click',()=>setTimeout(ensureSheetVideo,60),true);
 
-  window.mp900={isHome,openGather,goHomeTab,killToggle};
+  window.mp900={isHome,openGather,openEasy,goHomeTab,killToggle};
 }catch(e){ console.error('mp900',e); }
 })();
 </script>

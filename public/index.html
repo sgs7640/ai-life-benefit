@@ -8451,13 +8451,13 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp831Ticker .mp83
   font-size:11px!important;font-weight:750!important;line-height:1!important;color:#8B95A1!important;letter-spacing:0!important;
 }
 
-/* ④ 3행 — 시돈시 영상 슬림 바(2026-12-31 mp892: 5대 메뉴 아래로 이동 · 위아래 여백 0 · 카드 58px · 16:9 썸 104×58) */
+/* ④ 3행 — 시돈시 영상 슬림 바(2026-12-31 mp892: 5대 메뉴 아래로 이동 · 카드 58px / mp893: 전체 둥글게 — 카드 안쪽 4px 여백 · 16:9 썸 89×50 · 썸 라운드 10px) */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile{
   grid-area:3 / 1 / auto / -1!important;
   display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;
   column-gap:12px!important;
   width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;
-  margin:0!important;padding:0 12px 0 0!important;box-sizing:border-box!important;
+  margin:0!important;padding:4px 12px 4px 4px!important;box-sizing:border-box!important;
   border:0!important;border-radius:14px!important;
   background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
   overflow:hidden!important;
@@ -8466,7 +8466,7 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #mp814VideoTile[hi
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile:active{background:#F7F8FA!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important;border-radius:14px!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb{
-  width:104px!important;height:58px!important;aspect-ratio:auto!important;border-radius:0!important;
+  width:89px!important;height:50px!important;aspect-ratio:auto!important;border-radius:10px!important;
 }
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb::after{display:none!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-play{width:24px!important;height:24px!important;font-size:9px!important}
@@ -8603,8 +8603,8 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav)
 @media (max-width:370px){
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav){gap:8px 0!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp831Ticker{height:44px!important;min-height:44px!important;max-height:44px!important}
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile{height:54px!important;min-height:54px!important;max-height:54px!important;padding:0 10px 0 0!important}
-  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb{width:96px!important;height:54px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile{height:54px!important;min-height:54px!important;max-height:54px!important;padding:4px 10px 4px 4px!important}
+  html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-thumb{width:82px!important;height:46px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile .mp814-copy strong{font-size:14px!important}
   html body:not(.detail-page):not(.mp554-core) #mp595QuickRow > #nav.grid.core-nav > button.mp618Home:is(#mp592IncomeTile,#mp595MentorTile,#mp622EasyTile,[data-core="build"],[data-core="grow"]):not([hidden]){padding:0 12px 0 14px!important;column-gap:11px!important}
   #mp880News .mp880-nrow{padding:0 10px 0 14px!important}
@@ -11007,9 +11007,10 @@ html body.mp554-core.mp881-gather main > .core-sub.mp637Savings:not([hidden]) > 
 
 <style id="mp888-sidonshi-home-slider-css">
 /* 2026-12-30 (mp888): 홈 시돈시 타일(#mp814VideoTile)을 '@sidonshi 공개 최신 영상 6초 자동 슬라이더'로 교체.
-   2026-12-31 (mp892): 5대 메뉴 바로 아래(3행)로 이동 · 카드 위아래 여백 0 · 카드 58px(≤370 54px) · 16:9 썸 104×58(≤370 96×54) ·
+   2026-12-31 (mp892): 5대 메뉴 바로 아래(3행)로 이동 · 카드 58px(≤370 54px) ·
    숫자(1/2)·세모(‹ ›)·배지(쇼츠/영상) 모두 제거, 썸네일 + 제목만(13.5px/700/1.3 최대 2줄 keep-all) ·
-   좌우 스와이프(터치·마우스 드래그)는 썸네일 위에서만(touch-action:pan-y), 6초 자동 넘김 유지. */
+   좌우 스와이프(터치·마우스 드래그)는 썸네일 위에서만(touch-action:pan-y), 6초 자동 넘김 유지.
+   2026-12-31 (mp893): 전체 둥글게 — 카드 안쪽 여백 4px(우 12px) · 16:9 썸 89×50(≤370 82×46) · 썸 라운드 10px · overflow hidden(4모서리 모두 둥글게). */
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888{
   display:grid!important;
   grid-template-columns:auto minmax(0,1fr)!important;
@@ -11021,7 +11022,7 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav)
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 > .mp888-thumblink{
   display:block!important;flex:none!important;line-height:0!important;
   width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
-  text-decoration:none!important;color:inherit!important;border-radius:0!important;outline:none!important;
+  text-decoration:none!important;color:inherit!important;border-radius:10px!important;outline:none!important;
   touch-action:pan-y!important;
   -webkit-user-drag:none;user-select:none;-webkit-user-select:none;
   -webkit-tap-highlight-color:transparent;
@@ -11029,14 +11030,14 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav)
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 > .mp888-thumblink:focus-visible{
   outline:2px solid #165B3A!important;outline-offset:-2px!important;
 }
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 .mp814-thumb{position:relative!important;display:block!important;overflow:hidden!important;border-radius:0!important}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 .mp814-thumb{position:relative!important;display:block!important;overflow:hidden!important;border-radius:10px!important}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 .mp888-img{
   position:absolute!important;inset:0!important;display:block!important;
   width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;
   opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important;
 }
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 .mp888-img.is-on{opacity:1!important}
-html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 .mp-srcchip{right:3px!important;bottom:3px!important;transform:scale(.82);transform-origin:100% 100%}
+html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 .mp-srcchip{right:4px!important;bottom:4px!important;transform:scale(.82);transform-origin:100% 100%}
 html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav) > #mp814VideoTile.mp888 .mp814-copy.mp888-body{
   display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
   gap:0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;
@@ -11076,6 +11077,7 @@ html body:not(.detail-page):not(.mp554-core) #mp595QuickRow:has(> #nav.core-nav)
    - 데이터: public/data/sidonshi-videos.json → 라이브 ./data/sidonshi-videos.json (배열 맨 앞에 1줄만 추가하면 최신순 최대 4개 자동 반영)
    - 6초 자동 순환 · 0.28s 교차 페이드 · 썸네일 위에서만 좌우 스와이프(터치·마우스 드래그) · 마우스 호버/누름 시 일시정지 · 카드(썸·제목) 탭 시 해당 유튜브 영상 새 창
      2026-12-31 (mp892): 숫자(1/2)·세모(‹ ›)·배지(쇼츠/영상) 제거 — 썸네일 + 제목만
+     2026-12-31 (mp893): 카드 전체 둥글게(안쪽 4px 여백 · 썸 89×50 라운드 10px) — 스크립트 변경 0
    - 기존 mp862 2장 로테이션(KTV 민트 카드)은 비활성(mp862 스크립트 스텁). 크기·높이(390 88px / ≤370 84px)는 기존 CSS 그대로.
    - mp814 스크립트가 만든 타일은 복제 없이 새 노드로 교체해 mp814 클릭 핸들러·paintHome 덮어쓰기에서 분리한다. */
 (()=>{

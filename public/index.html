@@ -11419,4 +11419,267 @@ try{
 }catch(e){ console.error('mp895',e); }
 })();
 </script></script>
+
+<style id="mp897-sub-video-home-css">
+/* 2026-12-31 (mp897): 머플 서브 화면(모으다·쉬운 AI+) 영상 카드를 홈 시돈시 카드(#mp814VideoTile.mp888)와 똑같이 통일.
+   - 카드 58px(≤370 54px) · padding 4px 12px 4px 4px(≤370 4px 10px 4px 4px) · radius 14px · 순백 · overflow hidden
+   - 썸 89×50(≤370 82×46) · radius 10px · 0.28s 교차 페이드 · 제목만(13.5px/700/1.3 · 최대 2줄 · keep-all · 세로 중앙)
+   - 채널 배지 · 보기 › · 1/2 · ‹ › · 진행 바 · 섹션 제목/부제 숨김(0개)
+   - 6초 자동 넘김 + 썸 위 좌우 스와이프(36px · 터치·마우스) + 클릭 시 유튜브 새 창(_blank·noopener noreferrer) */
+/* ① 기존 헤더·구 카드(가로 캐러셀/큰 슬라이더)는 숨기고 데이터 원본으로만 둔다 */
+html body #mp886GatherVideos .mp886-ghead{display:none!important}
+html body #mp886GatherVideos .mp886-grow{display:none!important}
+html body #mp884Videos .mp884-vhead{display:none!important}
+html body #mp884Videos .mp884-vlist{display:none!important}
+/* ② 홈 스타일 58px 영상 카드 */
+html body .mp897-tile{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+  align-items:center!important;column-gap:12px!important;
+  width:100%!important;min-width:0!important;flex:none!important;
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  margin:0!important;padding:4px 12px 4px 4px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:14px!important;
+  background:#FFFFFF!important;background-image:none!important;box-shadow:none!important;
+  overflow:hidden!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+html body .mp897-tile[hidden]{display:none!important}
+html body .mp897-tile:active{background:#F7F8FA!important}
+html body .mp897-tile > .mp897-thumblink{
+  display:block!important;flex:none!important;line-height:0!important;
+  width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
+  text-decoration:none!important;color:inherit!important;border-radius:10px!important;outline:none!important;
+  touch-action:pan-y!important;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+html body .mp897-tile > .mp897-thumblink:focus-visible{outline:2px solid #165B3A!important;outline-offset:-2px!important}
+html body .mp897-tile .mp897-thumb{
+  position:relative!important;display:block!important;overflow:hidden!important;border-radius:10px!important;
+  width:89px!important;height:50px!important;min-width:89px!important;max-width:89px!important;aspect-ratio:auto!important;
+  background:#E8F1EC!important;box-sizing:border-box!important;
+}
+html body .mp897-tile .mp897-img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;
+  opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important;
+}
+html body .mp897-tile .mp897-img.is-on{opacity:1!important}
+html body .mp897-tile .mp897-fall{
+  display:none!important;position:absolute!important;inset:0!important;align-items:center!important;justify-content:center!important;
+  font-size:15px!important;font-weight:800!important;color:#1E6B4F!important;line-height:1!important;
+}
+html body .mp897-tile .mp897-thumb.is-fallback .mp897-fall{display:flex!important}
+html body .mp897-tile .mp897-thumb.is-fallback .mp897-img{opacity:0!important}
+html body .mp897-tile .mp897-copy{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  gap:0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;
+}
+html body .mp897-tile .mp897-titlelink{
+  display:block!important;max-width:100%!important;min-width:0!important;width:auto!important;
+  margin:0!important;padding:0!important;text-decoration:none!important;color:inherit!important;
+  border-radius:6px!important;outline:none!important;-webkit-tap-highlight-color:transparent;
+}
+html body .mp897-tile .mp897-titlelink:focus-visible{outline:2px solid #165B3A!important;outline-offset:2px!important}
+html body .mp897-tile .mp897-title{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  font-size:13.5px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.02em!important;color:#191F28!important;
+  white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  word-break:keep-all!important;overflow-wrap:normal!important;text-align:left!important;
+  max-width:100%!important;margin:0!important;padding:0!important;
+}
+@keyframes mp897In{from{opacity:0}to{opacity:1}}
+html body .mp897-tile.mp897-anim .mp897-title{animation:mp897In .28s ease both!important}
+@media (max-width:370px){
+  html body .mp897-tile{height:54px!important;min-height:54px!important;max-height:54px!important;padding:4px 10px 4px 4px!important;column-gap:10px!important}
+  html body .mp897-tile .mp897-thumb{width:82px!important;height:46px!important;min-width:82px!important;max-width:82px!important}
+  html body .mp897-tile .mp897-title{font-size:13.5px!important}
+}
+@media (max-width:340px){ html body .mp897-tile .mp897-title{font-size:13px!important} }
+@media (prefers-reduced-motion:reduce){
+  html body .mp897-tile .mp897-img{transition:none!important}
+  html body .mp897-tile.mp897-anim .mp897-title{animation:none!important}
+}
+</style>
+<script id="mp897-sub-video-home-js">
+/* 2026-12-31 (mp897): 모으다(#mp886GatherVideos) · 쉬운 AI+(#mp884Videos) 영상 카드를 홈(#mp814VideoTile.mp888)과 같은 58px 둥근 썸 카드로 통일.
+   - 데이터 원본: 모으다=window.mp886.gatherItems(data/finance-videos.json 최신 3편 · 폴백 3편) · 쉬운 AI+=#mp884Videos .mp886-vslide(AI_VIDEOS 2편)
+   - 구 카드/헤더는 CSS로 숨기고 데이터 원본으로만 유지(실데이터 그대로 · 새 가짜 데이터 0).
+   - 홈과 동일 동작: 6초 자동 넘김 · 0.28s 교차 페이드 · 썸 위 좌우 스와이프(터치·마우스 36px) · 호버/누름 일시정지 ·
+     카드(썸·제목) 탭 시 해당 유튜브 새 창(_blank·noopener noreferrer) · 스와이프 직후 450ms 클릭 무시 · prefers-reduced-motion 존중. */
+(()=>{
+'use strict';
+try{
+  const $=id=>document.getElementById(id);
+  const INTERVAL=6000;
+  const reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  const BARS={gather:null,easy:null};
+
+  function normalize(list){
+    const out=[], seen={};
+    for(const it of (list||[])){
+      if(!it||typeof it!=='object') continue;
+      const id=String(it.id||'').trim();
+      if(!/^[A-Za-z0-9_-]{11}$/.test(id)||seen[id]) continue;
+      seen[id]=1;
+      const title=String(it.title||'').trim()||id;
+      out.push({id:id,title:title,ch:String(it.ch||'').trim(),url:String(it.url||('https://www.youtube.com/watch?v='+encodeURIComponent(id))),thumb:'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg'});
+    }
+    return out;
+  }
+
+  function mkBar(host, name){
+    const tile=document.createElement('div');
+    tile.className='mp897-tile'; tile.dataset.mp897='1'; tile.hidden=true;
+    tile.setAttribute('role','group'); tile.setAttribute('aria-roledescription','슬라이드'); tile.setAttribute('aria-label',name);
+    tile.innerHTML='<a class="mp897-thumblink" href="#" target="_blank" rel="noopener noreferrer" draggable="false">'+
+        '<span class="mp897-thumb">'+
+          '<img class="mp897-img mp897-imgA is-on" alt="" width="480" height="360" decoding="async" draggable="false">'+
+          '<img class="mp897-img mp897-imgB" alt="" aria-hidden="true" width="480" height="360" decoding="async" draggable="false">'+
+          '<span class="mp897-fall" aria-hidden="true">▶</span>'+
+        '</span>'+
+      '</a>'+
+      '<div class="mp897-copy">'+
+        '<a class="mp897-titlelink" href="#" target="_blank" rel="noopener noreferrer" draggable="false"><strong class="mp897-title"></strong></a>'+
+      '</div>';
+    host.appendChild(tile);
+    const st={name:name,tile:tile,items:[],i:0,timer:0,hover:false,pressed:false,front:'A',swiped:false,swipedT:0,lastKey:''};
+    const linkA=tile.querySelector('.mp897-thumblink'), linkT=tile.querySelector('.mp897-titlelink');
+    st.linkA=linkA; st.linkT=linkT; st.imgA=tile.querySelector('.mp897-imgA'); st.imgB=tile.querySelector('.mp897-imgB');
+    st.thumb=tile.querySelector('.mp897-thumb'); st.title=tile.querySelector('.mp897-title');
+    linkA.draggable=false; linkT.draggable=false;
+    linkA.addEventListener('dragstart',e=>e.preventDefault());
+    linkT.addEventListener('dragstart',e=>e.preventDefault());
+    /* 카드 빈 곳 탭도 현재 영상 열기 (링크 제외) */
+    tile.addEventListener('click',e=>{
+      if(e.target.closest&&e.target.closest('a')) return;
+      const it=st.items[st.i]; if(it) window.open(it.url,'_blank','noopener,noreferrer');
+    });
+    /* 스와이프 직후 링크 클릭(=영상 열림) 방지 — 0.45초 뒤 해제 */
+    function markSwiped(){ st.swiped=true; clearTimeout(st.swipedT); st.swipedT=setTimeout(()=>{ st.swiped=false; },450); }
+    tile.addEventListener('click',e=>{
+      if(st.swiped&&e.target.closest&&e.target.closest('a')){ e.preventDefault(); e.stopPropagation(); }
+      st.swiped=false;
+    },true);
+    /* 마우스 호버 / 누름 일시정지 (카드 전체) */
+    tile.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch'){ st.hover=true; stop(st); } });
+    tile.addEventListener('pointerleave',()=>{ st.hover=false; st.pressed=false; arm(st); });
+    tile.addEventListener('pointerdown',e=>{ if(e.pointerType!=='touch'){ st.pressed=true; stop(st); } });
+    tile.addEventListener('pointerup',e=>{ if(e.pointerType!=='touch'){ st.pressed=false; arm(st); } });
+    tile.addEventListener('pointercancel',()=>{ st.pressed=false; arm(st); });
+    /* 썸네일 위에서만 좌우 스와이프(36px 이상) → 이전/다음 · 터치 + 마우스 드래그(touch-action:pan-y) */
+    let sx=null, sy=null, dragging=false, pid=null;
+    linkA.addEventListener('touchstart',e=>{ const t=e.changedTouches&&e.changedTouches[0]; if(t){ sx=t.clientX; sy=t.clientY; } st.pressed=true; st.swiped=false; stop(st); },{passive:true});
+    linkA.addEventListener('touchmove',e=>{
+      if(sx===null) return; const t=e.changedTouches&&e.changedTouches[0]; if(!t) return;
+      const dx=t.clientX-sx, dy=t.clientY-sy;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)&&e.cancelable){ try{ e.preventDefault(); }catch(err){} }
+    },{passive:false});
+    linkA.addEventListener('touchend',e=>{
+      const t=e.changedTouches&&e.changedTouches[0];
+      if(sx!==null&&t){ const dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ markSwiped(); go(st,dx<0?1:-1); } }
+      sx=null; sy=null; st.pressed=false; arm(st);
+    },{passive:true});
+    linkA.addEventListener('touchcancel',()=>{ sx=null; st.pressed=false; arm(st); },{passive:true});
+    linkA.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; dragging=true; pid=e.pointerId; sx=e.clientX; sy=e.clientY; st.pressed=true; stop(st); try{ linkA.setPointerCapture(pid); }catch(err){} });
+    linkA.addEventListener('pointermove',e=>{ if(!dragging||e.pointerId!==pid||sx===null) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){ try{ e.preventDefault(); }catch(err){} } });
+    const endDrag=e=>{ if(!dragging||e.pointerId!==pid) return; dragging=false; pid=null; if(sx!==null){ const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ markSwiped(); go(st,dx<0?1:-1); } } sx=null; sy=null; st.pressed=false; arm(st); };
+    linkA.addEventListener('pointerup',endDrag);
+    linkA.addEventListener('pointercancel',()=>{ if(!dragging) return; dragging=false; pid=null; sx=null; sy=null; st.pressed=false; arm(st); });
+    window.addEventListener('resize',()=>setTimeout(()=>arm(st),60),{passive:true});
+    if(reduce&&reduce.addEventListener) reduce.addEventListener('change',()=>arm(st));
+    return st;
+  }
+
+  function paint(st, animate, force){
+    const n=st.items.length; if(!n) return;
+    if(st.i>=n) st.i=0;
+    const it=st.items[st.i];
+    const key=it.id+'|'+st.i+'|'+n;
+    if(!force&&key===st.lastKey&&animate!==true) return;
+    const cnt=(st.i+1)+'/'+n;
+    const label=it.title+' · '+(it.ch?it.ch+' · ':'')+'유튜브 새 창 ('+cnt+')';
+    for(const a of [st.linkA,st.linkT]){ a.href=it.url; a.setAttribute('aria-label',label); a.title=it.title+(it.ch?' · '+it.ch:'')+' ('+cnt+')'; }
+    /* 썸네일 교차 페이드 */
+    const cur=st.front==='A'?st.imgA:st.imgB, nxt=st.front==='A'?st.imgB:st.imgA;
+    if(!animate||st.lastKey===''){
+      cur.src=it.thumb; cur.classList.add('is-on'); nxt.classList.remove('is-on');
+      if(!nxt.getAttribute('src')) nxt.src=it.thumb; /* 빈 src(깨진 이미지 0) 방지 */
+      cur.onload=()=>{ if(st.items[st.i]===it&&cur.naturalWidth>0) st.thumb.classList.remove('is-fallback'); };
+      cur.onerror=()=>{ if(st.items[st.i]===it) st.thumb.classList.add('is-fallback'); };
+      if(cur.complete){ if(cur.naturalWidth>0) st.thumb.classList.remove('is-fallback'); else st.thumb.classList.add('is-fallback'); }
+    } else if(cur.getAttribute('src')!==it.thumb){
+      const reveal=()=>{ if(!st.tile.isConnected) return; if(st.items[st.i]!==it) return; nxt.classList.add('is-on'); cur.classList.remove('is-on'); st.front=st.front==='A'?'B':'A'; };
+      nxt.onload=()=>{ if(nxt.naturalWidth>0) st.thumb.classList.remove('is-fallback'); reveal(); };
+      nxt.onerror=()=>{ st.thumb.classList.add('is-fallback'); reveal(); };
+      nxt.src=it.thumb;
+      if(nxt.complete){ if(nxt.naturalWidth>0){ st.thumb.classList.remove('is-fallback'); reveal(); } else if(nxt.getAttribute('src')===it.thumb){ st.thumb.classList.add('is-fallback'); reveal(); } }
+    }
+    if(st.title.textContent!==it.title) st.title.textContent=it.title;
+    if(animate&&st.lastKey!==''){ st.tile.classList.remove('mp897-anim'); void st.tile.offsetWidth; st.tile.classList.add('mp897-anim'); }
+    st.tile.setAttribute('aria-label',st.name+' ('+cnt+')');
+    st.lastKey=key;
+  }
+
+  function stop(st){ if(st.timer){ clearTimeout(st.timer); st.timer=0; } }
+  function visible(st){ const t=st.tile; return !!(t&&t.isConnected&&t.offsetParent!==null&&!document.hidden); }
+  function canRun(st){ return !st.tile.hidden&&st.items.length>1&&visible(st)&&!st.hover&&!st.pressed&&!(reduce&&reduce.matches); }
+  function arm(st){
+    stop(st); if(!canRun(st)) return;
+    st.timer=setTimeout(()=>{ st.timer=0; if(canRun(st)){ st.i=(st.i+1)%st.items.length; paint(st,true); } arm(st); },INTERVAL);
+  }
+  function go(st,d){ if(!st.items.length) return; st.i=(st.i+d+st.items.length)%st.items.length; paint(st,true); arm(st); }
+
+  function setItems(st, items){
+    const sig=items.map(x=>x.id).join(',');
+    if(sig===st.items.map(x=>x.id).join(',')&&!st.tile.hidden) return false;
+    st.items=items; st.i=0; st.lastKey=''; st.tile.hidden=false;
+    for(const it of items){ try{ const im=new Image(); im.decoding='async'; im.src=it.thumb; }catch(e){} }
+    paint(st,false,true); arm(st);
+    return true;
+  }
+
+  /* 모으다 — window.mp886.gatherItems (finance-videos.json 실데이터 · 최신 3편) */
+  function ensureGather(){
+    const sec=$('mp886GatherVideos'); if(!sec) return;
+    if(!BARS.gather||!BARS.gather.tile.isConnected){ BARS.gather=mkBar(sec,'생활 재테크 추천 영상'); }
+    const g=window.mp886&&window.mp886.gatherItems;
+    const items=normalize(Array.isArray(g)?g.slice(0,3):[]);
+    if(items.length) setItems(BARS.gather,items);
+  }
+
+  /* 쉬운 AI+ — #mp884Videos 안 .mp886-vslide(없으면 구 .mp884-vcard) 2편 */
+  function ensureEasy(){
+    const host=$('mp884Videos'); if(!host) return;
+    if(!BARS.easy||!BARS.easy.tile.isConnected){ BARS.easy=mkBar(host,'실전 AI 활용 영상'); }
+    const slides=[...host.querySelectorAll('.mp886-vslide')];
+    let raw=[];
+    if(slides.length){
+      raw=slides.map(sl=>{ const a=sl.querySelector('.mp886-vlink'); const chip=sl.querySelector('.mp886-vchip'); const tt=sl.querySelector('.mp886-vtitle');
+        return {id:sl.dataset.yt||'',title:tt?tt.textContent:'',ch:chip?chip.textContent:'',url:a?a.getAttribute('href'):''}; });
+    }else{
+      raw=[...host.querySelectorAll('.mp884-vcard')].map(a=>{ const chip=a.querySelector('.mp884-vch'); const tt=a.querySelector('.mp884-vtt');
+        return {id:a.dataset.yt||'',title:tt?tt.textContent:'',ch:chip?chip.textContent:'',url:a.getAttribute('href')||''}; });
+    }
+    const items=normalize(raw);
+    if(items.length) setItems(BARS.easy,items);
+  }
+
+  let raf=0;
+  function sync(){
+    ensureGather(); ensureEasy();
+    for(const k in BARS){ const st=BARS[k]; if(st&&visible(st)&&!st.timer) arm(st); }
+  }
+  function schedule(){ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; try{ sync(); }catch(e){ console.error('mp897',e); } }); }
+  if(typeof MutationObserver!=='undefined'){
+    new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+  }
+  document.addEventListener('click',schedule,true);
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('resize',schedule,{passive:true});
+  sync(); schedule(); requestAnimationFrame(schedule); setTimeout(schedule,150); setTimeout(schedule,500); setTimeout(schedule,1200);
+  setInterval(()=>{ try{ sync(); }catch(e){} },800);
+  window.mp897={get bars(){return BARS;},go,arm,stop,sync};
+}catch(e){ console.error('mp897',e); }
+})();
+</script>
+
 </body></html>
